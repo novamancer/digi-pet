@@ -76,7 +76,7 @@
   .dp-bar { height: 10px; border-radius: 6px; background: var(--hatch-widget-surface-muted); border: 1px solid var(--hatch-widget-border); overflow: hidden; }
   .dp-fill { height: 100%; background: var(--hatch-widget-accent); transition: width .4s; }
   .dp-fill.warm { background: #e2703a; }
-  .dp-speech { position: absolute; top: 8px; left: 50%; transform: translateX(-50%); max-width: 86%; background: var(--hatch-widget-surface); color: var(--hatch-widget-text); border: 1px solid var(--hatch-widget-border); border-radius: 12px; padding: 4px 10px; font-size: 12.5px; text-align: center; box-shadow: var(--hatch-widget-shadow); }
+  .dp-speech { position: absolute; top: 8px; left: 50%; transform: translateX(-50%); max-width: 86%; z-index: 5; pointer-events: none; background: var(--hatch-widget-surface); color: var(--hatch-widget-text); border: 1px solid var(--hatch-widget-border); border-radius: 12px; padding: 4px 10px; font-size: 12.5px; text-align: center; box-shadow: var(--hatch-widget-shadow); }
   .dp-warmglow { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at 50% 85%, rgba(255,140,50,.35), transparent 65%); display: none; }
   .dp-btns { grid-template-columns: repeat(auto-fit, minmax(58px, 1fr)); }
   .dp-btns { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 12px; }
