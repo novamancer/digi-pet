@@ -864,10 +864,12 @@ var V9_ASSETS = {"SnowBotamonSprite": "data:image/png;base64,iVBORw0KGgoAAAANSUh
     p.appendChild(bh);
     SKILLS.forEach(function (sk) {
       var row = document.createElement("div"); row.className = "dp-item";
-      var nm = document.createElement("div"); nm.className = "nm"; nm.textContent = sk.name;
+      var xp = S.skills[sk.id] || 0;
+      var nm = document.createElement("div"); nm.className = "nm"; nm.textContent = sk.name + " — " + xp + (xp === 1 ? " session" : " sessions") + " so far";
       var fx = document.createElement("div"); fx.className = "fx";
       var t = decorTier(sk.id);
-      fx.textContent = DECOR_NAMES[sk.id].map(function (n, i) { return (t > i ? "✓ " : DECOR_AT[i] + " sessions: ") + n; }).join(" · ");
+      fx.textContent = DECOR_NAMES[sk.id].map(function (n, i) { return (t > i ? "✓ " : DECOR_AT[i] + " sessions: ") + n; }).join(" · ")
+        + (t < DECOR_AT.length ? " · " + (DECOR_AT[t] - xp) + " more for " + DECOR_NAMES[sk.id][t] : " · all pieces earned!");
       row.appendChild(nm); row.appendChild(fx);
       p.appendChild(row);
     });
