@@ -30,8 +30,8 @@
 <style>
   * { box-sizing: border-box; }
   .dp-wrap { font-family: inherit; color: var(--hatch-widget-text); max-width: 430px; margin: 0 auto; }
-  .dp-shell { --dp-acc: #7a86a0; background: linear-gradient(165deg,#eef0f4,#ccd1dc); border: 3px solid #9aa1b1; border-radius: 36px; padding: 18px 14px 14px; box-shadow: inset 0 2px 6px rgba(255,255,255,.9), inset 0 -4px 10px rgba(90,98,115,.35), var(--hatch-widget-shadow); }
-  .dp-floatname { position: absolute; left: 50%; bottom: 138px; transform: translateX(-50%); font-weight: 700; font-size: 13px; letter-spacing: .04em; color: #fff; text-shadow: 0 1px 3px rgba(30,30,50,.55), 0 0 8px rgba(30,30,50,.25); pointer-events: none; white-space: nowrap; }
+  .dp-shell { --dp-acc: #7a86a0; background: linear-gradient(165deg,#eef0f4,#ccd1dc); border: 3px solid #9aa1b1; border-radius: 36px; padding: 18px 14px 14px; color: #262833; box-shadow: inset 0 2px 6px rgba(255,255,255,.9), inset 0 -4px 10px rgba(90,98,115,.35), var(--hatch-widget-shadow); }
+  .dp-floatname { position: absolute; left: 50%; bottom: 138px; transform: translateX(-50%); font-weight: 700; font-size: 13px; letter-spacing: .04em; color: #262833; text-shadow: 0 1px 3px rgba(255,255,255,.85), 0 0 8px rgba(255,255,255,.55); pointer-events: none; white-space: nowrap; }
   .dp-screen.dp-glow { box-shadow: 0 0 0 4px #b9bec9, 0 0 26px 8px var(--dp-acc) !important; }
   .dp-shell .dp-btn { border-color: var(--dp-acc); }
   .dp-brand { text-align: center; font-weight: 700; letter-spacing: .12em; font-size: 12px; color: var(--hatch-widget-muted); margin-bottom: 8px; }
@@ -58,6 +58,9 @@
   .dp-status { min-height: 22px; text-align: center; font-size: 14px; margin: 10px 2px 2px; }
   .dp-name { text-align: center; font-size: 19px; font-weight: 700; margin-top: 6px; }
   .dp-sub { text-align: center; font-size: 12.5px; color: var(--hatch-widget-muted); }
+  .dp-shell .dp-sub { color: #454a5c; }
+  .dp-shell .dp-brand { color: #5d6172; }
+  .dp-shell .dp-foot, .dp-shell .dp-reset { color: #454a5c; }
   .dp-meters { margin: 10px 2px 2px; display: grid; gap: 6px; }
   .dp-meter { display: grid; grid-template-columns: 58px 1fr 30px; align-items: center; gap: 8px; font-size: 12.5px; }
   .dp-bar { height: 10px; border-radius: 6px; background: var(--hatch-widget-surface-muted); border: 1px solid var(--hatch-widget-border); overflow: hidden; }
@@ -648,7 +651,7 @@ var V9_ASSETS = {"SnowBotamonSprite": "data:image/png;base64,iVBORw0KGgoAAAANSUh
           b.className = "dp-egg";
           var need = i === 3 ? 1 : i === 4 ? 2 : 0;
           var locked = need > 0 && (S.adults || 0) < need;
-          if (locked) { b.disabled = true; b.style.filter = "grayscale(1)"; b.style.opacity = ".55"; }
+          if (locked) { b.disabled = true; b.style.filter = "grayscale(1)"; b.style.background = "#dde0e7"; b.style.color = "#4a4e5e"; }
           b.innerHTML = locked
             ? "<img src='" + L.egg + "' alt=''>" + L.eggName + "<br>Locked - raise " + need + " Digimon to Adult to unlock"
             : "<img src='" + L.egg + "' alt=''>" + L.eggName + "<br>" + L.stages[2].name + " line";
