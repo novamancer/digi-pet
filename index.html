@@ -510,7 +510,7 @@ var V9_ASSETS = {"SnowBotamonSprite": "data:image/png;base64,iVBORw0KGgoAAAANSUh
     } else {
       row.appendChild(mkBtn("Feed", feed, B)); row.appendChild(mkBtn("Play", play, B));
       row.appendChild(mkBtn("Train", train, B)); row.appendChild(mkBtn("Clean", clean, B));
-      row.appendChild(mkBtn(S.sleeping ? "Wake" : "Sleep", toggleSleep, B));
+      row.appendChild(mkBtn("Snuggle", snuggle, B)); row.appendChild(mkBtn(S.sleeping ? "Wake" : "Sleep", toggleSleep, B));
     }
     var acts = $("dpActs"); acts.innerHTML = "";
     if (S.stage >= 0) {
