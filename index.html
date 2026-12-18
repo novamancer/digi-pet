@@ -78,6 +78,8 @@
   .dp-fill.warm { background: #e2703a; }
   .dp-speech { position: absolute; top: 8px; left: 50%; transform: translateX(-50%); max-width: 86%; z-index: 5; pointer-events: none; background: var(--hatch-widget-surface); color: var(--hatch-widget-text); border: 1px solid var(--hatch-widget-border); border-radius: 12px; padding: 4px 10px; font-size: 12.5px; text-align: center; box-shadow: var(--hatch-widget-shadow); }
   .dp-bigbubble { position: absolute; inset: 16px 14px; z-index: 6; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; background: var(--hatch-widget-surface); color: var(--hatch-widget-text); border: 2px solid var(--hatch-widget-border); border-radius: 16px; padding: 14px; font-size: 16.5px; font-weight: 700; line-height: 1.45; text-align: center; box-shadow: var(--hatch-widget-shadow); }
+  .dp-traitpop { position: absolute; left: 50%; transform: translateX(-50%); bottom: 12px; z-index: 7; width: 88%; background: var(--hatch-widget-surface); color: var(--hatch-widget-text); border: 2px solid var(--hatch-widget-border); border-radius: 14px; padding: 10px 12px; font-size: 14px; font-weight: 600; line-height: 1.45; text-align: center; box-shadow: var(--hatch-widget-shadow); }
+  .dp-trait { cursor: pointer; text-decoration: underline dotted; text-underline-offset: 3px; }
   .dp-bb-btns { display: flex; flex-direction: column; gap: 8px; width: 100%; }
   .dp-bb-btn { border: 2px solid var(--hatch-widget-border); background: var(--hatch-widget-surface-muted, #eee7da); color: var(--hatch-widget-text); border-radius: 12px; padding: 9px 10px; font-size: 14.5px; font-weight: 700; cursor: pointer; width: 100%; }
   .dp-warmglow { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at 50% 85%, rgba(255,140,50,.35), transparent 65%); display: none; }
@@ -177,6 +179,7 @@
       <div class="dp-warmglow" id="dpWarmGlow"></div>
       <div class="dp-speech" id="dpSpeech"></div>
       <div class="dp-bigbubble" id="dpBigBubble" style="display:none"></div>
+      <div class="dp-traitpop" id="dpTraitPop" style="display:none"></div>
       <div class="dp-poops" id="dpPoops"></div>
       <div class="dp-prop" id="dpProp" style="display:none"></div>
     </div>
@@ -376,6 +379,15 @@ var V9_ASSETS = {"SnowBotamonSprite": "data:image/png;base64,iVBORw0KGgoAAAANSUh
     Curious: { c: "#c39bff", act: "act-curious", verb: "tilts its head, looking at everything." },
     Grumpy: { c: "#ff8c42", act: "act-grumpy", verb: "stomps its little foot!" }
   };
+  var TRAIT_MEANING = {
+    Brave: "Brave pets use less energy and rise to a challenge.",
+    Gentle: "Gentle pets make less mess and are easy to keep content.",
+    Sleepy: "Sleepy pets regain energy much faster while they nap.",
+    Greedy: "Greedy pets get more out of every meal.",
+    Cheerful: "Cheerful pets get extra happiness from playing.",
+    Curious: "Curious pets earn gold faster from great care.",
+    Grumpy: "Grumpy pets gain extra training from every session, but make a little more mess."
+  };
   var pendingAct = "";
   var SICK_SPEECH = ["(sniffle)","feel yucky...","medicine...?","my tummy is grumbly","need rest...","(small cough)","everything is too loud","warm blanket, please..."];
   var FOODS = [
@@ -543,6 +555,19 @@ var V9_ASSETS = {"SnowBotamonSprite": "data:image/png;base64,iVBORw0KGgoAAAANSUh
   }
   var dpTapN = 0, dpDuoIdx = {}, dpPending = null;
   function showSpeech(t) { var sp = $("dpSpeech"); if (sp) { sp.style.display = "block"; sp.textContent = t; } }
+  var _dpTraitT = null;
+  function showTraitPop() {
+    var pop = $("dpTraitPop"); if (!pop || !S.trait) return;
+    var tf = TRAIT_FOOD[S.trait] || {};
+    function foodName(id) { for (var i = 0; i < FOODS.length; i++) if (FOODS[i].id === id) return FOODS[i].name; return id; }
+    var t = S.trait + " — " + (TRAIT_MEANING[S.trait] || "");
+    if (tf.fav) t += " Loves " + foodName(tf.fav) + ".";
+    if (tf.dis) t += " Won't touch " + foodName(tf.dis) + ".";
+    pop.textContent = t;
+    pop.style.display = "block";
+    if (_dpTraitT) clearTimeout(_dpTraitT);
+    _dpTraitT = setTimeout(function () { pop.style.display = "none"; _dpTraitT = null; }, 4000);
+  }
   var _dpBbT = null;
   function hideBusyBubble() { var bb = $("dpBigBubble"); if (bb) bb.style.display = "none"; if (_dpBbT) { clearTimeout(_dpBbT); _dpBbT = null; } }
   function showBusyBubble() { // Amelia, Dec 18: tapping a busy Digimon pops a big bubble naming the activity, with Allow / Cancel options
@@ -1008,7 +1033,7 @@ var V9_ASSETS = {"SnowBotamonSprite": "data:image/png;base64,iVBORw0KGgoAAAANSUh
         setTimeout(function () { pet.classList.remove(TRAIT_STYLE[pendingAct].act); }, 2700);
         pendingAct = "";
       }
-      if (S.trait) $("dpSub").innerHTML = $("dpSub").textContent.replace(S.trait, '<span style="color:' + TRAIT_STYLE[S.trait].c + ';font-weight:700">' + S.trait + '</span>');
+      if (S.trait) { $("dpSub").innerHTML = $("dpSub").textContent.replace(S.trait, '<span class="dp-trait" style="color:' + TRAIT_STYLE[S.trait].c + ';font-weight:700">' + S.trait + '</span>'); var tsp = $("dpSub").querySelector(".dp-trait"); if (tsp) tsp.onclick = function (ev) { ev.stopPropagation(); showTraitPop(); }; }
     } else au.style.display = "none";
     var warm = S.stage <= 0;
     $("dpWarmRow").style.display = warm ? "grid" : "none";
