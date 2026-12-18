@@ -64,6 +64,8 @@
   .dp-hearts span { position: absolute; color: #e2547a; font-size: 16px; animation: dp-float 1.1s ease-out forwards; }
   @keyframes dp-float { from { opacity: 1; transform: translateY(0) scale(1); } to { opacity: 0; transform: translateY(-38px) scale(1.35); } }
   .dp-status { min-height: 22px; text-align: center; font-size: 14px; margin: 10px 2px 2px; }
+  .dp-timer { text-align: center; margin: 3px auto 0; }
+  .dp-timer span { display: inline-block; background: #fff7e8; color: #33384d; border: 1.5px solid #c9a86a; border-radius: 999px; padding: 2px 12px; font-size: 13.5px; font-weight: 700; font-variant-numeric: tabular-nums; }
   .dp-name { text-align: center; font-size: 19px; font-weight: 700; margin-top: 6px; }
   .dp-sub { text-align: center; font-size: 12.5px; color: var(--hatch-widget-muted); }
   .dp-shell .dp-sub { color: #454a5c; }
@@ -178,6 +180,7 @@
     <div class="dp-name" id="dpName">Choose your Digi-Egg</div>
     <div class="dp-sub" id="dpSub">Five lines: three to start, two to unlock</div>
     <div class="dp-status" id="dpStatus"></div>
+    <div class="dp-timer" id="dpTimer" style="display:none"><span id="dpTimerTxt"></span></div>
     <div class="dp-sub" id="dpDaily"></div>
     <div class="dp-goldbar" id="dpBar" style="display:none"><span id="dpGold"></span><span><button class="dp-shopbtn" id="dpShopBtn">Shop</button> <button class="dp-shopbtn" id="dpSkillsBtn">Skills</button> <button class="dp-shopbtn" id="dpAlbumBtn">Album</button> <button class="dp-shopbtn" id="dpGuideBtn">Guide</button> <button class="dp-shopbtn" id="dpPhotoBtn">Photo</button></span></div>
     <div id="dpEggRow" class="dp-eggs"></div>
@@ -514,6 +517,16 @@ var V9_ASSETS = {"SnowBotamonSprite": "data:image/png;base64,iVBORw0KGgoAAAANSUh
     save(); render();
   }
 
+  function fmtClock(ms) { var s = Math.max(0, Math.ceil(ms / 1000)); var m = Math.floor(s / 60); var r = s % 60; return m + ":" + (r < 10 ? "0" : "") + r; }
+  function updateTimer() {
+    var el = $("dpTimer"); if (!el) return;
+    if (busy()) {
+      var ger = { dig: "Digging", build: "Building", paint: "Painting", garden: "Gardening" };
+      var ref = (S.paused && S.pauseStart) ? S.pauseStart : Date.now();
+      $("dpTimerTxt").textContent = (ger[S.busySkill] || "Working") + " · " + fmtClock(S.busyUntil - ref) + " left";
+      el.style.display = "block";
+    } else { el.style.display = "none"; }
+  }
   function statusText() {
     if (S.msg) return S.msg;
     if (busy()) { var left = Math.max(1, Math.ceil((S.busyUntil - Date.now()) / 60000)); var ger = { dig: "digging", build: "building", paint: "painting", garden: "gardening" }; return cur().name + " is busy " + (ger[S.busySkill] || "working") + "... about " + left + " min left."; }
@@ -836,6 +849,7 @@ var V9_ASSETS = {"SnowBotamonSprite": "data:image/png;base64,iVBORw0KGgoAAAANSUh
     var _pb = $("dpPause"); if (_pb) _pb.textContent = S.paused ? "resume" : "pause";
     $("dpAge").textContent = "Age " + (a < 60 ? Math.floor(a) + " min" : (a / 60).toFixed(1) + " hrs") + " · Care " + S.care + " · Training " + S.training + " · Mistakes " + S.mistakes;
     if (!($("dpStatus").textContent.indexOf("more care to evolve") >= 0 && S.msg === "")) $("dpStatus").textContent = statusText();
+    updateTimer();
     renderButtons(); renderShop(); renderSkills(); renderAlbum(); renderGuide();
   }
 
@@ -955,6 +969,7 @@ var V9_ASSETS = {"SnowBotamonSprite": "data:image/png;base64,iVBORw0KGgoAAAANSUh
   if (S.stage >= 0 && cur()) S.seen[cur().name] = true;
   tick();
   setInterval(tick, 15000);
+  setInterval(function () { if (S.busyUntil && !S.paused && Date.now() >= S.busyUntil) { tick(); } else { updateTimer(); } }, 1000);
 })();
 </script>
 
