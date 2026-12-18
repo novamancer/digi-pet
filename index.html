@@ -154,6 +154,9 @@
   .dp-photo .cap { font-size: 12px; margin-top: 6px; font-weight: 700; }
   .dp-photo .note { font-size: 11.5px; color: var(--hatch-widget-muted); }
   .dp-albumhead { font-weight: 700; font-size: 13px; margin: 4px 2px 0; }
+  .dp-decor { position: absolute; left: 0; right: 0; bottom: 2px; display: flex; justify-content: space-between; align-items: flex-end; padding: 0 10px; pointer-events: none; z-index: 1; }
+  .dp-decor svg { height: 56px; width: auto; max-width: 24%; }
+  .dp-pet { z-index: 2; }
 </style>
 <div class="dp-wrap">
   <div class="dp-shell">
@@ -161,6 +164,7 @@
     <div class="dp-screen" id="dpScreen">
       <div class="dp-sparkles" id="dpSparkles"></div>
       <div class="dp-aura" id="dpAura"></div>
+      <div class="dp-decor" id="dpDecor"></div>
       <div class="dp-pet stage-0" id="dpPet"><img id="dpSprite" alt="Your Digimon"></div>
       <div class="dp-floatname" id="dpFloatName"></div>
       <div class="dp-zzz" id="dpZzz" style="display:none">Z z z</div>
@@ -285,6 +289,42 @@ var V9_ASSETS = {"SnowBotamonSprite": "data:image/png;base64,iVBORw0KGgoAAAANSUh
   var SKILL_NEXT = { garden: ["a sprout patch", "buds appear", "first flower", "a blooming patch", "a little orchard"], paint: ["paw-print art", "two colors!", "a real scene", "framed quality", "gallery masterpieces"], dig: ["pebbles and flint", "shiny stones", "gems sometimes", "gems often", "deep mining riches"], build: ["a pebble pile", "a block tower", "a little shelf", "a cozy arch", "a stone cottage corner"] };
   var PAINT_A = ["Sleepy","Brave","Tiny","Golden","Midnight","Happy","Ancient","Gentle","Curious","Scarlet"];
   var PAINT_B = ["Moon","Egg","Garden","Friend","Star","River","Dream","Mountain","Cloud","Feast"];
+  var DECOR_AT = [5, 12, 20];
+  var DECOR_NAMES = {
+    garden: ["a potted plant", "a plant shelf", "a flowering trellis"],
+    paint: ["a little easel", "a paint pot set", "a gold-framed masterpiece"],
+    dig: ["a dirt mound", "a shovel and rocks", "a buried treasure chest"],
+    build: ["a stack of blocks", "a block tower", "a stone cottage corner"]
+  };
+  function decorTier(id) { var xp = S.skills[id] || 0, t = 0; for (var i = 0; i < DECOR_AT.length; i++) if (xp >= DECOR_AT[i]) t = i + 1; return t; }
+  function decorSVG(id, t) {
+    var s = "";
+    if (id === "garden") {
+      if (t >= 3) s += '<g stroke="#a9805a" stroke-width="3" stroke-linecap="round"><line x1="40" y1="8" x2="40" y2="52"/><line x1="60" y1="8" x2="60" y2="52"/><line x1="35" y1="15" x2="65" y2="15"/><line x1="35" y1="27" x2="65" y2="27"/><line x1="35" y1="39" x2="65" y2="39"/></g><circle cx="40" cy="15" r="3.6" fill="#f49ac1"/><circle cx="60" cy="27" r="3.6" fill="#f49ac1"/><circle cx="40" cy="39" r="3.6" fill="#f49ac1"/><circle cx="40" cy="15" r="1.4" fill="#ffd54d"/><circle cx="60" cy="27" r="1.4" fill="#ffd54d"/><circle cx="40" cy="39" r="1.4" fill="#ffd54d"/><ellipse cx="50" cy="21" rx="4" ry="2.4" fill="#7cb668" transform="rotate(-24 50 21)"/><ellipse cx="51" cy="33" rx="4" ry="2.4" fill="#7cb668" transform="rotate(20 51 33)"/>';
+      if (t >= 2) s += '<rect x="2" y="35" width="34" height="4" rx="2" fill="#b08954"/><rect x="2" y="50" width="34" height="4" rx="2" fill="#b08954"/><rect x="5" y="39" width="3" height="11" fill="#8a6a42"/><rect x="30" y="39" width="3" height="11" fill="#8a6a42"/><path d="M11 35 L13 27 L21 27 L23 35 Z" fill="#c96f4a"/><circle cx="17" cy="24" r="4.4" fill="#7cb668"/><circle cx="13" cy="26" r="3" fill="#94cc7f"/><path d="M21 50 L22.5 43 L29.5 43 L31 50 Z" fill="#d9a05b"/><path d="M26 43 C26 39 25 37 23 35" stroke="#5d8f4e" stroke-width="2" fill="none" stroke-linecap="round"/><ellipse cx="29" cy="38" rx="3.4" ry="2" fill="#7cb668" transform="rotate(-18 29 38)"/>';
+      if (t >= 1) s += '<path d="M77 36 C77 30 76 27 73 23" stroke="#5d8f4e" stroke-width="2.4" fill="none" stroke-linecap="round"/><ellipse cx="69" cy="24" rx="4.6" ry="2.5" fill="#7cb668" transform="rotate(-28 69 24)"/><ellipse cx="85" cy="22" rx="4.6" ry="2.5" fill="#7cb668" transform="rotate(24 85 22)"/><circle cx="77" cy="19" r="3.2" fill="#f49ac1"/><path d="M64 58 L67 41 L87 41 L90 58 Z" fill="#c96f4a"/><rect x="64.5" y="36.5" width="25" height="5.5" rx="2.4" fill="#b25a38"/>';
+    } else if (id === "paint") {
+      if (t >= 3) s += '<rect x="2" y="9" width="31" height="40" rx="2" fill="#d9a441"/><rect x="6" y="13" width="23" height="32" fill="#bfe3ff"/><path d="M6 45 L6 34 L15 26 L23 33 L29 29 L29 45 Z" fill="#a5d6a7"/><circle cx="23" cy="19" r="3.4" fill="#ffd54d"/>';
+      if (t >= 1) s += '<g stroke="#8a6a42" stroke-width="3" stroke-linecap="round"><line x1="68" y1="13" x2="57" y2="57"/><line x1="68" y1="13" x2="79" y2="57"/><line x1="68" y1="13" x2="68" y2="57"/></g><rect x="54" y="15" width="28" height="24" rx="1.6" fill="#fffdf6"/><ellipse cx="68" cy="29" rx="4.6" ry="3.8" fill="#c96f8a"/><circle cx="62.5" cy="22.5" r="1.9" fill="#c96f8a"/><circle cx="66.5" cy="20.8" r="1.9" fill="#c96f8a"/><circle cx="70.8" cy="20.8" r="1.9" fill="#c96f8a"/><circle cx="74" cy="22.5" r="1.9" fill="#c96f8a"/><rect x="52" y="38" width="32" height="3.4" rx="1.6" fill="#8a6a42"/>';
+      if (t >= 2) s += '<rect x="36" y="47" width="9" height="11" rx="1.6" fill="#e57373"/><rect x="47" y="47" width="9" height="11" rx="1.6" fill="#64b5f6"/><rect x="58" y="47" width="9" height="11" rx="1.6" fill="#ffd54f"/><rect x="36" y="44.5" width="9" height="3.4" rx="1.6" fill="#b0bec5"/><rect x="47" y="44.5" width="9" height="3.4" rx="1.6" fill="#b0bec5"/><rect x="58" y="44.5" width="9" height="3.4" rx="1.6" fill="#b0bec5"/><path d="M84 58 L84 46" stroke="#8a6a42" stroke-width="2.6" stroke-linecap="round"/><path d="M89 58 L90 44" stroke="#a9805a" stroke-width="2.6" stroke-linecap="round"/><circle cx="90.4" cy="42.6" r="2.2" fill="#64b5f6"/>';
+    } else if (id === "dig") {
+      if (t >= 1) s += '<path d="M14 58 C18 44 28 38 38 37 C44 30 56 30 62 37 C74 38 82 46 84 58 Z" fill="#a9805a"/><path d="M30 47 C34 42 42 41 46 45" stroke="#8a6a42" stroke-width="2.4" fill="none" stroke-linecap="round"/><circle cx="34" cy="52" r="1.8" fill="#8a6a42"/><circle cx="58" cy="49" r="1.8" fill="#8a6a42"/><circle cx="50" cy="55" r="1.5" fill="#8a6a42"/><ellipse cx="82" cy="55" rx="4.6" ry="3" fill="#b0bec5"/>';
+      if (t >= 2) s += '<g transform="rotate(24 74 30)"><rect x="71.6" y="8" width="4.8" height="24" rx="2.2" fill="#b08954"/><path d="M68 32 L80 32 L77.5 45 C76.5 48 71.5 48 70.5 45 Z" fill="#90a4ae"/></g><ellipse cx="18" cy="56" rx="5.4" ry="3.4" fill="#90a4ae"/><ellipse cx="26" cy="58" rx="3.8" ry="2.4" fill="#b0bec5"/>';
+      if (t >= 3) s += '<path d="M8 47 C8 41 14 38 20 38 C26 38 32 41 32 47 Z" fill="#8a5a34"/><rect x="6" y="47" width="28" height="11" rx="1.6" fill="#a9713f"/><rect x="17.4" y="38" width="5" height="20" fill="#d9a441"/><rect x="6" y="51" width="28" height="3" fill="#d9a441"/><path d="M52 40 L56 34 L60 40 L56 45 Z" fill="#7fe7dc" stroke="#4db6ac" stroke-width="1.2"/><circle cx="42" cy="42" r="2.6" fill="#ffd54d"/><circle cx="64" cy="44" r="2.2" fill="#ffd54d"/>';
+    } else if (id === "build") {
+      if (t >= 2) s += '<rect x="5" y="44" width="17" height="13" rx="1.4" fill="#d9a05b"/><rect x="5" y="31" width="17" height="13" rx="1.4" fill="#b0bec5"/><rect x="5" y="18" width="17" height="13" rx="1.4" fill="#d9a05b"/><path d="M22 18 L30 11 L30 18 Z" fill="#e57373"/><rect x="29" y="6" width="2.2" height="12" fill="#8a6a42"/>';
+      if (t >= 3) s += '<path d="M54 16 L96 16 L96 22 L54 22 Z" fill="#8a5a34"/><rect x="58" y="22" width="36" height="36" fill="#cfd8dc"/><path d="M62 34 H90 M62 47 H90 M70 22 V34 M82 34 V47 M70 47 V58" stroke="#a7b6bc" stroke-width="1.6"/><path d="M69 58 L69 44 C69 38 83 38 83 44 L83 58 Z" fill="#5d4632"/><path d="M72.5 58 L72.5 45.5 C72.5 42 79.5 42 79.5 45.5 L79.5 58 Z" fill="#ffd54d"/>';
+      if (t >= 1) s += '<rect x="30" y="47" width="15" height="11" rx="1.4" fill="#b0bec5"/><rect x="37" y="36" width="15" height="11" rx="1.4" fill="#d9a05b"/><rect x="31" y="36" width="11" height="11" rx="1.4" fill="#a9805a"/>';
+    }
+    return '<svg viewBox="0 0 96 62">' + s + "</svg>";
+  }
+  function renderDecor() {
+    var d = $("dpDecor"); if (!d) return;
+    if (S.stage < 0) { d.innerHTML = ""; return; }
+    var html = "";
+    SKILLS.forEach(function (sk) { var t = decorTier(sk.id); if (t > 0) html += decorSVG(sk.id, t); });
+    d.innerHTML = html;
+  }
   
   var BGS = [
     [ "linear-gradient(165deg,#fff3e0,#ffe3c2)", "linear-gradient(165deg,#ffe9cf,#ffd3a1)", "linear-gradient(165deg,#ffdfae,#ffbe78)", "linear-gradient(160deg,#ffc37e,#ff8f52)", "linear-gradient(160deg,#ff9a44,#ef5d34)", "linear-gradient(155deg,#f97b2f,#c93350)", "linear-gradient(155deg,#ff8438,#93306e)" ],
@@ -376,6 +416,7 @@ var V9_ASSETS = {"SnowBotamonSprite": "data:image/png;base64,iVBORw0KGgoAAAANSUh
 
   function finishActivity() {
     var id = S.busySkill; S.busySkill = ""; S.busyUntil = 0;
+    var oldDecor = decorTier(id);
     S.skills[id] = (S.skills[id] || 0) + 1;
     var lv = skillLevel(id), name = cur().name;
     if (id === "dig") {
@@ -399,6 +440,8 @@ var V9_ASSETS = {"SnowBotamonSprite": "data:image/png;base64,iVBORw0KGgoAAAANSUh
         S.msg = name + " harvested a " + (gift === "sweetnut" ? "Sweet Nut" : "Happy Carrot") + " from the garden!";
       } else S.msg = name + " tended the garden. Growth stage: " + SKILL_NEXT.garden[g - 1 < 0 ? 0 : g - 1] + ".";
     }
+    var newDecor = decorTier(id);
+    if (newDecor > oldDecor) S.msg += " New backdrop piece: " + DECOR_NAMES[id][newDecor - 1] + " appeared behind " + name + "!";
     S.care++;
   }
 
@@ -573,7 +616,8 @@ var V9_ASSETS = {"SnowBotamonSprite": "data:image/png;base64,iVBORw0KGgoAAAANSUh
       nm.textContent = sk.name + " · Lv " + lv + (S.stage < sk.unlock ? " (locked)" : "");
       var fx = document.createElement("div"); fx.className = "fx";
       fx.textContent = S.stage < sk.unlock ? "Unlocks at a bigger stage." :
-        "Sessions: " + (S.skills[sk.id] || 0) + " · Now makes: " + SKILL_NEXT[sk.id][lv - 1] + (lv < 5 ? " · Next level: " + SKILL_NEXT[sk.id][lv] : " · Mastered");
+        "Sessions: " + (S.skills[sk.id] || 0) + " · Now makes: " + SKILL_NEXT[sk.id][lv - 1] + (lv < 5 ? " · Next level: " + SKILL_NEXT[sk.id][lv] : " · Mastered") +
+        " · Backdrop: " + decorTier(sk.id) + "/3" + (decorTier(sk.id) < 3 ? " (next piece at " + DECOR_AT[decorTier(sk.id)] + " sessions)" : " · Complete!");
       row.appendChild(nm); row.appendChild(fx);
       p.appendChild(row);
     });
@@ -629,6 +673,17 @@ var V9_ASSETS = {"SnowBotamonSprite": "data:image/png;base64,iVBORw0KGgoAAAANSUh
     var p = $("dpGuide");
     if (p.style.display === "none") return;
     p.innerHTML = "";
+    var bh = document.createElement("div"); bh.className = "dp-albumhead"; bh.textContent = "Backdrop pieces — earned by training skills";
+    p.appendChild(bh);
+    SKILLS.forEach(function (sk) {
+      var row = document.createElement("div"); row.className = "dp-item";
+      var nm = document.createElement("div"); nm.className = "nm"; nm.textContent = sk.name;
+      var fx = document.createElement("div"); fx.className = "fx";
+      var t = decorTier(sk.id);
+      fx.textContent = DECOR_NAMES[sk.id].map(function (n, i) { return (t > i ? "✓ " : DECOR_AT[i] + " sessions: ") + n; }).join(" · ");
+      row.appendChild(nm); row.appendChild(fx);
+      p.appendChild(row);
+    });
     LINES.forEach(function (L) {
       var h = document.createElement("div"); h.className = "dp-albumhead"; h.textContent = L.stages[2].name + " line";
       p.appendChild(h);
@@ -669,7 +724,7 @@ var V9_ASSETS = {"SnowBotamonSprite": "data:image/png;base64,iVBORw0KGgoAAAANSUh
       eggRow.style.display = "grid"; main.style.display = "none"; artCard.style.display = "none";
       $("dpChartCard").style.display = "none"; $("dpBar").style.display = "none";
       $("dpShop").style.display = "none"; $("dpSkills").style.display = "none"; $("dpAlbum").style.display = "none"; $("dpGuide").style.display = "none";
-      $("dpDaily").textContent = ""; $("dpRoom").innerHTML = "";
+      $("dpDaily").textContent = ""; $("dpRoom").innerHTML = ""; $("dpDecor").innerHTML = "";
       $("dpSprite").src = LINES[0].egg; $("dpPet").className = "dp-pet stage-0";
       $("dpSpeech").style.display = "none";
       $("dpName").textContent = "Choose your Digi-Egg";
@@ -700,6 +755,7 @@ var V9_ASSETS = {"SnowBotamonSprite": "data:image/png;base64,iVBORw0KGgoAAAANSUh
       return;
     }
     paintRoom();
+    renderDecor();
     eggRow.style.display = "none"; main.style.display = "block"; artCard.style.display = "block";
     $("dpChartCard").style.display = "block"; $("dpBar").style.display = "flex";
     var line = LINES[S.line];
