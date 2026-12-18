@@ -127,6 +127,19 @@
   .dp-pet.work-paint img { animation: dp-wpaint 1s ease-in-out infinite; }
   @keyframes dp-wpaint { 0%,100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg) translateY(-2px); } }
   .dp-pet.work-garden img { animation: dp-wgarden 1.4s ease-in-out infinite; }
+  .dp-prop { position: absolute; right: 9%; bottom: 28px; width: 66px; height: 66px; pointer-events: none; z-index: 3; }
+  .dp-prop svg { width: 100%; height: 100%; overflow: visible; }
+  .dp-drop { animation: dp-fall 0.9s linear infinite; }
+  .dp-drop.d2 { animation-delay: 0.3s; } .dp-drop.d3 { animation-delay: 0.6s; }
+  @keyframes dp-fall { 0% { transform: translateY(0); opacity: 0; } 25% { opacity: 1; } 100% { transform: translateY(13px); opacity: 0; } }
+  .dp-can { transform-origin: 46px 28px; animation: dp-tip 1.8s ease-in-out infinite; }
+  @keyframes dp-tip { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(-9deg); } }
+  .dp-brush { transform-origin: 20px 44px; animation: dp-sway 1s ease-in-out infinite; }
+  @keyframes dp-sway { 0%, 100% { transform: rotate(-8deg); } 50% { transform: rotate(10deg); } }
+  .dp-shovel { transform-origin: 34px 38px; animation: dp-rock 0.9s ease-in-out infinite; }
+  @keyframes dp-rock { 0%, 100% { transform: rotate(-6deg); } 50% { transform: rotate(7deg); } }
+  .dp-hammer { transform-origin: 44px 24px; animation: dp-tap 0.7s ease-in-out infinite; }
+  @keyframes dp-tap { 0%, 100% { transform: rotate(0deg); } 40% { transform: rotate(-20deg); } 60% { transform: rotate(4deg); } }
   @keyframes dp-wgarden { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
   .dp-btn:disabled { opacity: .45; cursor: default; }
 
@@ -155,6 +168,7 @@
       <div class="dp-warmglow" id="dpWarmGlow"></div>
       <div class="dp-speech" id="dpSpeech"></div>
       <div class="dp-poops" id="dpPoops"></div>
+      <div class="dp-prop" id="dpProp" style="display:none"></div>
     </div>
     <div class="dp-room" id="dpRoom"></div>
     <div class="dp-name" id="dpName">Choose your Digi-Egg</div>
@@ -514,6 +528,12 @@ var V9_ASSETS = {"SnowBotamonSprite": "data:image/png;base64,iVBORw0KGgoAAAANSUh
     S.msg = cur().name + " started " + sk.name.toLowerCase() + ". Right here at home.";
     save(); render();
   }
+  var PROPS = {
+    garden: '<svg viewBox="0 0 66 66"><ellipse cx="22" cy="57" rx="14" ry="5" fill="#8a6642"/><path d="M22 54 C22 46 21 42 18 36" stroke="#4d9e57" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M19 40 C12 40 9 34 9 30 C15 30 19 34 19 40Z" fill="#58b368"/><path d="M22 44 C22 37 26 32 32 31 C32 38 28 43 22 44Z" fill="#6cc477"/><g class="dp-can"><path d="M44 22 h13 v12 a3 3 0 0 1 -3 3 h-7 a3 3 0 0 1 -3 -3 Z" fill="#5b8dd9"/><path d="M44 27 L35 33 L37 37 L44 32Z" fill="#5b8dd9"/><circle cx="33" cy="37" r="3" fill="#4878b8"/><path d="M57 25 q5 3 0 7" stroke="#4878b8" stroke-width="3" fill="none"/></g><circle class="dp-drop" cx="31" cy="40" r="2" fill="#7ec3f0"/><circle class="dp-drop d2" cx="27" cy="40" r="1.7" fill="#7ec3f0"/><circle class="dp-drop d3" cx="35" cy="40" r="1.5" fill="#7ec3f0"/></svg>',
+    paint: '<svg viewBox="0 0 66 66"><path d="M20 12 L12 58 M34 12 L42 58 M27 34 L27 58" stroke="#8a6642" stroke-width="3.5" stroke-linecap="round"/><rect x="14" y="8" width="30" height="26" rx="2" fill="#fff7e8" stroke="#c9a86a" stroke-width="2"/><circle cx="35" cy="15" r="3.5" fill="#f2c14e"/><path d="M16 28 C22 20 28 24 32 19 C36 15 40 18 42 16 L42 32 L16 32Z" fill="#8fd0a8"/><g class="dp-brush"><rect x="16" y="40" width="4" height="14" rx="2" fill="#b3543f" transform="rotate(24 18 47)"/><path d="M23 52 l4 6 l-6 -1 Z" fill="#3f6fd8"/></g><circle cx="50" cy="50" r="2.4" fill="#e77fb0"/><circle cx="56" cy="55" r="2" fill="#f2c14e"/><circle cx="45" cy="57" r="1.8" fill="#58a05c"/></svg>',
+    dig: '<svg viewBox="0 0 66 66"><path d="M8 58 C10 46 20 40 30 40 C42 40 52 47 56 58 Z" fill="#8a6642"/><path d="M16 52 C20 47 26 45 30 45" stroke="#a67c52" stroke-width="3" fill="none" stroke-linecap="round"/><g class="dp-shovel"><rect x="31" y="8" width="4.5" height="22" rx="2" fill="#b3543f" transform="rotate(18 33 19)"/><path d="M38 27 C44 27 47 32 46 38 C45 43 41 45 37 44 C34 38 34 31 38 27Z" fill="#9aa1b1"/></g><circle cx="14" cy="34" r="2.2" fill="#8a6642"><animate attributeName="cy" values="34;28;34" dur="0.9s" repeatCount="indefinite"/></circle><circle cx="52" cy="30" r="1.8" fill="#a67c52"><animate attributeName="cy" values="30;25;30" dur="0.9s" begin="0.3s" repeatCount="indefinite"/></circle></svg>',
+    build: '<svg viewBox="0 0 66 66"><rect x="12" y="48" width="26" height="9" rx="2" fill="#c96f4a"/><rect x="16" y="39" width="26" height="9" rx="2" fill="#d98a5f"/><rect x="12" y="30" width="26" height="9" rx="2" fill="#c96f4a"/><g class="dp-hammer"><rect x="42" y="18" width="4" height="16" rx="2" fill="#8a6642" transform="rotate(28 44 26)"/><rect x="36" y="8" width="15" height="8" rx="2" fill="#9aa1b1" transform="rotate(28 44 12)"/></g></svg>'
+  };
   function foodName(id) { for (var i = 0; i < FOODS.length; i++) if (FOODS[i].id === id) return FOODS[i].name; return id; }
   function renderShop() {
     var shop = $("dpShop");
@@ -731,6 +751,8 @@ var V9_ASSETS = {"SnowBotamonSprite": "data:image/png;base64,iVBORw0KGgoAAAANSUh
       $("dpArt").src = c.art; $("dpArtCap").textContent = c.name + " · " + c.level + " · official art";
     }
     $("dpZzz").style.display = S.sleeping ? "block" : "none";
+    var _prop = $("dpProp"), _want = (busy() && PROPS[S.busySkill]) ? S.busySkill : "";
+    if (_prop.dataset.k !== _want) { _prop.dataset.k = _want; _prop.innerHTML = _want ? PROPS[_want] : ""; _prop.style.display = _want ? "block" : "none"; }
     $("dpWarmGlow").style.display = S.blanket ? "block" : "none";
     var au = $("dpAura");
     if (S.stage >= 0 && S.trait && TRAIT_STYLE[S.trait]) {
