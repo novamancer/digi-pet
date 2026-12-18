@@ -176,7 +176,7 @@
       </div>
       <div class="dp-btns" id="dpBtns"></div>
       <div class="dp-btns" id="dpActs"></div>
-      <div class="dp-foot"><span id="dpAge"></span><span><button class="dp-reset" id="dpNick">nickname</button> <button class="dp-reset" id="dpReset">start over</button></span></div>
+      <div class="dp-foot"><span id="dpAge"></span><span><button class="dp-reset" id="dpPause">pause</button> <button class="dp-reset" id="dpNick">nickname</button> <button class="dp-reset" id="dpReset">start over</button></span></div>
     <div id="dpNickRow" style="display:none;margin-top:8px;text-align:center"><input id="dpNickIn" maxlength="14" placeholder="Nickname" style="padding:6px 8px;border-radius:8px;border:1px solid var(--hatch-widget-border);background:var(--hatch-widget-surface);color:var(--hatch-widget-text);max-width:60%"> <button class="dp-reset" id="dpNickSave">save name</button></div>
     </div>
   </div>
@@ -310,7 +310,7 @@ var V9_ASSETS = {"SnowBotamonSprite": "data:image/png;base64,iVBORw0KGgoAAAANSUh
   var HATCH_MIN = 45, HATCH_WARMTH = 40;
   var STAGE_AT = [0, 75, 210, 420, 780, 1230];
   var GATES = { 3: 20, 4: 35, 5: 55 };
-  var DEFAULTS = { line: -1, stage: -1, bornAt: 0, hatchAt: 0, lastTick: 0, hunger: 80, happy: 80, energy: 90, warmth: 70, blanket: false, poops: 0, care: 0, training: 0, sleeping: false, msg: "",
+  var DEFAULTS = { line: -1, stage: -1, bornAt: 0, hatchAt: 0, lastTick: 0, hunger: 80, happy: 80, energy: 90, warmth: 70, blanket: false, poops: 0, care: 0, training: 0, sleeping: false, paused: false, pauseStart: 0, msg: "",
     gold: 0, perfectCarry: 0, inv: {}, mistakes: 0, mistStage: -1, critSince: 0, trait: "", sick: false, gen: 1, banked: 0,
     daily: { date: "", feed: 0, play: 0, snug: 0, done: false },
     skills: { garden: 0, paint: 0, dig: 0, build: 0 }, busySkill: "", busyUntil: 0, room: [], paintings: [], lineage: [], photos: [], seen: {}, adults: 0, adultCounted: false, nick: "" };
@@ -392,6 +392,7 @@ var V9_ASSETS = {"SnowBotamonSprite": "data:image/png;base64,iVBORw0KGgoAAAANSUh
     if (S.line < 0) { render(); return; }
     dailyReset();
     var now = Date.now();
+    if (S.paused) { S.lastTick = now; render(); return; }
     var mins = Math.min((now - (S.lastTick || now)) / 60000, 720);
     var awayLong = mins >= 120;
     if (mins > 0) {
@@ -752,6 +753,7 @@ var V9_ASSETS = {"SnowBotamonSprite": "data:image/png;base64,iVBORw0KGgoAAAANSUh
     var poops = $("dpPoops"); poops.innerHTML = "";
     for (var i = 0; i < S.poops; i++) { var d = document.createElement("div"); d.className = "dp-poop"; poops.appendChild(d); }
     var a = S.stage < 0 ? eggAge() : ageMin();
+    var _pb = $("dpPause"); if (_pb) _pb.textContent = S.paused ? "resume" : "pause";
     $("dpAge").textContent = "Age " + (a < 60 ? Math.floor(a) + " min" : (a / 60).toFixed(1) + " hrs") + " · Care " + S.care + " · Training " + S.training + " · Mistakes " + S.mistakes;
     if (!($("dpStatus").textContent.indexOf("more care to evolve") >= 0 && S.msg === "")) $("dpStatus").textContent = statusText();
     renderButtons(); renderShop(); renderSkills(); renderAlbum(); renderGuide();
@@ -842,6 +844,23 @@ var V9_ASSETS = {"SnowBotamonSprite": "data:image/png;base64,iVBORw0KGgoAAAANSUh
     S.msg = S.nick ? "Nickname set: " + S.nick : "Nickname cleared.";
     save(); render();
   });
+  function togglePause() {
+    var now = Date.now();
+    if (!S.paused) {
+      S.paused = true; S.pauseStart = now;
+      S.msg = "Paused: time is frozen for " + (S.stage < 0 ? "your egg" : cur().name) + " until you resume.";
+    } else {
+      var d = now - (S.pauseStart || now);
+      if (S.bornAt) S.bornAt += d;
+      if (S.hatchAt) S.hatchAt += d;
+      if (S.busyUntil) S.busyUntil += d;
+      if (S.critSince) S.critSince += d;
+      S.paused = false; S.pauseStart = 0; S.lastTick = now;
+      S.msg = "Welcome back: time is moving again.";
+    }
+    save(); render();
+  }
+  $("dpPause").addEventListener("click", togglePause);
   $("dpReset").addEventListener("click", function () {
     if (S.line >= 0 && S.stage >= 0) {
       S.lineage.push({ gen: S.gen || 1, lineName: LINES[S.line].stages[2].name, form: cur().name, trait: S.trait });
@@ -860,12 +879,5 @@ var V9_ASSETS = {"SnowBotamonSprite": "data:image/png;base64,iVBORw0KGgoAAAANSUh
 </script>
 
 
-<script>
-  if ('serviceWorker' in navigator) {
-    window.addEventListener('load', function () {
-      navigator.serviceWorker.register('sw.js').catch(function () {});
-    });
-  }
-</script>
 </body>
 </html>
