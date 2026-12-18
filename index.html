@@ -429,6 +429,7 @@ var V9_ASSETS = {"SnowBotamonSprite": "data:image/png;base64,iVBORw0KGgoAAAANSUh
       }
       S.lastTick = now;
     }
+    if (S.busyUntil && S.busyUntil - now > 3 * 60000) S.busyUntil = now + 3 * 60000;
     if (S.busyUntil && now >= S.busyUntil && S.stage >= 0) finishActivity();
     if (S.stage < 0 && eggAge() >= HATCH_MIN && S.warmth >= HATCH_WARMTH) {
       S.stage = 0; S.hatchAt = now; S.blanket = false;
@@ -505,6 +506,7 @@ var V9_ASSETS = {"SnowBotamonSprite": "data:image/png;base64,iVBORw0KGgoAAAANSUh
     }
   }
   function startActivity(sk) {
+    if (S.paused) { S.msg = "Paused: tap resume before starting anything new."; save(); render(); return; }
     if (busy() || S.sleeping || S.stage < 0) return;
     if (S.energy < 10) { S.msg = cur().name + " is too tired. Rest first."; save(); render(); return; }
     S.energy = clamp(S.energy - 10);
