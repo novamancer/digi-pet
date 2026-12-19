@@ -1062,6 +1062,14 @@ var V9_ASSETS = {"SnowBotamonSprite": "data:image/png;base64,iVBORw0KGgoAAAANSUh
         var fx = document.createElement("div"); fx.className = "fx";
         fx.textContent = seen ? (FACTS[st.name] || "") : "Not yet discovered. Hatch and evolve to meet this one.";
         row.appendChild(nm); row.appendChild(fx);
+        if (seen && st.art) {
+          row.style.cursor = "pointer";
+          row.addEventListener("click", function () {
+            $("dpArtLbImg").src = st.art;
+            $("dpArtLbCap").textContent = st.name + " · " + st.level + (st.placeholder ? " · placeholder art" : " · official art");
+            $("dpArtLightbox").classList.add("open");
+          });
+        }
         p.appendChild(row);
       });
     });
