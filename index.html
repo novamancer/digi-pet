@@ -251,6 +251,33 @@ var V9_ASSETS = {"SnowBotamonSprite": "data:image/png;base64,iVBORw0KGgoAAAANSUh
   ];
   LINES.push({ egg: V9_ASSETS.GatomonEgg, eggName: "Ver.4 Egg", stages: [{ name: "SnowBotamon", level: "Baby I", sprite: V9_ASSETS.SnowBotamonSprite, art: V9_ASSETS.SnowBotamonArt }, { name: "Nyaromon", level: "Baby II", sprite: V9_ASSETS.NyaromonSprite, art: V9_ASSETS.NyaromonArt }, { name: "Salamon", level: "Child", sprite: V9_ASSETS.SalamonSprite, art: V9_ASSETS.SalamonArt }, { name: "Gatomon", level: "Adult", sprite: V9_ASSETS.GatomonSprite, art: V9_ASSETS.GatomonArt }, { name: "Angewomon", level: "Ultimate", sprite: V9_ASSETS.AngewomonSprite, art: V9_ASSETS.AngewomonArt }, { name: "Magnadramon", level: "Mega", sprite: V9_ASSETS.MagnadramonSprite, art: V9_ASSETS.MagnadramonArt }] });
   LINES.push({ egg: V9_ASSETS.PalmonEgg, eggName: "Ver.5 Egg", stages: [{ name: "Yuramon", level: "Baby I", sprite: V9_ASSETS.YuramonSprite, art: V9_ASSETS.YuramonArt }, { name: "Tanemon", level: "Baby II", sprite: V9_ASSETS.TanemonSprite, art: V9_ASSETS.TanemonArt }, { name: "Palmon", level: "Child", sprite: V9_ASSETS.PalmonSprite, art: V9_ASSETS.PalmonArt }, { name: "Togemon", level: "Adult", sprite: V9_ASSETS.TogemonSprite, art: V9_ASSETS.TogemonArt }, { name: "Lillymon", level: "Ultimate", sprite: V9_ASSETS.LillymonSprite, art: V9_ASSETS.LillymonArt }, { name: "Rosemon", level: "Mega", sprite: V9_ASSETS.RosemonSprite, art: V9_ASSETS.RosemonArt }] });
+  var BRANCH_ART = {"Numemon": {"sprite": "data:image/gif;base64,R0lGODlhJAAkAIEAAP///wAAAP8A/wAAACH5BAEAAAIALAAAAAAkACQAQAjKAAUIHEiwoMGDCBEGWBggoQCGDR0ehEixokWFAQBo3GjR4saPHDuKHFnR4cKPCw2eDClxYkSMLQmu1EiSIUiWDzMCmHmzp0+aL12mTAgx5sCVRQsiZWhUZlCVT5sKHApTas6fWHFCRanTJ0+uTrOK7QkR6NexYK2qXcuWKFO3VGPyjDu1686oGM1GXUpXYlKMfY0GPoq36eC6bXOaLNyy5sjGdtGm3Rqypte9ds9yvRwWpOPIniNqlnx5KWmsQ/mCJh33s+u3iaUGBAA7", "art": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPAAAADwCAIAAACxN37FAAACrklEQVR42u3dwW3DMAxAUanwCJmiE3T/UyfoFNlBHSE8CIQovncO6rj9IAyUkOff+3fALb78ChA0CBoEDYJG0CBoEDQIGgSNoEHQIGgQNAgaQYOgQdAgaBA0ggZBg6Bhj6fil/5+/Wz5ORXPJOl87yY0HjlA0CBoEDQIGkGDoEHQIGgQNA0ct8sR2VVYa2251pzz42cydx4637sJDYJG0CBoEDQIGgSNoEHQIGgQNIwxip7LERHZVXDvJjQIGgQNgkbQIGgQNAgaBI2gQdBwmON2OSJnQezaVTjt3InO925Cg6ARNAgaBA2CBkEjaBA0CBoEDWOMoudyRPYQIu8rudWtexomNIIGQYOgQdAgaAQNggZBg6BB0AgaBA2CBkGDoBE0CBoEDYIGQSNoEDQIGgQNgkbQIGgQNAgaQYOgQdAgaBA0Lc2K7+Po/P6U05zWjwmNRw4QNAgaBI2gQdAgaBA0CBpBQ3HPaV8osqex1vKXO8Sc8+NnMvc9TGg8coCgQdAgaAQNggZBg6BB0Agaikvd5cjc04jsGNwqc9clcq3MfQ8TGo8cIGgQNAgaQYOgQdAgaBA0gobins43X/F8j847KiY0ggZBg6BB0CBoBA2CBkGDoEHQNLBtl6Piu1HsReTIPLvDhMYjBwgaBA2CRtAgaBA0CBoEjaChuGvP5ah45gYmNAgaQYOgQdAgaBA0ggZBg6BB0LQX2uXYdeZG5OwFOxj32XXmhgmNRw4QNAgaBA2CRtAgaBA0CBoETQPHncth36OWzD0NExqPHCBoEDQIGgSNoEHQIGgQNAiaBrbtckT+p1/xWpjQIGgQNAgaQYOgQdAgaBA0ggZBQ6KZeWYCmNAgaAQNggZBg6BB0AgaBA2CBkGDoBE0CBoEDYIGQSNoEDQIGgQNgkbQUMQ/505d4UpPd8IAAAAASUVORK5CYII="}, "Monzaemon": {"sprite": "data:image/gif;base64,R0lGODlhJAAkAIEAAP///wAAAP8A/wAAACH5BAEAAAIALAAAAAAkACQAQAjbAAUIHBigoMGBCBMaPJiwYUEAEAE8jEhxIsSCDREu3MixI0eHBimKHEnyIkONHgNkFJBSZcaJC01ylBnA5EqBFiN6HIlRYU2JP0sKFQnTJc6gRDuW7AmSp1GfTm+yRDo0qtSpS0OSZHo1Z1WgUr1+rdqzaNaKVHX+5Cp2bNKVYrmitHq1rl24G+t+vBn36dy3L9dq3Qm0aNi0buUGRntWrV7EhSErbpp0JuDHbm12bcl579/MZF2aBb1V8GinjEtrjknaqeK2pCdjLW2ZLtTLt9Hi9bi7493fVwMCADs=", "art": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPAAAADwCAIAAACxN37FAAAC3klEQVR42u3d0W3rMAxAUavQHJkk42eSLOJuEPODIETpnO8HVM+9IAyUkMf9/Vywiz+PAEGDoEHQIGgEDYIGQYOgQdAIGnqbqx1ovN5lP2vXPZaTn6EJjVcOEDQIGgSNoEHQIGgQNAgaQUNzpbsckR2D+77rzjPG83kW21XwDE1ovHKAoEHQIGgQNIIGQYOgQdAgaLY2Ox46sj8QEdl5yPpZWSrPXLkTYkKDoBE0CBoEDYIGQSNoEDQIGgQN13UV73JE7mcI3fNQuGPQcZ8h68wd7y0xofHKAYIGQYOgETQIGgQNggZBI2hobp78n19tb2TXM5vQIGgQNIIGQYOgQdAIGgQNggZBQ9jRuxyV91dknefkPQ0TGkGDoEHQIGgQNIIGQYOgQdAgaA4wPYLfsvY0sn6WXQ4TGkGDoEHQIGgQNIIGQYOgQdAgaLa23C7H/f08/pvKnYdddydCzzDwuzChQdAgaAQNggZBg6BB0AgaBA2ChlSj8u/14/X2xA9U2ZgJjVcOEDQIGgSNoEHQIGgQNAgaQUNzafdyRPY0fB/kTJV3gJjQeOUAQYOgQdAIGgQNggZBg6ARNDQX2uXI2tOo/DYKNbJ+p1n7HiY0XjlA0CBoEDSCBkGDoEHQIGgEDc1Nj+C3yv0Tuy4mNAgaQYOgQdAgaBA0ggZBg6BB0BwvtMsRuQ8hsofQUeXuxK57Gr6xAoIGQSNoEDQIGgSNoEHQIGgQNISl3csR2vcIfKuF/WTtaZjQeOUAQYOgQdAgaAQNggZBg6BB0BzAN1YerHbfiG+smNAIGgQNggZBg6ARNAgaBA2CBkGztaN3OSq//VF65oP3PUxoBA2CBkGDoBE0CBoEDYIGQSNoaG65XY7V7sHo6ORnaEIjaBA0CBoEjaBB0CBoEDQIGkFDc2O1eyfAhAZBI2gQNAgaBA2CRtAgaBA0CBpBg6BB0CBoEDSCBkGDoEHQIGgEDYKGBfwDGSKFGAs4l2cAAAAASUVORK5CYII="}, "Tyrannomon": {"sprite": "data:image/gif;base64,R0lGODlhJAAkAIEAAP///wAAAP8A/wAAACH5BAEAAAIALAAAAAAkACQAQAjLAAUIHEiwoMGDCAkGCACgocOHEAEsTEhRwMKIGCUGEHhRY0WLDCEu7Phw4seTKBGSzOgxpcKRMGE2NOmSY0yWIkPSPLiy5MaBK3dSjEn0Z02QM0PiFFqxo1OdRY++XGoU6EiVUHtilNlyqFKcDplijbgzaFWsRa9aJSq1rdu3L9OKTamV7NmTT8F2xftV79yxGpMmZVtT7sikcJGyZArTq17Eiuc+rZvzKdrDjy3zfRz2ruPKffd+9jm180fKZb/+XSs3bszEsGMPDAgAOw==", "art": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPAAAADwCAIAAACxN37FAAACrElEQVR42u3dwY0CMQxA0QRNNdRA+dRAO0MJ+GCsOHnvvNqF4ctCWiuZ9+c9YBcPjwBBg6BB0CBoBA2CBkGDoEHQCBoEDYIGQYOgETQIGgQNggZBI2gQNAgaclwdX/R8vrb8MJyRYkKDoBE0CBoEDYIGQSNoEDQIGgTN8Zbb5Yjsadz3veWHMef8/d7te5jQCBoEDYIGQYOgETQIGgQNggZBs7PSXY6sPY3QzkPDfY+0937wvocJjaBB0CBoEDSCBkGDoEHQIGgEDc21vGNl13M5MKFB0AgaBA2CBkGDoBE0CBoEDYLmeC13ObLO5aj8PZjQIGgEDYIGQYOgQdAIGgQNggZBQ0DpLkfk7o+svYjVfo/7U0xoEDSCBkGDoEHQIGgEDYIGQYOgIWDuuhswn6+fP9PxrpbV9j0izzki6zWb0PjKAYIGQYOgETQIGgQNggZBI2horucdK5vuaURUnu+R9Zwr76AxofGVAwQNggZBI2gQNAgaBA2CRtDQ3HK7HKvtD3TcCVltv8KEBkGDoBE0CBoEDYJG0CBoEDQIGsJ6nstx8J5GpcozQExoEDSCBkGDoEHQIGgEDYIGQYOgYYwxxqz8P3vpGzv4Hpa0Z7jYnoYJja8cIGgQNAgaBI2gQdAgaBA0CJoDXB5BDWeJmNAgaAQNggZBg6BB0AgaBA2CBkFDQM87VhY7c6Py/IrQ3zp438OERtAgaBA0CBpBg6BB0CBoEDSChuaW2+VwNwomNAgaQYOgQdAgaBA0ggZBg6BB0Bys57kcSfeV7Ork52NCI2gQNAgaBI2gQdAgaBA0CBpBQ3Mz6+4PMKFB0CBoBA2CBkGDoEHQCBoEDYIGQYOgETQIGgQNggZBI2gQNAgaBI2gQdAgaBA0CBpBg6BB0CBoEDSCBkGDoOEPvsnUb15gtCxTAAAAAElFTkSuQmCC"}, "Yukidarumon": {"sprite": "data:image/gif;base64,R0lGODlhJAAkAIEAAP///wAAAP8A/wAAACH5BAEAAAIALAAAAAAkACQAQAjFAAUIHEiwoIAACAMYXMiwIEIAAB5CjBgAIsKGDhMSTMix40aNCyVOHElRJEmLCjEe9BiSpcqWJ1G+xGiS48iLM03G3EkSJ0OdPE/6nPnxZkqiPysGpYg041KmTZ3GHEpTqc2nE69SXYl16VaBQLsarSq0I9CvUdM25ahWZc2jbQeGhdp27li1Et/KxKs0KNqXb9/G5ToVLmCQYM26XLk1b0KxJa0aJgy5bNLKhS/zvLoTrV2xfylXDp24rFnLORd/ZDs4bkAAOw==", "art": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPAAAADwCAIAAACxN37FAAACt0lEQVR42u3di6nDMAxA0bpkhg7R/WfJEFkiHcGCqMKfcwZ4n/QiAhV2O6/7Bat4ewQIGgQNggZBI2gQNAgaBA2CRtAwt8MjeO77aSk/x16NCQ2CRtAgaBA0CBoEjaBB0CBoEDTbs8vREdnTuO+cHYzW+r/LvocJjaBB0CBoEDQIGkGDoEHQIGgQNEvbepejck8jIvK77HuY0AgaBA2CBkGDoBE0CBoEDYIGQbO0ZXc5RtvTyGLfw4TGKwcIGgQNggZBI2gQNAgaBA2CZmnuWOmI7EVU3rEy4/6JCQ2CBkEjaBA0CBoEjaBB0CBoEDSE2eXoGO2OFUxoBA2CBkGDoEHQCBoEDYIGQYOgWZpdjgSR8zQi7HKY0CBoBA2CBkGDoEHQCBoEDYIGQbO9ZXc5zqu/F5F1p0nlDkbkb4787yY0CBoEDYIGQSNoEDQIGgSNoEHQMKTSXY7vJ+f8ispdhawzN2Y04+dlQuOVAwQNggZBI2gQNAgaBA2CRtAwuZb1PXvke//I+RXuKyn64Aufc+VZIiY0XjlA0CBoEDSCBkGDoEHQIGgEDZNLO5ej8k4Tnst6zqPd+WJC45UDBA2CBkEjaBA0CBoEDYJG0CBoEDQIGgSNoEHQIGgQNAgaQYOgQdCQ5PAInnMvjAkNggZBI2gQNAgaBA2CRtAgaBA0JLHLkcAOhgkNggZBI2gQNAgaBA2CRtAgaBA0JCnd5Tiv/s5D5IwLuxM1Ip9F5DM1oUHQIGgEDYIGQYOgETQIGgQNgoYw53J0ZN2fksUeiwmNoEHQIGgQNAgaQYOgQdAgaBA0SxtulyPr7I7Kv6fSzv+7CY1XDhA0CBoEDYJG0CBoEDQIGgTNBtqM39eDCY2gQdAgaBA0CBpBg6BB0CBoEDSCBkGDoEHQIGgEDYIGQYOgETQIGgQNf/YD/8R27XiHywQAAAAASUVORK5CYII="}, "Unimon": {"sprite": "data:image/gif;base64,R0lGODlhJAAkAIEAAP///wAAAP8A/wAAACH5BAEAAAIALAAAAAAkACQAQAjEAAUICBBAoMGDCBMqVEgQAICGDiM6JHgQosSJBRcatHixo0SKGhNyBClwZMaQKFNqJMiy5UmULRe6ZNmR48eXKW163EkSZoCbFX9G7BlUpVGGQmvi3Ehz6EudPJsqNQp158OlIatadUo16VauR00GBRp25lOzR9P6VMt2INa2Ms0SXckybtS4YplivKvXY0+tF1vyFWlW6WCVgKeW/er3LWHGh+1CVpzTK+O5Wb3+1ewYKdmSnNPmBf0ZMVqmM+GqXq0yIAA7", "art": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPAAAADwCAIAAACxN37FAAAClklEQVR42u3dwYnDMBBA0Si4BJ/df105uwelgtgDGQbJeu+8LI7yEYYMUjs//QVP8bYECBoEDYIGQSNoEDQIGgQNgkbQMLct6x/tR7v9G3Mj2KFB0AgaBA2CBkGDoBE0CBoEDYKGS61yvsK8B3ZoEDSCBkGDoEHQIGgEDYIGQYOg4dI22gNF5j0qrTxbkvVdVK6hHRqvHCBoEDQIGkGDoEHQIGgQNIKGyQ03y9H7WLMTrc13lkjWDEbWd1G5hnZovHKAoEHQIGgEDYIGQYOgQdAIGiaXNssRmR+IzAZEfvevnPfIeuasWYWsdbZDg6BB0CBoEDSCBkGDoEHQCBoEDUNyLkfRM0fmPWZcn9HOLbFD45UDBA2CBkEjaBA0CBoEDYJG0DC5tFmOyO/1WfMMWUabizCnYYcGQSNoEDQIGgQNgkbQIGgQNAia5ZWey1H5u3/kLpJKK997YocGQYOgETQIGgQNgkbQIGgQNAgawjZLwC9Zd8e4YwUEDYJG0CBoEDQIGkGDoEHQIGgIM8vBX0ab97BD45UDBA2CBkEjaBA0CBoEDYJG0CBoEDQIGgSNoEHQIGgQNAgaQYOgQdCQ5LHnckTOeYicFxE5d2Jl7lgBQYOgETQIGgQNggZBI2gQNAgaUrljpUjlzMN+rDujYodG0CBoEDQIGkGDoEHQIGgQNIIGQYOgQdAgaAQNggZBg6BB0AgaBA2CBkGDoBE0CBoEDYIGQSNoEDQIGgQNguZx3LFyI3I3is9lhwZBg6ARNAgaBA2CBkEjaBA0CBqStPPTrQJ2aBA0CBoEjaBB0CBoEDQIGkGDoEHQIGgQNIIGQYOgQdAgaAQNggZBg6BB0AgaBA2CBkGDoBE0CBoEDYIGQSNoGNUXgHRo9QsVEfUAAAAASUVORK5CYII="}, "BlackGatomon": {"sprite": "data:image/gif;base64,R0lGODlhJAAkAIEAAP///wAAAP8A/wAAACH5BAEAAAIALAAAAAAkACQAQAi6AAUIHEiwoMGDCAkGWMiwocOHDBMehEgxgMGFEhVWxFiQo0SKGh9mHCgyY8mPG1N6TAigJQCVDV0CELgS4UkBG0fStKhzZ0+QEyGOjPmSoUyiDX/CvDl0qUONCI/ClNnSp06VUHvifEqSq9avYMOK7fq1ZkKmQZOaFJrW61mnQFEubEmUrtGiZi/CZdt0L8+yTvXK3ZvVoNSlMq0adomYquK1OTv+vZqyMGW1O+NejtgVs1bNmseKFhAQADs=", "art": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPAAAADwCAIAAACxN37FAAACtklEQVR42u3dwU3EMBBAUQ9KB9AA3KD/Wpbb0sBSg6kAEglrNLbfO0ci63xZkRg5cb89GqziyRIgaBA0CBoEjaBB0CBoEDQIGkGDoEHQIGgQNIIGQYOgQdAgaAQNggZBwxhHtRt6+3g5vcZZItbQDo1XDhA0CBoEDYJG0CBoEDQIGgTNoiLzf/pXZgxGWXVWwRraofHKAYIGQYOgQdAIGgQNggZBg6BZ2rHqD5vxbIrMOQ07NAgaBA2CBkEjaBA0CBoEjaBB0FDSsfOPNzthhwZBg6BB0AgaBA2CBkGDoBE0CBqKmXKWo/d+ek1EpP2tKzLvZ9TfskODoEHQIGgEDYIGQYOgQdAIGgQN6aac5cicVag2F7HznIYdGkGDoEHQIGgQNIIGQYOgQdAgaDYQ99uj1A357kmOas/dDg2CRtAgaBA0CBoEjaBB0CBoEDS01grOclxh3uNvmc/0yrPIvB87NF45QNAgaBA0ggZBg6BB0CBoBA2TK/eNFXMaOWvoXA4QNAgaBA2CRtAgaBA0CBpBg6ChpNRZjtf359Nreu+n10SEJ/fPNbzi6/PbDg2CBkGDoBE0CBoEDYIGQSNoEDTkOizBXEbNadihQdAgaBA0CBpBg6BB0CBoBA2ChpJi1W9trPqtlsznNeO3WuzQeOUAQYOgQdAIGgQNggZBg6ARNEzOuRybmnFOww6NVw4QNAgaBA2CRtAgaBA0CBoEzQamnOXIPHNj1DzDqHte9bwROzQIGkGDoEHQIGgQNIIGQYOgQdDQWnMux5JW/W6OHRpBg6BB0CBoEDSCBkGDoEHQIGg2UG6Ww7kTOWu46ryHHRpBg6BB0CBoBA2CBkGDoEHQCBomFzuf4YAdGgQNggZBI2gQNAgaBA2CRtAgaBA0CBoEjaBB0CBoEDQIGkGDoEHQIGj4xQ82fVWWH4eZlQAAAABJRU5ErkJggg=="}, "Vegiemon": {"sprite": "data:image/gif;base64,R0lGODlhJAAkAIEAAP///wAAAP8A/wAAACH5BAEAAAIALAAAAAAkACQAQAjKAAUIHEiQYIAABhEWXMhw4EEAECNKnAjgYMOEDylqpHjQ4sWEGyV6/EiypMmSGSGOPOkwQMiXFRUuzNjRJUyRHVXKLEjTZsqYOnWybKmz59CZNZMqHdrzplGSP4sm5bgTJNCbGp8mtPpy5cqGUWF+vai0rNmOR9OqFei16loBPbW+ZWtT6Fy4Z5ceDdvVLVifdUPK/Ys1q1+egaXWpPpxceGJNZEGfYzTLl2plB2Pbet051jCYg83Thz6ZNOrkwczzMsa7d3XsAsGBAA7", "art": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPAAAADwCAIAAACxN37FAAAC1klEQVR42u3d4WnDMBCAUat4gAyRMTJ+xugQ3cDdID7IIXS6936HJrY/hKGHNH7/3gfs4sctQNAgaBA0CBpBg6BB0CBoEDSChtpOt+Cz5+N1+5mseZiZ32WFBkGDoEHQIGgEDYIGQYOgETQIGpbUepYjMjtxXdftZ8YYKb8n67s6z3tYoRE0CBoEDYJG0CBoEDQIGgSNoKG41rMckZmHyOxEZAYjwpyGFRoEjaBB0CBoEDQIGkGDoEHQIGjaG7vOBkT23Ohs1+duhUbQIGgQNAgaQYOgQdAgaBA0gobiSu7LkXU2Sme77gFihcYrBwgaBA2CRtAgaBA0CBoEjaChuOVmObLmNGaejbKarGuvOO9hhcYrBwgaBA2CRtAgaBA0CBoEjaChuHPXC+u8L0fna7dCI2gQNAgaBI2gQdAgaBA0CBpBQ3GnW/BZZG+KmZwdY4VG0CBoEDQIGgSNoEHQIGgQNAiarU2d5Yicn7IasxPfP9OZ57BYofHKAYIGQYOgETQIGgQNggZBI2goLm2WI/I//chcxGr7YDDnmWbNe1ih8coBggZBg6ARNAgaBA2CBkEjaCiu5BkrkdkA+2l8fw+t0CBoEDQIGkGDoEHQIGgQNIIGQcN0abMckX0VZu7P0HneY7X77IwVEDQIGkGDoEHQIGgEDYIGQYOgIWzqvhwz/6dPz2dqhcYrBwgaBA2CRtAgaBA0CBoEjaChuJJnrDwfr9vPdD5jJXLtq+2nYYUGQSNoEDQIGgQNgkbQIGgQNAgajuNYcJYja04j64yVmWe1rPabK857WKHxygGCBkGDoBE0CBoEDYIGQSNoKK7kvhyRGYOKf2fX32yFBkGDoBE0CBoEDYJG0CBoEDQIGsJGxXM0wAqNoEHQIGgQNAgaQYOgQdAgaBA0ggZBg6BB0CBoBA2CBkGDoBE0CBoEDYIGQSNoEDQIGgQNgkbQIGgQNAgaBE0b/4/jfq6DbnF/AAAAAElFTkSuQmCC"}};
+
+  // ---- Branching evolution, V-Pet style ----
+  // At Child -> Adult the pet's record for the Child stage picks its Adult form, like the 1997 toys:
+  // 0-1 care mistakes and 8+ training -> the line's usual Adult; 4+ mistakes -> Numemon; anything else -> an alternate Adult.
+  // Both Adults of a line go on to the same Ultimate and Mega. A Numemon with 0-1 mistakes and 8+ training in its
+  // Adult stage becomes Monzaemon (a final form); otherwise it stays Numemon.
+  // The new forms use placeholder pixel art (BRANCH_ART) until real art is supplied.
+  var BEST_MAX_MIST = 1, BEST_MIN_TRAIN = 8, NUMEMON_MIST = 4;
+  function branchForm(name, level) { return { name: name, level: level, sprite: BRANCH_ART[name].sprite, art: BRANCH_ART[name].art, placeholder: true }; }
+  var ALT_ADULTS = ["Tyrannomon", "Yukidarumon", "Unimon", "BlackGatomon", "Vegiemon"].map(function (n) { return branchForm(n, "Adult"); });
+  var NUMEMON = branchForm("Numemon", "Adult"), MONZAEMON = branchForm("Monzaemon", "Ultimate");
+  function formAt(line, stage, branch) {
+    if (stage < 0) return null;
+    if (stage < 3 || !branch) return LINES[line].stages[stage];
+    if (branch === "alt") return stage === 3 ? ALT_ADULTS[line] : LINES[line].stages[stage];
+    if (branch === "nume") return stage === 3 ? NUMEMON : (stage === 4 ? MONZAEMON : null);
+    return LINES[line].stages[stage];
+  }
+  function formByName(n) {
+    for (var li = 0; li < LINES.length; li++) for (var si = 0; si < LINES[li].stages.length; si++) if (LINES[li].stages[si].name === n) return LINES[li].stages[si];
+    if (BRANCH_ART[n]) return n === "Numemon" ? NUMEMON : n === "Monzaemon" ? MONZAEMON : ALT_ADULTS.filter(function (f) { return f.name === n; })[0];
+    return null;
+  }
+  function stageTrain() { return Math.max(0, (S.training || 0) - (S.trainStage || 0)); }
+  function goodRecord() { return S.mistakes <= BEST_MAX_MIST && stageTrain() >= BEST_MIN_TRAIN; }
+  function adultBranch() { return goodRecord() ? "" : (S.mistakes >= NUMEMON_MIST ? "nume" : "alt"); }
   var SPEECH = {"egg": ["...", "(wobble)", "tap tap...?", "warm...", "mmm...", "(tiny heartbeat)", "who's out there?", "cozy and dark in here", "(wiggle)", "almost...", "dreaming of the sky", "snug snug", "...warm hands?", "(a soft knock back)", "growing...", "little claws, soon", "the world hums out there", "sleepy egg", "...", "rock me gently", "I can hear you", "soon, soon", "(happy wobble)", "staying warm?"], "Botamon": ["bota.", "(blows a tiny bubble)", "warm blob, happy blob", "bo... ta...", "I am mostly mouth", "sniff? I AM the sniff", "little black jellybean, big dreams", "bloop."], "Koromon": ["I bite affectionately.", "look at these ears. LOOK.", "koro koro... that's me rolling", "I could eat a whole meat. A WHOLE one.", "bouncy is a lifestyle", "teeth: yes. regrets: no", "your finger looked like a snack, sorry", "pink and ready to roll"], "Agumon": ["Pepper Breath is just spicy sneezing.", "I ate three meats and I dream of a fourth.", "agu agu... sorry, mouth full.", "I'm not short, I'm concentrated dinosaur.", "one day: Greymon. Remember this face.", "my claws are for hugging. Mostly.", "adventure smells like barbecue", "I would fight a fridge for you.", "loyal? I'm basically a dog with scales.", "nap hard, roar harder."], "Greymon": ["Nova Blast warms up like this: ahem.", "the skull helmet? All natural. Grew it myself.", "I stomp and the ground says sorry.", "small arms, enormous heart.", "every roar is just saying your name loudly", "I was cute once. Now I'm handsome-cute.", "dinosaurs never went extinct. We evolved.", "protect first. snack second. ...snack tied.", "my horns have horns. Basically.", "the ground fears my bedtime."], "MetalGreymon": ["half dinosaur, half hardware store.", "Trident Arm: for opening very large cans.", "missiles in the chest. For emergencies. And parties.", "the metal claw still gives gentle pats. Carefully.", "I rust only in my feelings.", "upgraded: everything except the appetite.", "war is loud. I am louder.", "this helmet has a helmet. Redundancy.", "I remember being a blob. Growth is real.", "cyborg hugs require consent and padding."], "WarGreymon": ["Terra Force is just a hug at orbital speed.", "the shield on my back has seen things.", "Dramon Killers. They also open letters.", "courage isn't fearlessness. It's showing up hungry.", "I ended wars. Now I supervise naps.", "small for a final form. Devastating anyway.", "the sun and I have an understanding.", "I would catch a meteor for this house.", "legends don't retire. We hover.", "from egg to this. You did that."], "Punimon": ["puni puni...", "I am three bubbles of ambition", "soft is my whole strategy", "(squeaks in three notes)", "tiny horns loading...", "I bounce, therefore I am", "please admire my roundness", "puni!"], "Tsunomon": ["one horn, zero doubts", "tsuno means horn. I am the horn.", "I practice headbutting pillows", "small face, big forehead energy", "don't let the fluff fool you", "I will be a wolf. A WOLF.", "gabumon loading, please wait...", "headbutt is a love language"], "Gabumon": ["the pelt is borrowed. The friendship is mine.", "I'm shy. My horn is not.", "under this coat? Another coat of courage.", "I keep my promises. And my snacks hidden.", "matt\u2014 I mean, YOU are my favorite human.", "my horn grows when I'm brave. It's huge.", "sewing my pelt counts as fashion", "cold nose, warm heart, can't lose."], "Garurumon": ["the howl is booked for moonrise", "blue flames, zero chill given", "I run like the wind owes me money", "a wolf's loyalty is a locked door: you're inside", "ice breath. For drinks and enemies.", "four legs, full speed, no brakes", "the moon is my group chat", "I was shy once. The howl fixed it."], "WereGarurumon": ["street rules: kick first, apologize never", "these jeans have survived 400 battles", "I kickbox moons for cardio", "still your wolf. Now with thumbs.", "the claws come out, the manners don't", "I howl in two octaves now", "leather jacket energy, wolf hardware", "every scar is a receipt of loyalty"], "MetalGarurumon": ["missiles: all of them, everywhere, politely", "radar says: friend detected. It's you.", "freezing breath, warming heart. Contradiction wolf.", "I am a submarine of a wolf now", "metal outside, marshmallow core", "the moon looks great from targeting range (friendly)", "I catalog every star. And every snack.", "from shy blob to arsenal. Growth."], "Poyomon": ["poyo...", "I am a soap bubble with goals", "transparent and unbothered", "floating is just falling, politely", "jellyfish? No. Poyomon.", "one strong breeze and I'm lore", "soft landing, always", "poyo poyo."], "Tokomon": ["teeth out, heart open", "I am a marshmallow with opinions", "toko toko, coming through!", "my bite is 90% enthusiasm", "small wings, big sky plans", "I inhale snacks. It's a technique.", "don't poke the Tokomon. (Poke the Tokomon.)", "fluffy AND ferocious"], "Patamon": ["my ears are wings. My wings are ears.", "boom bubble! ...did it help?", "I fall upward. It's called flying.", "patamon patrol, reporting for snacks", "I believe in you AND in second breakfast", "holy cuteness is still cuteness", "one day these ears carry me to heaven", "wobble in the air, steady in my heart"], "Angemon": ["Hand of Fate, open palm for high fives", "six wings, zero days off", "evil gets one warning. You get cookies.", "I fell from heaven into this living room. Worth it.", "justice is warm when you're on its side", "feathers everywhere. You're welcome.", "the staff is mostly for dramatic pointing", "I guard this house like a cathedral"], "MagnaAngemon": ["the Gate opens for friends only. You're in.", "eight wings and I still walk to the fridge", "my sword writes very firm letters", "priest hours: blessings by appointment", "from marshmallow to archangel. Puberty is wild.", "I judge evil. I excuse snack theft. (Yours.)", "armor polished with hope and a soft cloth", "heaven's middle management, at your service"], "Seraphimon": ["ten wings. Still humble. Mostly.", "I speak and the stars take notes", "the Testament is written; you passed", "radiance is just confidence with feathers", "highest of angels, softest of hearts", "I have seen eternity. Dinner is better.", "my armor holds a whole sky", "from bubble to seraph. Never rush a masterpiece"]};
   Object.assign(SPEECH, {"SnowBotamon": ["(soft snowfall sounds)", "chilly... cozy...", "brr-illiant dreams", "tiny snowflake heart", "(shiver wobble)", "melt? never.", "powder-soft and sleepy", "...brr?"], "Nyaromon": ["mrrp!", "(tiny tail flick)", "sunbeam. mine.", "purr purr purr", "did someone say snack?", "I am small and in charge.", "(kneads the air)", "nya!"], "Salamon": ["I waited so long for you!", "(whole-body wiggle)", "my ring glints when I'm happy!", "let's play, let's play!", "I practiced my bark. It's still small.", "you smell like kindness.", "(spins in a circle)", "best friends, right? Right!", "I didn't just wait. I searched. There's a difference."], "Gatomon": ["The gloves stay ON.", "I have seen things. Mostly naps.", "Elegance is a lifestyle.", "(files one claw, unbothered)", "Yes, I'm a cat. No, I don't chase string. ...throw it.", "My tail ring is precious. Like me.", "Queens don't hurry.", "I chose you. Don't make it weird.", "I waited a long time for someone. Turns out it was you."], "Angewomon": ["Light guide you, dear one.", "(wings spread, radiant)", "Kindness is also a weapon. Mine.", "Your heart is safe with me.", "Even angels rest their wings.", "Grace, always grace.", "I see the good in you. It's bright.", "Shall we dance, just a little?"], "Magnadramon": ["(a rumble like distant bells)", "Great wings, greater heart.", "The sky remembers kindness.", "Rest beneath my wing, small one.", "Ancient? Me? I'm timeless.", "Pink is the color of dawn and power.", "(gentle as snowfall, vast as mountains)", "Breathe easy. I am here."], "Yuramon": ["(drifts on the breeze)", "...", "seeds dream of forests", "soft... floating...", "the wind knows my name", "(a tiny sway)", "somewhere, soil is waiting", "shhh. growing."], "Tanemon": ["sprout power!", "(buries toes in soil)", "photosynthesis is just snacking on sunlight!", "I grew a whole millimeter today!", "water? water!", "my bulbs are my pride.", "(happy leaf wiggle)", "grow grow grow!"], "Palmon": ["my flower blooms when I'm happy!", "(vine fingers wiggle)", "let's be honest, I'm adorable.", "poison ivy? only on bad days.", "sunshine is my favorite food. And cake.", "(strikes a pose)", "I talk to plants. They talk back.", "smell my flower! go on!"], "Togemon": ["boxing? I thought you said fox-ing!", "(shadowboxes a cloud)", "these gloves are for HUGGING. Mostly.", "I'm a cactus of few words.", "(spins) needle parade!", "tough outside, marshmallow inside.", "punch first, apologize with flowers.", "my spines tingle when it rains!"], "Lillymon": ["(twirls) did you see? did you?", "flower cannon? I prefer flower compliments.", "petals are just fancy leaves.", "I can fly AND accessorize.", "(sings to the garden)", "beauty is a full-time job.", "catch my petal kisses!", "every day is a garden party!"], "Rosemon": ["(whip crack) manners, darling.", "a rose has thorns AND standards.", "I am the garden's queen.", "beauty, power, punctuality.", "(adjusts her cape)", "admire from a respectful distance.", "every rose in the garden reports to me.", "grace under pressure. Always."]});
   var DUOS = {
@@ -400,6 +427,7 @@ var V9_ASSETS = {"SnowBotamonSprite": "data:image/png;base64,iVBORw0KGgoAAAANSUh
     Grumpy: "Grumpy pets gain extra training from every session, but their happiness fades a little faster."
   };
   var pendingAct = "";
+  var IDLE_AWAY_MS = 30 * 60000, _lastInput = Date.now();
   var SICK_SPEECH = ["(sniffle)","feel yucky...","medicine...?","my tummy is grumbly","need rest...","(small cough)","everything is too loud","warm blanket, please..."];
   var FOODS = [
     { id: "giantmeat", name: "Giant Meat", price: 6, fx: "Hunger +60. A whole feast on the bone.", hunger: 60, happy: 0, energy: 0 },
@@ -437,6 +465,24 @@ var V9_ASSETS = {"SnowBotamonSprite": "data:image/png;base64,iVBORw0KGgoAAAANSUh
     Seraphimon: "The highest angel of the line. The helmet hides whether he is smiling. He is."
   };
   Object.assign(FACTS, {"SnowBotamon": "SnowBotamon's whole body is a tiny snowdrift with opinions. The opinions are mostly 'brr'.", "Nyaromon": "Nyaromon's tail never stops moving. It is Morse code for 'pet me'.", "Salamon": "The holy ring on Salamon's ear appeared the day she decided to be good forever. It has never slipped.", "Gatomon": "Gatomon's tail ring is a holy ring. Lose it and her power dips; she guards it like a wedding band.", "Angewomon": "Angewomon's arrows are made of pure light. She has never once missed a target or a compliment.", "Magnadramon": "A dragon of light so vast and gentle that storms politely go around her.", "Yuramon": "Yuramon drifts wherever the wind files a travel request. It lands only when the soil feels right.", "Tanemon": "Tanemon buries its lower half to nap. Waking a Tanemon mid-nap is considered extremely rude.", "Palmon": "Palmon's flower changes scent with her mood. Right now it smells like cake, because she is thinking about cake.", "Togemon": "Togemon's needles are extremely sharp, which makes her dedication to hugging a genuine act of courage.", "Lillymon": "Lillymon can make any flower bloom by complimenting it. Gardens throw themselves at her feet.", "Rosemon": "Rosemon rules the garden with a whip, a cape, and impeccable scheduling. The bees file reports."});
+  Object.assign(FACTS, {
+    Tyrannomon: "Tyrannomon was Agumon's other road on the very first 1997 V-Pet. Its Blaze Blast is hot enough to toast marshmallows from across a field.",
+    Yukidarumon: "Yukidarumon is a snowman with a horn and a warm heart. It hugs gently, because it has learned what happens to snowmen who hug too hard.",
+    Unimon: "Unimon is a winged unicorn Digimon whose Aerial Attack fires from the sky. It insists the wings are not just for show. They are a little for show.",
+    BlackGatomon: "BlackGatomon is Gatomon's shadowy cousin, a Virus type with the very same Lightning Paw. It is not evil, just extremely committed to the colour black.",
+    Vegiemon: "Vegiemon is a walking plant whose vines stretch surprisingly far, mostly toward snacks. Water it with kindness and it may surprise you.",
+    Numemon: "Numemon is what a Digimon can become when its care slips too often. It lives in damp, dark places and has famously bad manners. Care for it well and it can still turn its life around.",
+    Monzaemon: "Monzaemon looks like a giant teddy bear, and its Hearts Attack fills the air with hearts that soothe any heart. Nobody knows what is inside the suit, and it would be rude to ask."
+  });
+  Object.assign(SPEECH, {
+    Tyrannomon: ["GRAAAH. (that means hello)", "Blaze Blast? Only on special occasions.", "I took the scenic route.", "big feet, bigger heart", "(stomp) (stomp) (gentle stomp)"],
+    Yukidarumon: ["brrr-illiant day!", "is it snowing? it should be snowing.", "(crunchy snow sounds)", "cold hands, warm hug", "don't stand too close to the heater"],
+    Unimon: ["(neighs proudly)", "to the sky!", "my horn is for pointing at good things", "wings: fluffed. ready.", "(paws the ground dramatically)"],
+    BlackGatomon: ["(swishes tail)", "the dark is cozy, actually", "Lightning Paw... on standby.", "black is a mood", "(pretends not to want pets)"],
+    Vegiemon: ["(rustle rustle)", "sunshine, please", "my vines are reaching for snacks", "photosynthesizing...", "a little water goes a long way"],
+    Numemon: ["(squelch)", "...don't look at me.", "it's damp under here. I like damp.", "(slimes hopefully)", "will you still play with me?", "I could be better. maybe."],
+    Monzaemon: ["Hearts Attack! (here, have a heart)", "huggable and proud", "(squeaky footsteps)", "what's in the suit? love.", "I turned it all around. thank you."]
+  });
   var TRAITS = ["Brave", "Gentle", "Sleepy", "Greedy", "Cheerful", "Curious", "Grumpy"];
   var SKILLS = [
     { id: "garden", name: "Gardening", unlock: 0, work: "work-garden", lines: ["watering the sprout...","talking to the plants. They listen.","a leaf! A whole leaf!","gardening is patience practice"] },
@@ -525,7 +571,7 @@ var V9_ASSETS = {"SnowBotamonSprite": "data:image/png;base64,iVBORw0KGgoAAAANSUh
   var DEFAULTS = { line: -1, stage: -1, bornAt: 0, hatchAt: 0, lastTick: 0, hunger: 80, happy: 80, energy: 90, warmth: 70, blanket: false, poops: 0, care: 0, training: 0, sleeping: false, paused: false, pauseStart: 0, msg: "",
     gold: 0, perfectCarry: 0, inv: {}, mistakes: 0, mistStage: -1, critSince: 0, trait: "", sick: false, gen: 1, banked: 0,
     daily: { date: "", feed: 0, play: 0, snug: 0, done: false },
-    skills: { garden: 0, paint: 0, dig: 0, build: 0 }, busySkill: "", busyUntil: 0, room: [], paintings: [], lineage: [], photos: [], seen: {}, adults: 0, adultCounted: false, nick: "", lastGold: "" };
+    skills: { garden: 0, paint: 0, dig: 0, build: 0 }, busySkill: "", busyUntil: 0, room: [], paintings: [], lineage: [], photos: [], seen: {}, adults: 0, adultCounted: false, nick: "", lastGold: "", branch: "", trainStage: 0 };
   var S = window.hatchWidget.getState(DEFAULTS);
   if (typeof S.line !== "number") S = Object.assign({}, DEFAULTS, S);
   ["gold","perfectCarry","mistakes","training"].forEach(function (k) { if (typeof S[k] !== "number") S[k] = 0; });
@@ -542,10 +588,15 @@ var V9_ASSETS = {"SnowBotamonSprite": "data:image/png;base64,iVBORw0KGgoAAAANSUh
   if (!S.photos) S.photos = [];
   if (!S.seen) S.seen = {};
   if (typeof S.gen !== "number") S.gen = 1;
+  if (typeof S.branch !== "string") S.branch = "";
+  if (typeof S.trainStage !== "number") S.trainStage = S.training; // older saves start counting this stage now
   var $ = function (id) { return document.getElementById(id); };
   function save() { window.hatchWidget.setState(S); }
   function clamp(v) { return Math.max(0, Math.min(100, Math.round(v))); }
-  function cur() { return S.line >= 0 && S.stage >= 0 ? LINES[S.line].stages[S.stage] : null; }
+  // Meters decay in fractions so small 15-second drops are not rounded away; the UI rounds for display.
+  function clampF(v) { return Math.max(0, Math.min(100, v)); }
+  function mr(v) { return Math.round(v); }
+  function cur() { return S.line >= 0 && S.stage >= 0 ? formAt(S.line, S.stage, S.branch) : null; }
   function eggAge() { return S.bornAt ? (Date.now() - S.bornAt) / 60000 : 0; }
   function ageMin() { return S.hatchAt ? (Date.now() - S.hatchAt) / 60000 : 0; }
   function today() { var d = new Date(); return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate(); }
@@ -576,9 +627,9 @@ var V9_ASSETS = {"SnowBotamonSprite": "data:image/png;base64,iVBORw0KGgoAAAANSUh
   function pushLog(t) { if (t && t !== _dpLog[0]) { _dpLog.unshift(t); _dpLog = _dpLog.slice(0, 3); } }
   function isPerfect() { // Amelia, Dec 18: 90% stats earn the gold bonus — no perfection needed
     if (S.sleeping || S.sick || S.poops > 0 || busy()) return false;
-    if (S.stage < 0) return S.warmth >= 90;
-    if (S.hunger < 90 || S.happy < 90 || S.energy < 90) return false;
-    if (S.stage === 0 && S.warmth < 90) return false;
+    if (S.stage < 0) return mr(S.warmth) >= 90;
+    if (mr(S.hunger) < 90 || mr(S.happy) < 90 || mr(S.energy) < 90) return false;
+    if (S.stage === 0 && mr(S.warmth) < 90) return false;
     return true;
   }
   function speechLine() {
@@ -682,6 +733,11 @@ var V9_ASSETS = {"SnowBotamonSprite": "data:image/png;base64,iVBORw0KGgoAAAANSUh
 
   function tick() {
     if (S.line < 0) { render(); return; }
+    // A hidden tab counts as away, exactly like a closed one: time is caught up in one step
+    // (with the welcome-back floors) when the player comes back, instead of draining a minute at a time.
+    if (document.hidden) return;
+    // Same for an open tab nobody has touched for 30 minutes: it waits, and the next tap catches up with the floors.
+    if (Date.now() - _lastInput > IDLE_AWAY_MS) return;
     dailyReset();
     if (S.msg) S.msg = "";
     var now = Date.now();
@@ -690,18 +746,18 @@ var V9_ASSETS = {"SnowBotamonSprite": "data:image/png;base64,iVBORw0KGgoAAAANSUh
     var awayLong = mins >= 120;
     if (mins > 0) {
       if (S.stage <= 0) {
-        if (S.blanket) S.warmth = Math.min(95, clamp(S.warmth + 1.2 * mins));
-        else S.warmth = clamp(S.warmth - (S.stage < 0 ? 1.6 : 0.8) * mins * (S.sleeping ? 0.5 : 1));
+        if (S.blanket) S.warmth = Math.min(95, clampF(S.warmth + 1.2 * mins));
+        else S.warmth = clampF(S.warmth - (S.stage < 0 ? 1.6 : 0.8) * mins * (S.sleeping ? 0.5 : 1));
       }
       if (S.stage >= 0) {
         var hRate = S.trait === "Greedy" ? 0.96 : 0.8;
         var pRate = (S.trait === "Gentle" ? 0.48 : 0.6) * (S.trait === "Grumpy" ? 1.15 : 1);
         var eRate = S.trait === "Brave" ? 0.4 : 0.5;
-        if (S.sleeping) { S.energy = clamp(S.energy + (S.trait === "Sleepy" ? 9 : 6) * mins); S.hunger = clamp(S.hunger - 0.4 * mins); }
+        if (S.sleeping) { S.energy = clampF(S.energy + (S.trait === "Sleepy" ? 9 : 6) * mins); S.hunger = clampF(S.hunger - 0.4 * mins); }
         else {
-          S.hunger = clamp(S.hunger - hRate * mins);
-          S.happy = clamp(S.happy - pRate * mins - (S.poops >= 2 ? 0.5 * mins : 0) - (S.stage === 0 && S.warmth < 25 ? 0.6 * mins : 0) - (S.sick ? 0.4 * mins : 0));
-          S.energy = clamp(S.energy - eRate * mins);
+          S.hunger = clampF(S.hunger - hRate * mins);
+          S.happy = clampF(S.happy - pRate * mins - (S.poops >= 2 ? 0.5 * mins : 0) - (S.stage === 0 && S.warmth < 25 ? 0.6 * mins : 0) - (S.sick ? 0.4 * mins : 0));
+          S.energy = clampF(S.energy - eRate * mins);
           if (Math.random() < mins / 22) S.poops = Math.min(5, S.poops + 1);
         }
         if (mins >= 30 && !awayLong) { S.hunger = Math.max(S.hunger, 10); S.happy = Math.max(S.happy, 10); S.energy = Math.max(S.energy, 10); }
@@ -709,7 +765,7 @@ var V9_ASSETS = {"SnowBotamonSprite": "data:image/png;base64,iVBORw0KGgoAAAANSUh
           S.hunger = Math.max(S.hunger, 15); S.happy = Math.max(S.happy, 15); S.energy = Math.max(S.energy, 15);
           if (S.stage >= 0 && !S.msg) S.msg = "Welcome back! " + cur().name + " missed you.";
         }
-        var critical = !S.sleeping && (S.hunger < 10 || S.happy < 10 || S.energy < 10);
+        var critical = !S.sleeping && (mr(S.hunger) < 10 || mr(S.happy) < 10 || mr(S.energy) < 10);
         if (critical) {
           if (!S.critSince) S.critSince = now;
           else if ((now - S.critSince) / 60000 >= 20) { S.mistakes++; S.critSince = now; S.msg = "Care mistake: a need sat empty too long."; }
@@ -733,19 +789,36 @@ var V9_ASSETS = {"SnowBotamonSprite": "data:image/png;base64,iVBORw0KGgoAAAANSUh
         if (anc.trait) { S.trait = anc.trait; inherited = " Just like Gen " + anc.gen + "'s " + anc.form + "."; }
       }
       if (!S.trait) S.trait = TRAITS[Math.floor(Math.random() * TRAITS.length)];
-      S.mistStage = 0; S.mistakes = 0; S.seen[cur().name] = true;
+      S.mistStage = 0; S.mistakes = 0; S.branch = ""; S.trainStage = S.training; S.seen[cur().name] = true;
       S.msg = "The egg hatched into " + cur().name + "! Trait: " + S.trait + "." + inherited + " " + cur().name + " " + TRAIT_STYLE[S.trait].verb; pendingAct = S.trait; flash();
     }
     if (S.stage >= 0) {
       var a = ageMin(), target = 0;
       for (var i = 0; i < STAGE_AT.length; i++) if (a >= STAGE_AT[i]) target = i;
       while (target >= 3 && S.care < GATES[target]) target--;
-      if (target > S.stage) {
-        S.stage = target; S.mistakes = 0; S.mistStage = target; S.seen[cur().name] = true;
-        S.msg = "It evolved into " + cur().name + "! " + cur().name + " " + TRAIT_STYLE[S.trait].verb; pendingAct = S.trait; flash();
-        if (target === 3 && !S.adultCounted) { S.adultCounted = true; S.adults = (S.adults || 0) + 1;
-          if (S.adults === 1) S.msg += " A new egg unlocked: Salamon!";
-          else if (S.adults === 2) S.msg += " A new egg unlocked: Palmon!"; }
+      if (S.branch === "nume") target = Math.min(target, 4); // Monzaemon is a final form
+      // A Numemon whose time has come but whose record fell short gets a fresh record, so it is never stuck for good.
+      if (S.branch === "nume" && S.stage === 3 && target >= 4 && S.mistakes > BEST_MAX_MIST) {
+        S.mistakes = 0; S.trainStage = S.training;
+        S.msg = "Numemon gets a fresh start: 0–1 mistakes and " + BEST_MIN_TRAIN + " training from now can still turn things around.";
+      }
+      // Evolve one stage at a time, so each step is judged on the record of the stage it leaves.
+      var evolved = false, unlock = "", wasNume = S.branch === "nume";
+      while (target > S.stage) {
+        var next = S.stage + 1;
+        if (next === 3) S.branch = adultBranch();
+        else if (next === 4 && S.branch === "nume" && !goodRecord()) break;
+        S.stage = next; S.mistakes = 0; S.mistStage = next; S.trainStage = S.training; S.critSince = 0; S.seen[cur().name] = true; evolved = true;
+        if (next === 3 && !S.adultCounted) { S.adultCounted = true; S.adults = (S.adults || 0) + 1;
+          if (S.adults === 1) unlock = " A new egg unlocked: Salamon!";
+          else if (S.adults === 2) unlock = " A new egg unlocked: Palmon!"; }
+      }
+      if (evolved) {
+        var nm = cur().name, why = "";
+        if (S.stage === 3 && S.branch === "alt") why = " A different path from the usual one: the Child stage's care and training decided it.";
+        else if (S.stage === 3 && S.branch === "nume") why = " Too many care mistakes... but good care can still turn things around.";
+        else if (S.stage === 4 && wasNume) why = " Numemon turned it all around!";
+        S.msg = "It evolved into " + nm + "!" + why + " " + nm + " " + TRAIT_STYLE[S.trait].verb + unlock; pendingAct = S.trait; flash();
       }
     }
     save(); render();
@@ -875,8 +948,13 @@ var V9_ASSETS = {"SnowBotamonSprite": "data:image/png;base64,iVBORw0KGgoAAAANSUh
       p.appendChild(row);
     });
   }
+  function photoSprite(ph2) {
+    if (ph2.stage < 0) return LINES[ph2.line].egg;
+    var f = formByName(ph2.form) || LINES[ph2.line].stages[ph2.stage];
+    return f.sprite;
+  }
   function openPhoto(ph2) {
-    var spr = ph2.stage < 0 ? LINES[ph2.line].egg : LINES[ph2.line].stages[ph2.stage].sprite;
+    var spr = photoSprite(ph2);
     $("dpLbScene").style.background = BGS[ph2.line][ph2.stage + 1];
     $("dpLbImg").src = spr;
     $("dpLbCap").textContent = ph2.form + (ph2.trait ? " · " + ph2.trait : "");
@@ -893,7 +971,7 @@ var V9_ASSETS = {"SnowBotamonSprite": "data:image/png;base64,iVBORw0KGgoAAAANSUh
       p.appendChild(ph);
       S.photos.forEach(function (ph2, phi) {
         var card = document.createElement("div"); card.className = "dp-photo";
-        var spr = ph2.stage < 0 ? LINES[ph2.line].egg : LINES[ph2.line].stages[ph2.stage].sprite;
+        var spr = photoSprite(ph2);
         card.innerHTML = "<div class='scene' style='background:" + BGS[ph2.line][ph2.stage + 1] + "'><img src='" + spr + "'></div>" +
           "<div class='cap'>" + ph2.form + (ph2.trait ? " · " + ph2.trait : "") + "</div>" +
           "<div class='note'>" + ph2.note + "<br>" + ph2.when + "</div>";
@@ -951,15 +1029,19 @@ var V9_ASSETS = {"SnowBotamonSprite": "data:image/png;base64,iVBORw0KGgoAAAANSUh
       "Feed, Play, Train, Clean and Snuggle raise the meters. An action only counts as care when it actually helps — feeding a pet who is already full does not count.",
       "Gold: finish the daily circuit (Feed ×2, Play ×1, Snuggle ×2) for +5g. Keep Hunger, Happy and Energy all at 90 or more and you bank bonus minutes; every 15 banked minutes pays gold.",
       "Skills: a session takes 3 minutes and 10 energy, and earns backdrop pieces for the room (see the Skills panel). Cancelling a session gives the energy back.",
-      "Evolution: each new form needs time and enough care. A care mistake happens when a need sits empty for 20 minutes or more.",
+      "Evolution: each new form needs time and enough lifetime care. A care mistake happens when Hunger, Happy or Energy sits under 10 for 20 minutes while you're playing. Time away never causes one, whether the game is closed, in another tab, or left open untouched for 30 minutes: your pet waits for you.",
+      "Which Adult? Mistakes and training are counted fresh for each stage, like the original V-Pets. When the Child evolves: 0–1 mistakes and 8+ training gives the line's usual Adult; 4+ mistakes gives Numemon; anything in between gives a different Adult. Both Adults of a line can still reach the same Ultimate and Mega. The growth chart shows which Adult your pet is on track for.",
+      "Numemon isn't the end: once it's old enough, 0–1 mistakes and 8+ training as an Adult turn it into Monzaemon. If its record falls short, it gets a fresh start and can try again.",
       "While your pet sleeps, the care buttons rest too — wake them to play. Pausing freezes everything, buttons included."
     ];
     if (S.trait) how.push("Your pet is " + S.trait + " — " + (TRAIT_MEANING[S.trait] || "") + " Tap the trait name under your pet any time to see this again.");
     how.forEach(function (t) { var r = document.createElement("div"); r.className = "dp-item"; var fx = document.createElement("div"); fx.className = "fx"; fx.textContent = t; r.appendChild(fx); p.appendChild(r); });
-    LINES.forEach(function (L) {
-      var h = document.createElement("div"); h.className = "dp-albumhead"; h.textContent = L.stages[2].name + " line";
+    var groups = LINES.map(function (L, li) { return { title: L.stages[2].name + " line", forms: L.stages.slice(0, 4).concat([ALT_ADULTS[li]], L.stages.slice(4)) }; });
+    groups.push({ title: "Any line", forms: [NUMEMON, MONZAEMON] });
+    groups.forEach(function (G) {
+      var h = document.createElement("div"); h.className = "dp-albumhead"; h.textContent = G.title;
       p.appendChild(h);
-      L.stages.forEach(function (st) {
+      G.forms.forEach(function (st) {
         var seen = !!S.seen[st.name];
         var row = document.createElement("div"); row.className = "dp-item";
         var nm = document.createElement("div"); nm.className = "nm";
@@ -1064,17 +1146,34 @@ var V9_ASSETS = {"SnowBotamonSprite": "data:image/png;base64,iVBORw0KGgoAAAANSUh
       chips.forEach(function (c) { var s = document.createElement("span"); s.className = "dp-chip"; s.textContent = c; room.appendChild(s); });
     }
     // growth chart + next-form requirements
-    var chart = ["Egg"].concat(line.stages.map(function (s) { return s.name; }));
+    // Growth chart: forms reached so far, then what lies ahead on this pet's path.
+    var chart = ["Egg"];
+    for (var ci = 0; ci < 6; ci++) {
+      if (ci === 3 && S.stage < 3) { chart.push("Adult ?"); continue; }
+      var cf = formAt(S.line, ci, S.branch);
+      if (!cf) break;
+      chart.push(cf.name);
+    }
     var here = S.stage + 1;
     var chartHtml = chart.map(function (n, i) {
       return i < here ? "✓ " + n : (i === here ? "<b>▶ " + n + "</b>" : n);
     }).join(" → ");
+    var record = " · Mistakes this stage: " + S.mistakes + " · Training this stage: " + stageTrain();
     if (S.stage >= 0 && S.stage < 5) {
-      var nx = line.stages[S.stage + 1];
-      var wait = STAGE_AT[S.stage + 1] - ageMin();
-      var gate = GATES[S.stage + 1];
-      chartHtml += "<br>Next: " + nx.name + " (" + nx.level + ")" + (wait > 0 ? " · in ~" + (wait >= 60 ? (wait / 60).toFixed(1) + " hrs" : Math.ceil(wait) + " min") : " · time ready") +
-        (gate ? " · Lifetime care " + Math.min(S.care, gate) + "/" + gate : "") + " · Mistakes this stage: " + S.mistakes;
+      var nxStage = S.stage + 1;
+      var nx = nxStage === 3 ? formAt(S.line, 3, adultBranch()) : formAt(S.line, nxStage, S.branch);
+      var wait = STAGE_AT[nxStage] - ageMin();
+      var gate = GATES[nxStage];
+      var when = (wait > 0 ? " · in ~" + (wait >= 60 ? (wait / 60).toFixed(1) + " hrs" : Math.ceil(wait) + " min") : " · time ready") +
+        (gate ? " · Lifetime care " + Math.min(S.care, gate) + "/" + gate : "");
+      if (!nx) chartHtml += "<br>" + cur().name + " is a final form." + record;
+      else if (nxStage === 3) {
+        chartHtml += "<br>Next: Adult · on track for <b>" + nx.name + "</b>" + when + record +
+          "<br><span style='opacity:.8'>" + LINES[S.line].stages[3].name + " needs 0–1 mistakes and " + BEST_MIN_TRAIN + "+ training this stage. " + NUMEMON_MIST + "+ mistakes means Numemon. Anything in between: " + ALT_ADULTS[S.line].name + ".</span>";
+      } else if (S.branch === "nume" && nxStage === 4) {
+        chartHtml += "<br>Next: " + nx.name + " (" + nx.level + ")" + when + record +
+          "<br><span style='opacity:.8'>Numemon becomes Monzaemon with 0–1 mistakes and " + BEST_MIN_TRAIN + "+ training this stage" + (goodRecord() ? " (on track!)" : "") + ". If it falls short, its record starts fresh once it's old enough.</span>";
+      } else chartHtml += "<br>Next: " + nx.name + " (" + nx.level + ")" + when + record;
     }
     if (S.gen > 1) chartHtml += "<br>Generation " + S.gen;
     $("dpChart").innerHTML = chartHtml;
@@ -1092,7 +1191,7 @@ var V9_ASSETS = {"SnowBotamonSprite": "data:image/png;base64,iVBORw0KGgoAAAANSUh
       if (busy()) { for (var wi = 0; wi < SKILLS.length; wi++) if (SKILLS[wi].id === S.busySkill) pet.classList.add(SKILLS[wi].work); }
       $("dpName").textContent = c.name + (S.sick ? " (sick)" : "");
       $("dpSub").textContent = line.stages[2].name + " line · " + c.level + (S.trait ? " · " + S.trait : "") + (S.nick ? " · “" + S.nick + "”" : "");
-      $("dpArt").src = c.art; $("dpArtCap").textContent = c.name + " · " + c.level + " · official art";
+      $("dpArt").src = c.art; $("dpArtCap").textContent = c.name + " · " + c.level + (c.placeholder ? " · placeholder art" : " · official art");
     }
     $("dpZzz").style.display = S.sleeping ? "block" : "none";
     var _prop = $("dpProp"), _want = (busy() && PROPS[S.busySkill]) ? S.busySkill : "";
@@ -1103,8 +1202,9 @@ var V9_ASSETS = {"SnowBotamonSprite": "data:image/png;base64,iVBORw0KGgoAAAANSUh
       au.style.display = "block";
       au.style.background = "radial-gradient(ellipse at center, " + TRAIT_STYLE[S.trait].c + "55 0%, " + TRAIT_STYLE[S.trait].c + "00 70%)";
       if (pendingAct && TRAIT_STYLE[pendingAct]) {
-        pet.classList.add(TRAIT_STYLE[pendingAct].act);
-        setTimeout(function () { pet.classList.remove(TRAIT_STYLE[pendingAct].act); }, 2700);
+        var _actCls = TRAIT_STYLE[pendingAct].act;
+        pet.classList.add(_actCls);
+        setTimeout(function () { pet.classList.remove(_actCls); }, 2700);
         pendingAct = "";
       }
       if (S.trait) { var _sub = $("dpSub"); var _txt = _sub.textContent; var _ix = _txt.indexOf(S.trait); if (_ix >= 0) { _sub.textContent = ""; _sub.appendChild(document.createTextNode(_txt.slice(0, _ix))); var _tsp = document.createElement("span"); _tsp.className = "dp-trait"; _tsp.style.color = TRAIT_STYLE[S.trait].c; _tsp.style.fontWeight = "700"; _tsp.textContent = S.trait; _sub.appendChild(_tsp); _sub.appendChild(document.createTextNode(_txt.slice(_ix + S.trait.length))); } var tsp = $("dpSub").querySelector(".dp-trait"); if (tsp) tsp.onclick = function (ev) { ev.stopPropagation(); showTraitPop(); }; }
@@ -1114,10 +1214,10 @@ var V9_ASSETS = {"SnowBotamonSprite": "data:image/png;base64,iVBORw0KGgoAAAANSUh
     $("dpHungerRow").style.display = S.stage < 0 ? "none" : "grid";
     $("dpHappyRow").style.display = S.stage < 0 ? "none" : "grid";
     $("dpEnergyRow").style.display = S.stage < 0 ? "none" : "grid";
-    $("dpWarmth").style.width = S.warmth + "%"; $("dpWarmthN").textContent = S.warmth;
-    $("dpHunger").style.width = S.hunger + "%"; $("dpHungerN").textContent = S.hunger;
-    $("dpHappy").style.width = S.happy + "%"; $("dpHappyN").textContent = S.happy;
-    $("dpEnergy").style.width = S.energy + "%"; $("dpEnergyN").textContent = S.energy;
+    $("dpWarmth").style.width = S.warmth + "%"; $("dpWarmthN").textContent = mr(S.warmth);
+    $("dpHunger").style.width = S.hunger + "%"; $("dpHungerN").textContent = mr(S.hunger);
+    $("dpHappy").style.width = S.happy + "%"; $("dpHappyN").textContent = mr(S.happy);
+    $("dpEnergy").style.width = S.energy + "%"; $("dpEnergyN").textContent = mr(S.energy);
     var poops = $("dpPoops"); poops.innerHTML = "";
     for (var i = 0; i < S.poops; i++) { var d = document.createElement("div"); d.className = "dp-poop"; poops.appendChild(d); }
     var a = S.stage < 0 ? eggAge() : ageMin();
@@ -1253,7 +1353,7 @@ var V9_ASSETS = {"SnowBotamonSprite": "data:image/png;base64,iVBORw0KGgoAAAANSUh
       S.lineage.push({ gen: S.gen || 1, lineName: LINES[S.line].stages[2].name, form: cur().name, trait: S.trait });
     }
     var gen = S.gen || 1, banked = S.banked || 0, lineage = S.lineage || [], keepAdults = S.adults || 0, keepPhotos = S.photos || [], keepSeen = S.seen || {}, keepGold2 = S.gold || 0;
-    if (S.stage >= 5) { gen++; banked = 10 * (gen - 1); }
+    if (S.stage >= 5 || (S.branch === "nume" && S.stage >= 4)) { gen++; banked = 10 * (gen - 1); }
     S = JSON.parse(JSON.stringify(DEFAULTS));
     S.gen = gen; S.banked = banked; S.lineage = lineage; S.adults = keepAdults; S.photos = keepPhotos; S.seen = keepSeen; S.gold = keepGold2;
     _openPanel = ""; _dpDelArm = null;
@@ -1263,6 +1363,10 @@ var V9_ASSETS = {"SnowBotamonSprite": "data:image/png;base64,iVBORw0KGgoAAAANSUh
   if (S.stage >= 0 && cur()) S.seen[cur().name] = true;
   tick();
   setInterval(tick, 15000);
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) { _lastInput = Date.now(); tick(); } });
+  ["pointerdown", "keydown"].forEach(function (ev) {
+    document.addEventListener(ev, function () { var was = Date.now() - _lastInput > IDLE_AWAY_MS; _lastInput = Date.now(); if (was) tick(); }, true);
+  });
   setInterval(function () { if (S.busyUntil && !S.paused && Date.now() >= S.busyUntil) { tick(); } else { updateTimer(); } }, 1000);
 })();
 </script>
