@@ -1,0 +1,11 @@
+{
+  "name": "digi-pet",
+  "private": true,
+  "description": "Digi-Pet virtual pet. The game is index.html; this file only exists for the automated playtest.",
+  "scripts": {
+    "playtest": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.63.0"
+  }
+}
