@@ -166,6 +166,9 @@
   .dp-lightbox .lb-cap { color: #fff; font-weight: 700; font-size: 17px; margin-top: 14px; text-align: center; }
   .dp-lightbox .lb-note { color: rgba(255,255,255,.75); font-size: 13.5px; margin-top: 4px; text-align: center; }
   .dp-lightbox .lb-hint { color: rgba(255,255,255,.5); font-size: 12px; margin-top: 16px; }
+  .dp-lightbox .lb-art { max-width: 94vw; max-height: 76vh; border-radius: 12px; object-fit: contain; }
+  .dp-art { cursor: pointer; }
+  .dp-art .caphint { color: var(--hatch-widget-muted); font-size: 12px; text-align: center; margin-top: 2px; }
   .dp-photo .cap { font-size: 12px; margin-top: 6px; font-weight: 700; }
   .dp-photo .note { font-size: 11.5px; color: var(--hatch-widget-muted); }
   .dp-albumhead { font-weight: 700; font-size: 13px; margin: 4px 2px 0; }
@@ -216,6 +219,7 @@
     <div class="dp-shop" id="dpAlbum" style="display:none"></div>
     <div class="dp-shop" id="dpGuide" style="display:none"></div>
     <div class="dp-lightbox" id="dpLightbox"><div class="lb-scene" id="dpLbScene"><img id="dpLbImg" alt="Your Digimon, up close"></div><div class="lb-cap" id="dpLbCap"></div><div class="lb-note" id="dpLbNote"></div><div class="lb-hint">tap anywhere to close</div></div>
+    <div class="dp-lightbox" id="dpArtLightbox"><img class="lb-art" id="dpArtLbImg" alt="Your Digimon, big"><div class="lb-cap" id="dpArtLbCap"></div><div class="lb-hint">tap anywhere to close</div></div>
     <div id="dpNickRow" style="display:none;margin-top:8px;text-align:center"><input id="dpNickIn" placeholder="Nickname" style="padding:6px 8px;border-radius:8px;border:1px solid var(--hatch-widget-border);background:var(--hatch-widget-surface);color:var(--hatch-widget-text);max-width:60%"> <button class="dp-reset" id="dpNickSave">save name</button> <span style="font-size:12px">up to 14 characters</span></div>
     </div>
   </div>
@@ -223,6 +227,7 @@
   <div class="dp-art" id="dpArtCard" style="display:none">
     <img id="dpArt" alt="Official art">
     <div class="cap" id="dpArtCap"></div>
+    <div class="caphint">tap the picture to look closer</div>
   </div>
 </div>
 <script>
@@ -964,6 +969,11 @@ var V9_ASSETS = {"SnowBotamonSprite": "data:image/png;base64,iVBORw0KGgoAAAANSUh
     $("dpLbNote").textContent = ph2.note + " · " + ph2.when;
     $("dpLightbox").classList.add("open");
   }
+  function openArt() {
+    $("dpArtLbImg").src = $("dpArt").src;
+    $("dpArtLbCap").textContent = $("dpArtCap").textContent;
+    $("dpArtLightbox").classList.add("open");
+  }
   function renderAlbum() {
     var p = $("dpAlbum");
     if (_openPanel !== "dpAlbum") return;
@@ -1309,6 +1319,8 @@ var V9_ASSETS = {"SnowBotamonSprite": "data:image/png;base64,iVBORw0KGgoAAAANSUh
   $("dpGuideBtn").addEventListener("click", function () { togglePanel("dpGuide"); });
   $("dpPhotoBtn").addEventListener("click", takePhoto);
   $("dpLightbox").addEventListener("click", function () { $("dpLightbox").classList.remove("open"); });
+  $("dpArtLightbox").addEventListener("click", function () { $("dpArtLightbox").classList.remove("open"); });
+  $("dpArtCard").addEventListener("click", function () { openArt(); });
   $("dpSprite").addEventListener("click", function () {
     if (S.line < 0) return;
     if (S.paused) { S.msg = "Paused — tap resume first."; save(); render(); return; }
