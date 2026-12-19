@@ -95,7 +95,7 @@
   .dp-art { margin-top: 14px; background: var(--hatch-widget-surface); border: 1px solid var(--hatch-widget-border); border-radius: 18px; padding: 12px; text-align: center; }
   .dp-art img { max-width: 100%; max-height: 240px; object-fit: contain; }
   .dp-art .cap { font-size: 12.5px; color: var(--hatch-widget-muted); margin-top: 6px; }
-  .dp-foot { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; font-size: 12px; color: var(--hatch-widget-muted); }
+  .dp-foot { display: flex; flex-wrap: wrap; gap: 4px 10px; justify-content: space-between; align-items: center; margin-top: 10px; font-size: 12px; color: var(--hatch-widget-muted); }
   .dp-reset { background: none; border: none; color: var(--hatch-widget-muted); font-size: 12px; cursor: pointer; text-decoration: underline; padding: 0; }
   .dp-evo { animation: dp-evo .8s ease-in-out 3; }
   .dp-goldbar { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; font-size: 14px; font-weight: 700; }
@@ -208,7 +208,7 @@
     <div class="dp-shop" id="dpSkills" style="display:none"></div>
     <div class="dp-shop" id="dpAlbum" style="display:none"></div>
     <div class="dp-shop" id="dpGuide" style="display:none"></div>
-    <div id="dpNickRow" style="display:none;margin-top:8px;text-align:center"><input id="dpNickIn" maxlength="14" placeholder="Nickname" style="padding:6px 8px;border-radius:8px;border:1px solid var(--hatch-widget-border);background:var(--hatch-widget-surface);color:var(--hatch-widget-text);max-width:60%"> <button class="dp-reset" id="dpNickSave">save name</button></div>
+    <div id="dpNickRow" style="display:none;margin-top:8px;text-align:center"><input id="dpNickIn" placeholder="Nickname" style="padding:6px 8px;border-radius:8px;border:1px solid var(--hatch-widget-border);background:var(--hatch-widget-surface);color:var(--hatch-widget-text);max-width:60%"> <button class="dp-reset" id="dpNickSave">save name</button> <span style="font-size:12px">up to 14 characters</span></div>
     </div>
   </div>
   <div class="dp-art" id="dpChartCard" style="display:none"><div class="cap" id="dpChart"></div></div>
@@ -517,13 +517,14 @@ var V9_ASSETS = {"SnowBotamonSprite": "data:image/png;base64,iVBORw0KGgoAAAANSUh
   var DEFAULTS = { line: -1, stage: -1, bornAt: 0, hatchAt: 0, lastTick: 0, hunger: 80, happy: 80, energy: 90, warmth: 70, blanket: false, poops: 0, care: 0, training: 0, sleeping: false, paused: false, pauseStart: 0, msg: "",
     gold: 0, perfectCarry: 0, inv: {}, mistakes: 0, mistStage: -1, critSince: 0, trait: "", sick: false, gen: 1, banked: 0,
     daily: { date: "", feed: 0, play: 0, snug: 0, done: false },
-    skills: { garden: 0, paint: 0, dig: 0, build: 0 }, busySkill: "", busyUntil: 0, room: [], paintings: [], lineage: [], photos: [], seen: {}, adults: 0, adultCounted: false, nick: "" };
+    skills: { garden: 0, paint: 0, dig: 0, build: 0 }, busySkill: "", busyUntil: 0, room: [], paintings: [], lineage: [], photos: [], seen: {}, adults: 0, adultCounted: false, nick: "", lastGold: "" };
   var S = window.hatchWidget.getState(DEFAULTS);
   if (typeof S.line !== "number") S = Object.assign({}, DEFAULTS, S);
   ["gold","perfectCarry","mistakes","training"].forEach(function (k) { if (typeof S[k] !== "number") S[k] = 0; });
   if (typeof S.adults !== "number") S.adults = 0;
   if (typeof S.adultCounted !== "boolean") S.adultCounted = false;
   if (typeof S.nick !== "string") S.nick = "";
+  if (typeof S.lastGold !== "string") S.lastGold = "";
   if (!S.inv) S.inv = {};
   if (!S.daily) S.daily = { date: "", feed: 0, play: 0, snug: 0, done: false };
   if (!S.skills) S.skills = { garden: 0, paint: 0, dig: 0, build: 0 };
@@ -562,6 +563,7 @@ var V9_ASSETS = {"SnowBotamonSprite": "data:image/png;base64,iVBORw0KGgoAAAANSUh
     h.appendChild(b); return h;
   }
   var _dpLog = [];
+  var _dpDelArm = -1;
   function pushLog(t) { if (t && t !== _dpLog[0]) { _dpLog.unshift(t); _dpLog = _dpLog.slice(0, 3); } }
   function isPerfect() { // Amelia, Dec 18: 90% stats earn the gold bonus — no perfection needed
     if (S.sleeping || S.sick || S.poops > 0 || busy()) return false;
@@ -633,7 +635,7 @@ var V9_ASSETS = {"SnowBotamonSprite": "data:image/png;base64,iVBORw0KGgoAAAANSUh
   function dailyReset() { if (S.daily.date !== today()) S.daily = { date: today(), feed: 0, play: 0, snug: 0, done: false }; }
   function dailyCheck() {
     if (!S.daily.done && S.daily.feed >= 2 && S.daily.play >= 1 && S.daily.snug >= 2) {
-      S.daily.done = true; S.gold += 5; S.msg = "Daily care circuit complete! +5 gold.";
+      S.daily.done = true; S.gold += 5; S.lastGold = "+5g daily circuit"; S.msg = "Daily care circuit complete! +5 gold.";
     }
   }
 
@@ -644,8 +646,8 @@ var V9_ASSETS = {"SnowBotamonSprite": "data:image/png;base64,iVBORw0KGgoAAAANSUh
     var lv = skillLevel(id), name = cur().name;
     if (id === "dig") {
       var gem = Math.random() < 0.15 + 0.08 * lv + (S.stage >= 3 ? 0.1 : 0);
-      if (gem) { S.gold += 8; S.msg = name + " dug up a GEM! Sold for 8 gold."; }
-      else { S.gold += 2; S.msg = name + " dug up pretty stones. +2 gold."; }
+      if (gem) { S.gold += 8; S.lastGold = "+8g gem"; S.msg = name + " dug up a GEM! Sold for 8 gold."; }
+      else { S.gold += 2; S.lastGold = "+2g digging"; S.msg = name + " dug up pretty stones. +2 gold."; }
     } else if (id === "build") {
       var piece = SKILL_NEXT.build[lv - 1];
       if (S.room.indexOf(piece) < 0) { S.room.push(piece); S.msg = name + " built " + piece + "! It's part of the room now."; }
@@ -706,7 +708,7 @@ var V9_ASSETS = {"SnowBotamonSprite": "data:image/png;base64,iVBORw0KGgoAAAANSUh
       }
       if (isPerfect()) {
         S.perfectCarry += mins * (S.trait === "Curious" ? 1.25 : 1);
-        while (S.perfectCarry >= 15) { S.perfectCarry -= 15; S.gold += goldRate(); }
+        while (S.perfectCarry >= 15) { S.perfectCarry -= 15; S.gold += goldRate(); S.lastGold = "+" + goldRate() + "g care bonus"; }
       }
       S.lastTick = now;
     }
@@ -795,7 +797,7 @@ var V9_ASSETS = {"SnowBotamonSprite": "data:image/png;base64,iVBORw0KGgoAAAANSUh
       });
       if (hint) hint.textContent = B ? "In a session — tap your pet to check in or cancel (energy back)." :
         S.sleeping ? "Asleep — wake up to start a session." :
-        S.energy < 10 ? "Sessions cost 10 energy — rest first." : "Sessions: 3 min · 10 energy · earn backdrop pieces";
+        S.energy < 10 ? "Sessions cost 10 energy — rest first." :  "Sessions: 3 min · 10 energy · Train costs 12 energy";
     } else if (hint) hint.textContent = "";
   }
   function startActivity(sk) {
@@ -828,11 +830,11 @@ var V9_ASSETS = {"SnowBotamonSprite": "data:image/png;base64,iVBORw0KGgoAAAANSUh
       var fx = document.createElement("div"); fx.className = "fx";
       fx.textContent = f.fx + (tf.fav === f.id ? " " + S.trait + " pets love this." : "") + (tf.dis === f.id ? " " + S.trait + " pets refuse it." : "");
       var acts = document.createElement("div"); acts.className = "acts";
-      var buy = document.createElement("button"); buy.className = "dp-mini"; buy.textContent = "Buy · " + f.price + "g";
+      var buy = document.createElement("button"); buy.className = "dp-mini"; buy.textContent = S.gold < f.price ? "Need " + (f.price - S.gold) + "g more" : "Buy · " + f.price + "g";
       buy.disabled = S.gold < f.price;
       buy.addEventListener("click", function () {
         if (S.gold < f.price) return;
-        S.gold -= f.price; S.inv[f.id] = (S.inv[f.id] || 0) + 1; S.msg = "Bought " + f.name + "."; save(); render();
+        S.gold -= f.price; S.lastGold = "-" + f.price + "g " + f.name; S.inv[f.id] = (S.inv[f.id] || 0) + 1; S.msg = "Bought " + f.name + "."; save(); render();
       });
       var serve = document.createElement("button"); serve.className = "dp-mini"; serve.textContent = "Serve";
       serve.disabled = !owned || S.stage < 0 || S.sleeping || busy();
@@ -875,8 +877,8 @@ var V9_ASSETS = {"SnowBotamonSprite": "data:image/png;base64,iVBORw0KGgoAAAANSUh
         card.innerHTML = "<div class='scene' style='background:" + BGS[ph2.line][ph2.stage + 1] + "'><img src='" + spr + "'></div>" +
           "<div class='cap'>" + ph2.form + (ph2.trait ? " · " + ph2.trait : "") + "</div>" +
           "<div class='note'>" + ph2.note + "<br>" + ph2.when + "</div>";
-        var del = document.createElement("button"); del.className = "dp-mini"; del.textContent = "delete photo";
-        del.addEventListener("click", function () { S.photos.splice(phi, 1); S.msg = "Photo deleted."; save(); render(); });
+        var del = document.createElement("button"); del.className = "dp-mini"; del.textContent = _dpDelArm === phi ? "tap again to delete" : "delete photo";
+        del.addEventListener("click", function () { if (_dpDelArm === phi) { S.photos.splice(phi, 1); _dpDelArm = -1; S.msg = "Photo deleted."; } else { _dpDelArm = phi; S.msg = "Tap delete again on that photo to remove it for good."; } save(); render(); });
         card.appendChild(del);
         p.appendChild(card);
       });
@@ -891,11 +893,13 @@ var V9_ASSETS = {"SnowBotamonSprite": "data:image/png;base64,iVBORw0KGgoAAAANSUh
       row.appendChild(nm); row.appendChild(fx);
       p.appendChild(row);
     });
+    var _cb2 = document.createElement("button"); _cb2.className = "dp-mini"; _cb2.textContent = "✕ Close"; _cb2.addEventListener("click", function () { togglePanel("dpAlbum"); }); p.appendChild(_cb2);
   }
 
   var PHOTO_NOTES = ["Living his best life.", "No thoughts, just vibes.", "Posed for this one.", "Caught being perfect.", "A very good boy, documented."];
   function takePhoto() {
     if (S.line < 0) return;
+    if (S.paused) { S.msg = "Paused — tap resume first."; save(); render(); return; }
     var note;
     if (S.sleeping) note = "Caught mid-nap.";
     else if (S.sick) note = "Under the weather, still adorable.";
@@ -904,15 +908,14 @@ var V9_ASSETS = {"SnowBotamonSprite": "data:image/png;base64,iVBORw0KGgoAAAANSUh
     else note = PHOTO_NOTES[Math.floor(Math.random() * PHOTO_NOTES.length)];
     var d = new Date();
     var whenStr = d.toLocaleDateString() + " " + d.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
-    if (S.photos.length && S.photos[0].form === (S.stage < 0 ? "Digi-Egg" : cur().name) && S.photos[0].note === note && S.photos[0].when === whenStr) { S.msg = "Same photo as the last one — already in the Album."; save(); render(); return; }
-    S.photos.unshift({ line: S.line, stage: S.stage, form: S.stage < 0 ? "Digi-Egg" : cur().name,
+    var _sig = (S.stage < 0 ? "Digi-Egg" : cur().name) + "|" + (S.sleeping ? "nap" : S.sick ? "sick" : busy() ? "busy" : S.stage < 0 ? "egg" : "idle");
+    if (S.photos.length && S.photos[0].sig === _sig && S.photos[0].when === whenStr) { S.msg = "Same photo as the last one — already in the Album."; save(); render(); return; }
+    S.photos.unshift({ line: S.line, stage: S.stage, form: S.stage < 0 ? "Digi-Egg" : cur().name, sig: _sig,
       level: S.stage < 0 ? "Egg" : cur().level, trait: S.trait, note: note,
       when: d.toLocaleDateString() + " " + d.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }) });
     S.photos = S.photos.slice(0, 12);
     S.msg = "Photo saved to the Album!";
     save(); render();
-    ["dpShop", "dpSkills", "dpGuide"].forEach(function (x) { $(x).style.display = "none"; });
-    _openPanel = "dpAlbum"; $("dpAlbum").style.display = "grid"; renderAlbum();
   }
   function renderGuide() {
     var p = $("dpGuide");
@@ -944,12 +947,17 @@ var V9_ASSETS = {"SnowBotamonSprite": "data:image/png;base64,iVBORw0KGgoAAAANSUh
         p.appendChild(row);
       });
     });
+    var _cb = document.createElement("button"); _cb.className = "dp-mini"; _cb.textContent = "✕ Close"; _cb.addEventListener("click", function () { togglePanel("dpGuide"); }); p.appendChild(_cb);
   }
   function serveFood(f) {
     if ((S.inv[f.id] || 0) < 1 || S.stage < 0 || S.sleeping || busy() || S.paused) return;
     var _b4 = S.hunger + S.happy + S.energy;
     var tf = TRAIT_FOOD[S.trait] || {};
     if (tf.dis === f.id && !f.cure) { S.msg = cur().name + " turns away from the " + f.name + ". Not a fan! (It's safe in the pantry.)"; wiggle(); save(); render(); return; }
+    var _nh = clamp(S.hunger + Math.round(f.hunger * (S.trait === "Greedy" ? 1.2 : 1)));
+    var _np = clamp(S.happy + f.happy + (tf.fav === f.id ? 15 : 0));
+    var _ne = clamp(S.energy + f.energy);
+    if (!f.cure && !f.train && _nh === S.hunger && _np === S.happy && _ne === S.energy) { S.msg = cur().name + " doesn't need the " + f.name + " right now. It's safe in the pantry."; save(); render(); return; }
     S.inv[f.id]--;
     var feedBonus = S.trait === "Greedy" ? 1.2 : 1;
     S.hunger = clamp(S.hunger + Math.round(f.hunger * feedBonus));
@@ -1010,8 +1018,11 @@ var V9_ASSETS = {"SnowBotamonSprite": "data:image/png;base64,iVBORw0KGgoAAAANSUh
     var pet = $("dpPet");
     var speech = $("dpSpeech");
     speech.style.display = "block"; speech.textContent = speechLine();
-    $("dpGold").textContent = "Gold: " + S.gold + " · 90%+ care bonus: " + Math.floor(S.perfectCarry) + "/15 min banked → +" + goldRate() + "g";
-    $("dpDaily").textContent = S.stage < 0 ? "" : (S.daily.done ? "Daily care circuit: done! +5g claimed." :
+    var _gd = "Gold: " + S.gold + " · 90%+ care bonus: " + Math.floor(S.perfectCarry) + "/15 min banked → +" + goldRate() + "g";
+    if (S.stage >= 0 && !isPerfect()) { var _why = S.sleeping ? "asleep" : S.sick ? "sick" : S.poops > 0 ? "poop to clean" : busy() ? "in a session" : (S.hunger < 90 ? "Hunger under 90" : S.happy < 90 ? "Happy under 90" : S.energy < 90 ? "Energy under 90" : ""); if (_why) _gd += " · not banking: " + _why; }
+    if (S.lastGold) _gd += " · last: " + S.lastGold;
+    $("dpGold").textContent = _gd;
+    $("dpDaily").textContent = S.stage < 0 ? "" : (S.daily.done ?  "Daily care circuit: done for today · +5g earned" :
       "Today: Feed " + Math.min(S.daily.feed, 2) + "/2 · Play " + Math.min(S.daily.play, 1) + "/1 · Snuggle " + Math.min(S.daily.snug, 2) + "/2 → +5g");
     // room chips: garden, builds, paintings
     var room = $("dpRoom"); room.innerHTML = "";
@@ -1150,7 +1161,7 @@ var V9_ASSETS = {"SnowBotamonSprite": "data:image/png;base64,iVBORw0KGgoAAAANSUh
   }
   function toggleSleep() {
     if (pausedBlock() || busy()) return;
-    S.sleeping = !S.sleeping; S.msg = S.sleeping ? "Lights out." : "Good morning!";
+    S.sleeping = !S.sleeping; S.msg = S.sleeping ? "Lights out." : (new Date().getHours() < 12 ? "Good morning!" : new Date().getHours() < 18 ? "Good afternoon!" : "Good evening!");
     S.lastTick = Date.now(); save(); render();
   }
   function togglePanel(id) {
@@ -1178,9 +1189,10 @@ var V9_ASSETS = {"SnowBotamonSprite": "data:image/png;base64,iVBORw0KGgoAAAANSUh
   });
   $("dpNickSave").addEventListener("click", function () {
     var inp = $("dpNickIn"); if (!inp) return;
-    S.nick = (inp.value || "").trim().slice(0, 14);
+    var _nc = Array.from((inp.value || "").trim()); var _cut = _nc.length > 14;
+    S.nick = _nc.slice(0, 14).join("");
     $("dpNickRow").style.display = "none";
-    S.msg = S.nick ? "Nickname set: " + S.nick : "Nickname cleared.";
+    S.msg = S.nick ? "Nickname set" + (_cut ? " (trimmed to 14 characters)" : "") + ": " + S.nick : "Nickname cleared.";
     save(); render();
   });
   function togglePause() {
