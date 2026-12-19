@@ -169,6 +169,11 @@
   .dp-lightbox .lb-note { color: rgba(255,255,255,.75); font-size: 13.5px; margin-top: 4px; text-align: center; }
   .dp-lightbox .lb-hint { color: rgba(255,255,255,.5); font-size: 12px; margin-top: 16px; }
   .dp-lightbox .lb-art { max-width: 97vw; max-height: 84vh; border-radius: 12px; object-fit: contain; }
+  #dpGoodbye { cursor: default; }
+  #dpGoodbye .lb-art { max-height: 50vh; }
+  .dp-lightbox .lb-text { color: rgba(255,255,255,.88); font-size: 15px; line-height: 1.55; margin-top: 10px; text-align: center; max-width: 520px; }
+  .dp-gb-btn { margin-top: 24px; padding: 12px 28px; border: none; border-radius: 999px; background: #ffd76a; color: #231a04; font-weight: 800; font-size: 15.5px; cursor: pointer; box-shadow: 0 2px 10px rgba(0,0,0,.45); }
+  .dp-gb-btn:active { transform: scale(.97); }
   .dp-art { cursor: pointer; }
   .dp-art .caphint { color: var(--hatch-widget-muted); font-size: 12px; text-align: center; margin-top: 2px; }
   .dp-photo .cap { font-size: 12px; margin-top: 6px; font-weight: 700; }
@@ -216,13 +221,14 @@
       <div class="dp-btns" id="dpBtns"></div>
       <div class="dp-btns" id="dpActs"></div>
       <div class="dp-sub" id="dpActHint"></div>
-      <div class="dp-foot"><span id="dpAge"></span><span><button class="dp-reset" id="dpPause">pause</button> <button class="dp-reset" id="dpNick">nickname</button> <button class="dp-reset" id="dpReset">start over</button></span></div>
+      <div class="dp-foot"><span id="dpAge"></span><span><button class="dp-reset" id="dpPause">pause</button> <button class="dp-reset" id="dpNick">nickname</button> <button class="dp-reset" id="dpReset">Say Goodbye</button></span></div>
     <div class="dp-shop" id="dpShop" style="display:none"></div>
     <div class="dp-shop" id="dpSkills" style="display:none"></div>
     <div class="dp-shop" id="dpAlbum" style="display:none"></div>
     <div class="dp-shop" id="dpGuide" style="display:none"></div>
     <div class="dp-lightbox" id="dpLightbox"><div class="lb-scene" id="dpLbScene"><img id="dpLbImg" alt="Your Digimon, up close"></div><div class="lb-cap" id="dpLbCap"></div><div class="lb-note" id="dpLbNote"></div><div class="lb-hint">tap anywhere to close</div></div>
     <div class="dp-lightbox" id="dpArtLightbox"><img class="lb-art" id="dpArtLbImg" alt="Your Digimon, big"><div class="lb-cap" id="dpArtLbCap"></div><div class="lb-hint">tap anywhere to close</div></div>
+    <div class="dp-lightbox" id="dpGoodbye"><img class="lb-art" id="dpGbImg" alt="Your Digimon, saying goodbye"><div class="lb-cap" id="dpGbName"></div><div class="lb-text" id="dpGbText"></div><button class="dp-gb-btn" id="dpGbBtn" type="button">Choose a new egg</button></div>
     <div id="dpNickRow" style="display:none;margin-top:8px;text-align:center"><input id="dpNickIn" placeholder="Nickname" style="padding:6px 8px;border-radius:8px;border:1px solid var(--hatch-widget-border);background:var(--hatch-widget-surface);color:var(--hatch-widget-text);max-width:60%"> <button class="dp-reset" id="dpNickSave">save name</button> <span style="font-size:12px">up to 14 characters</span></div>
     </div>
   </div>
@@ -635,6 +641,51 @@ var V9_ASSETS = {"SnowBotamonSprite": "data:image/png;base64,iVBORw0KGgoAAAANSUh
   var HATCH_MIN = 45, HATCH_WARMTH = 40;
   var STAGE_AT = [0, 75, 210, 420, 780, 1230];
   var GATES = { 3: 20, 4: 35, 5: 55 };
+  // Personal goodbyes (Amelia, Dec 19, 2026): one per form, keyed by exact form name;
+  // "Egg" covers any unhatched egg (stage < 0). Source text: goodbyes.md.
+  var GOODBYES = {
+  "Egg": "The egg rolls off toward its own story, still warm, still dreaming. Some stories start later. This one starts loved.",
+  "Botamon": "Blup. ...Blup blup! (That was thank you, in bubble.)",
+  "Koromon": "I was all ears for you! Big ears, big thanks!",
+  "Punimon": "Puni... puni puni! I'll bounce toward the horizon!",
+  "Tsunomon": "My little horn points the way now. You pointed it first. Thanks!",
+  "Poyomon": "Clear and squishy and grateful — that's me, thanks to you.",
+  "Tokomon": "I may be mostly teeth, but today they're smiling. Bye-bye!",
+  "SnowBotamon": "A snowflake that got to be warm for a while. Thank you for the warmth.",
+  "Nyaromon": "Mrrp! That's cat for \"you did good.\" I'll land on my feet.",
+  "Yuramon": "I drifted in on the wind and you caught me. Drifting on now — gently.",
+  "Tanemon": "I buried myself in your kindness and sprouted. Growing onward!",
+  "Agumon": "When I grow up big and brave, it'll be because you believed in the pepper-breathing stage. See you out there!",
+  "Gabumon": "I'm shy, but not about this: you were my favorite part. I'll wear your kindness like my pelt — everywhere.",
+  "Patamon": "Pata pata... that's the sound of me flying off, but I'll circle back in your dreams. Probably at nap time.",
+  "Salamon": "I was small and the world was big, and you made it soft. I'll be brave and good, like you taught me.",
+  "Palmon": "I came up smiling because you watered me with attention. Keep smiling at green things!",
+  "Greymon": "The ground shakes when I leave, but gently — you taught me gentle. Thanks for every meal and every \"you can do it.\"",
+  "Garurumon": "The pack runs on. I run with your scent in my nose and your howls in my heart.",
+  "Angemon": "Eight wings of gratitude, every feather a day you cared. I'll guard the road behind you.",
+  "Gatomon": "Cats land where they please — I landed with you on purpose. The tail ring remembers. So do I.",
+  "Togemon": "Prickly outside, pudding inside — you knew that before anyone. Thanks for never flinching.",
+  "Tyrannomon": "CRUNCH. MUNCH. ...That was me trying to say it fancy. Thank you is fine plain, right? Thank you.",
+  "Yukidarumon": "I'm made of snowballs and second chances. You threw me kindly. I'll stay cool out there.",
+  "Unimon": "The sky's wide, but no part of it was kinder than your corner of it. Flying on — with gratitude.",
+  "BlackGatomon": "I'm the mischief model, so listen close, because I only say this once: ...you were wonderful. There. It's said.",
+  "Vegiemon": "I was a lot — loud, leafy, extra. You never once asked me to be less. That's love, baby.",
+  "Numemon": "Everyone called me the mistake. You called me by my name. Whatever I am out there, I am because somebody stayed.",
+  "MetalGreymon": "Half metal, all heart — the heart part is yours. If you ever need a wall, remember: you built one that loves you.",
+  "WereGarurumon": "The moon pulls me onward, but I leave standing tall, like you raised me. Howl if you need me.",
+  "MagnaAngemon": "I opened gates for others all my life; you were the door I guarded gladly. Go through life gently — I'll keep it safe behind you.",
+  "Angewomon": "An arrow of light always finds its way back to kindness. Yours found me first. Aim true, beloved human.",
+  "Lillymon": "I bloomed! I actually bloomed! That's what your care does to a cactus with dreams. Smell the flowers and think of me.",
+  "WarGreymon": "I started as a bubble that was scared of everything. You fed me courage one meal at a time. Whatever's out there, I'm not scared anymore — that's your doing. Roar once in a while, so I can hear you.",
+  "MetalGarurumon": "Pack is forever, even when the pack walks on two legs and makes the snacks. I'll howl at the moon here sometimes. Answer if you hear it — I'll know it's you.",
+  "Seraphimon": "From a bubble to a seraph — you never rushed me, and look what patience made. I'll keep a wing over you. When the next egg hatches, tell them the sky here is kind.",
+  "Magnadramon": "Every scale of me is a day you showed up. I'll be the soft weather wherever I land — dragons like me bring gentle rain. Grow something small and think of me.",
+  "Rosemon": "A rose leaves when she's most beautiful — that's the rule, darling. Don't mourn the thorns; they were how I held the world. You held me gentler. Keep blooming.",
+  "Monzaemon": "HUG PROTOCOL: FINAL HUG. ...Okay, one more. You were the best kid a bear could be stuffed with love by. I'll be hugging somebody somewhere. It'll almost be as good."
+};
+  function goodbyeText(name) {
+    return GOODBYES[name] || (name + " looks back once, eyes bright with everything you shared, and sets off glad. Thank you for every day of it.");
+  }
   var DEFAULTS = { line: -1, artStyle: "chibi", stage: -1, bornAt: 0, hatchAt: 0, lastTick: 0, hunger: 80, happy: 80, energy: 90, warmth: 70, blanket: false, poops: 0, care: 0, training: 0, sleeping: false, paused: false, pauseStart: 0, msg: "",
     gold: 0, perfectCarry: 0, inv: {}, mistakes: 0, mistStage: -1, critSince: 0, trait: "", sick: false, gen: 1, banked: 0,
     daily: { date: "", feed: 0, play: 0, snug: 0, done: false },
@@ -644,6 +695,7 @@ var V9_ASSETS = {"SnowBotamonSprite": "data:image/png;base64,iVBORw0KGgoAAAANSUh
   ["gold","perfectCarry","mistakes","training"].forEach(function (k) { if (typeof S[k] !== "number") S[k] = 0; });
   if (typeof S.adults !== "number") S.adults = 0;
   if (typeof S.adultCounted !== "boolean") S.adultCounted = false;
+  if (S.stage >= 3 && (S.adults || 0) < 1) { S.adults = 1; save(); } // Retroactive credit: a pet already at Adult or beyond proves one Adult, even if it evolved before adult counting existed (Amelia's bebe).
   if (typeof S.nick !== "string") S.nick = "";
   if (typeof S.lastGold !== "string") S.lastGold = "";
   if (!S.inv) S.inv = {};
@@ -1447,8 +1499,7 @@ var V9_ASSETS = {"SnowBotamonSprite": "data:image/png;base64,iVBORw0KGgoAAAANSUh
   }
   $("dpPause").addEventListener("click", togglePause);
   var _tc = $("dpTimerCancel"); if (_tc) _tc.addEventListener("click", function () { cancelActivity(true); });
-  $("dpReset").addEventListener("click", function () {
-    if (!(Date.now() - _dpResetArm < 30000)) { _dpResetArm = Date.now(); S.msg = S.stage >= 0 ? "Start over? This ends " + cur().name + "'s time with you and begins a new egg. Your gold, photos, discoveries and unlocked eggs carry over. Tap start over again to confirm." : "Start over with a fresh egg? Tap start over again to confirm."; save(); render(); return; }
+  function runReset() {
     _dpResetArm = 0;
     if (S.line >= 0 && S.stage >= 3) {
       S.lineage.push({ gen: S.gen || 1, lineName: LINES[S.line].stages[2].name, form: cur().name, trait: S.trait });
@@ -1459,6 +1510,24 @@ var V9_ASSETS = {"SnowBotamonSprite": "data:image/png;base64,iVBORw0KGgoAAAANSUh
     S.gen = gen; S.banked = banked; S.lineage = lineage; S.adults = keepAdults; S.photos = keepPhotos; S.seen = keepSeen; S.gold = keepGold2; S.artStyle = keepStyle2;
     _openPanel = ""; _dpDelArm = null;
     save(); render();
+  }
+  function showGoodbye() {
+    var c = S.stage >= 0 ? cur() : null;
+    var gName = c ? c.name : "Egg";
+    var gArt = c ? c.art : (S.line >= 0 ? (EGG_ARTS[S.line] || EGG_ART) : EGG_ART);
+    $("dpGbImg").src = gArt;
+    $("dpGbName").textContent = c ? c.name : "Digi-Egg";
+    $("dpGbText").textContent = goodbyeText(gName);
+    $("dpGoodbye").classList.add("open");
+  }
+  $("dpReset").addEventListener("click", function () {
+    if (!(Date.now() - _dpResetArm < 30000)) { _dpResetArm = Date.now(); S.msg = S.stage >= 0 ? "Say goodbye to " + (cur() ? cur().name : "your Digimon") + "? They'll set off on their own adventure. Your photos of them stay in the Album, what you know about them stays in the Guide, and you can choose a new egg. Tap Say Goodbye again to send them off with love." : "Say goodbye to this egg? It will roll off toward its own story, still warm, still dreaming. Your gold, photos, discoveries and unlocked eggs carry over, and you can choose a new egg. Tap Say Goodbye again to send it off with love."; save(); render(); return; }
+    _dpResetArm = 0;
+    showGoodbye();
+  });
+  $("dpGbBtn").addEventListener("click", function () {
+    $("dpGoodbye").classList.remove("open");
+    runReset();
   });
 
   if (S.stage >= 0 && cur()) S.seen[cur().name] = true;
