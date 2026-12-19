@@ -39,7 +39,7 @@
   * { box-sizing: border-box; }
   .dp-wrap { font-family: inherit; color: var(--hatch-widget-text); max-width: 430px; margin: 0 auto; }
   .dp-shell { --dp-acc: #7a86a0; background: linear-gradient(165deg,#eef0f4,#ccd1dc); border: 3px solid #9aa1b1; border-radius: 36px; padding: 18px 14px 14px; color: #262833; box-shadow: inset 0 2px 6px rgba(255,255,255,.9), inset 0 -4px 10px rgba(90,98,115,.35), var(--hatch-widget-shadow); }
-  .dp-floatname { position: absolute; left: 50%; bottom: 138px; transform: translateX(-50%); font-weight: 700; font-size: 13px; letter-spacing: .04em; color: #262833; text-shadow: 0 1px 3px rgba(255,255,255,.85), 0 0 8px rgba(255,255,255,.55); pointer-events: none; white-space: nowrap; }
+  .dp-floatname { position: absolute; left: 50%; bottom: 152px; transform: translateX(-50%); font-weight: 700; font-size: 13px; letter-spacing: .04em; color: #262833; text-shadow: 0 1px 3px rgba(255,255,255,.85), 0 0 8px rgba(255,255,255,.55); pointer-events: none; white-space: nowrap; }
   .dp-screen.dp-glow { box-shadow: 0 0 0 4px #b9bec9, 0 0 26px 8px var(--dp-acc) !important; }
   .dp-shell .dp-btn { border-color: var(--dp-acc); }
   .dp-brand { text-align: center; font-weight: 700; letter-spacing: .12em; font-size: 12px; color: var(--hatch-widget-muted); margin-bottom: 8px; }
@@ -65,6 +65,7 @@
   @keyframes dp-float { from { opacity: 1; transform: translateY(0) scale(1); } to { opacity: 0; transform: translateY(-38px) scale(1.35); } }
   .dp-status { min-height: 22px; text-align: center; font-size: 14px; margin: 10px 2px 2px; }
   .dp-timer { text-align: center; margin: 3px auto 0; }
+  .dp-timerbar { width: 180px; height: 7px; margin: 5px auto 3px; background: #e8e2d2; border-radius: 99px; overflow: hidden; } .dp-timerbar div { height: 100%; width: 0%; background: #c9a86a; border-radius: 99px; transition: width 1s linear; } .dp-log { text-align: center; font-size: 12px; opacity: .75; margin-top: 2px; line-height: 1.5; }
   .dp-timer span { display: inline-block; background: #fff7e8; color: #33384d; border: 1.5px solid #c9a86a; border-radius: 999px; padding: 2px 12px; font-size: 13.5px; font-weight: 700; font-variant-numeric: tabular-nums; }
   .dp-name { text-align: center; font-size: 19px; font-weight: 700; margin-top: 6px; }
   .dp-sub { text-align: center; font-size: 12.5px; color: var(--hatch-widget-muted); }
@@ -187,7 +188,8 @@
     <div class="dp-name" id="dpName">Choose your Digi-Egg</div>
     <div class="dp-sub" id="dpSub">Five lines: three to start, two to unlock</div>
     <div class="dp-status" id="dpStatus"></div>
-    <div class="dp-timer" id="dpTimer" style="display:none"><span id="dpTimerTxt"></span></div>
+    <div class="dp-log" id="dpLog"></div>
+    <div class="dp-timer" id="dpTimer" style="display:none"><span id="dpTimerTxt"></span><div class="dp-timerbar"><div id="dpTimerFill"></div></div><button class="dp-reset" id="dpTimerCancel">cancel session (10 energy back)</button></div>
     <div class="dp-sub" id="dpDaily"></div>
     <div class="dp-goldbar" id="dpBar" style="display:none"><span id="dpGold"></span><span><button class="dp-shopbtn" id="dpShopBtn">Shop</button> <button class="dp-shopbtn" id="dpSkillsBtn">Skills</button> <button class="dp-shopbtn" id="dpAlbumBtn">Album</button> <button class="dp-shopbtn" id="dpGuideBtn">Guide</button> <button class="dp-shopbtn" id="dpPhotoBtn">Photo</button></span></div>
     <div id="dpEggRow" class="dp-eggs"></div>
@@ -200,6 +202,7 @@
       </div>
       <div class="dp-btns" id="dpBtns"></div>
       <div class="dp-btns" id="dpActs"></div>
+      <div class="dp-sub" id="dpActHint"></div>
       <div class="dp-foot"><span id="dpAge"></span><span><button class="dp-reset" id="dpPause">pause</button> <button class="dp-reset" id="dpNick">nickname</button> <button class="dp-reset" id="dpReset">start over</button></span></div>
     <div class="dp-shop" id="dpShop" style="display:none"></div>
     <div class="dp-shop" id="dpSkills" style="display:none"></div>
@@ -540,6 +543,26 @@ var V9_ASSETS = {"SnowBotamonSprite": "data:image/png;base64,iVBORw0KGgoAAAANSUh
   function goldRate() { return S.stage + 2; }
   function skillLevel(id) { var xp = S.skills[id] || 0, t = [0, 3, 7, 12, 18], lv = 1; for (var i = 0; i < t.length; i++) if (xp >= t[i]) lv = i + 1; return lv; }
   function busy() { return S.busyUntil && Date.now() < S.busyUntil; }
+  function pausedBlock() { if (S.paused) { S.msg = "Paused — tap resume first."; save(); render(); return true; } return false; }
+  function asleepBlock() { if (S.sleeping) { S.msg = cur().name + " is fast asleep — wake them first."; save(); render(); return true; } return false; }
+  function cancelActivity(refund) {
+    if (!busy()) return;
+    var ger = { dig: "digging", build: "building", paint: "painting", garden: "gardening" };
+    var act = ger[S.busySkill] || "working";
+    S.busySkill = ""; S.busyUntil = 0;
+    if (refund) { S.energy = clamp(S.energy + 10); S.msg = "Session cancelled — 10 energy back."; }
+    else S.msg = (S.nick || cur().name) + " stopped " + act + ".";
+    hideBusyBubble(); save(); render();
+  }
+  var _openPanel = "";
+  function panelHead(title, id) {
+    var h = document.createElement("div"); h.className = "dp-albumhead"; h.textContent = title;
+    var b = document.createElement("button"); b.className = "dp-mini"; b.textContent = "✕ Close"; b.style.cssFloat = "right";
+    b.addEventListener("click", function () { togglePanel(id); });
+    h.appendChild(b); return h;
+  }
+  var _dpLog = [];
+  function pushLog(t) { if (t && t !== _dpLog[0]) { _dpLog.unshift(t); _dpLog = _dpLog.slice(0, 3); } }
   function isPerfect() { // Amelia, Dec 18: 90% stats earn the gold bonus — no perfection needed
     if (S.sleeping || S.sick || S.poops > 0 || busy()) return false;
     if (S.stage < 0) return S.warmth >= 90;
@@ -563,7 +586,8 @@ var V9_ASSETS = {"SnowBotamonSprite": "data:image/png;base64,iVBORw0KGgoAAAANSUh
     var t = S.trait + " — " + (TRAIT_MEANING[S.trait] || "");
     if (tf.fav) t += " Loves " + foodName(tf.fav) + ".";
     if (tf.dis) t += " Won't touch " + foodName(tf.dis) + ".";
-    pop.textContent = t;
+    pop.textContent = t + " (tap to close)";
+    pop.onclick = function () { pop.style.display = "none"; if (_dpTraitT) { clearTimeout(_dpTraitT); _dpTraitT = null; } };
     pop.style.display = "block";
     if (_dpTraitT) clearTimeout(_dpTraitT);
     _dpTraitT = setTimeout(function () { pop.style.display = "none"; _dpTraitT = null; }, 4000);
@@ -583,10 +607,7 @@ var V9_ASSETS = {"SnowBotamonSprite": "data:image/png;base64,iVBORw0KGgoAAAANSUh
     var allow = document.createElement("button"); allow.className = "dp-bb-btn"; allow.textContent = "Allow " + nm + " to continue";
     allow.addEventListener("click", function () { hideBusyBubble(); });
     var cancel = document.createElement("button"); cancel.className = "dp-bb-btn"; cancel.textContent = "Cancel the activity";
-    cancel.addEventListener("click", function () {
-      S.busySkill = ""; S.busyUntil = 0; S.msg = nm + " stopped " + act + ".";
-      hideBusyBubble(); save(); render();
-    });
+    cancel.addEventListener("click", function () { cancelActivity(true); });
     row.appendChild(allow); row.appendChild(cancel); bb.appendChild(row);
     bb.style.display = "flex";
     if (_dpBbT) clearTimeout(_dpBbT);
@@ -642,6 +663,7 @@ var V9_ASSETS = {"SnowBotamonSprite": "data:image/png;base64,iVBORw0KGgoAAAANSUh
         S.msg = name + " harvested a " + (gift === "sweetnut" ? "Sweet Nut" : "Happy Carrot") + " from the garden!";
       } else S.msg = name + " tended the garden. Growth stage: " + SKILL_NEXT.garden[g - 1 < 0 ? 0 : g - 1] + ".";
     }
+    S.msg = "Session complete! " + S.msg;
     var newDecor = decorTier(id);
     if (newDecor > oldDecor) S.msg += " New backdrop piece: " + DECOR_NAMES[id][newDecor - 1] + " appeared behind " + name + "!";
     S.care++;
@@ -723,6 +745,7 @@ var V9_ASSETS = {"SnowBotamonSprite": "data:image/png;base64,iVBORw0KGgoAAAANSUh
       var ger = { dig: "Digging", build: "Building", paint: "Painting", garden: "Gardening" };
       var ref = (S.paused && S.pauseStart) ? S.pauseStart : Date.now();
       $("dpTimerTxt").textContent = (ger[S.busySkill] || "Working") + " · " + fmtClock(S.busyUntil - ref) + " left";
+      var f = $("dpTimerFill"); if (f) f.style.width = Math.max(0, Math.min(100, (1 - (S.busyUntil - ref) / 180000) * 100)) + "%";
       el.style.display = "block";
     } else { el.style.display = "none"; }
   }
@@ -758,21 +781,22 @@ var V9_ASSETS = {"SnowBotamonSprite": "data:image/png;base64,iVBORw0KGgoAAAANSUh
       row.appendChild(mkBtn("Knock", knock));
       row.appendChild(mkBtn("Snuggle", snuggle));
       row.appendChild(mkBtn(S.blanket ? "Unwrap" : "Blanket", toggleBlanket));
-    } else if (S.stage === 0) {
-      row.appendChild(mkBtn("Feed", feed, B)); row.appendChild(mkBtn("Play", play, B));
-      row.appendChild(mkBtn("Train", train, B)); row.appendChild(mkBtn("Clean", clean, B));
-      row.appendChild(mkBtn("Snuggle", snuggle, B)); row.appendChild(mkBtn(S.sleeping ? "Wake" : "Sleep", toggleSleep, B));
     } else {
-      row.appendChild(mkBtn("Feed", feed, B)); row.appendChild(mkBtn("Play", play, B));
-      row.appendChild(mkBtn("Train", train, B)); row.appendChild(mkBtn("Clean", clean, B));
-      row.appendChild(mkBtn("Snuggle", snuggle, B)); row.appendChild(mkBtn(S.sleeping ? "Wake" : "Sleep", toggleSleep, B));
+      var SL = B || S.sleeping;
+      row.appendChild(mkBtn("Feed", feed, SL)); row.appendChild(mkBtn("Play", play, SL));
+      row.appendChild(mkBtn("Train", train, SL)); row.appendChild(mkBtn("Clean", clean, SL));
+      row.appendChild(mkBtn("Snuggle", snuggle, SL)); row.appendChild(mkBtn(S.sleeping ? "Wake" : "Sleep", toggleSleep, B));
     }
     var acts = $("dpActs"); acts.innerHTML = "";
+    var hint = $("dpActHint");
     if (S.stage >= 0) {
       SKILLS.forEach(function (sk) {
         if (S.stage >= sk.unlock) acts.appendChild(mkBtn(sk.name + " " + skillLevel(sk.id), function () { startActivity(sk); }, B || S.sleeping || S.energy < 10));
       });
-    }
+      if (hint) hint.textContent = B ? "In a session — tap your pet to check in or cancel (energy back)." :
+        S.sleeping ? "Asleep — wake up to start a session." :
+        S.energy < 10 ? "Sessions cost 10 energy — rest first." : "Sessions: 3 min · 10 energy · earn backdrop pieces";
+    } else if (hint) hint.textContent = "";
   }
   function startActivity(sk) {
     if (S.paused) { S.msg = "Paused: tap resume before starting anything new."; save(); render(); return; }
@@ -780,7 +804,7 @@ var V9_ASSETS = {"SnowBotamonSprite": "data:image/png;base64,iVBORw0KGgoAAAANSUh
     if (S.energy < 10) { S.msg = cur().name + " is too tired. Rest first."; save(); render(); return; }
     S.energy = clamp(S.energy - 10);
     S.busySkill = sk.id; S.busyUntil = Date.now() + 3 * 60000;
-    S.msg = cur().name + " started " + sk.name.toLowerCase() + ". Right here at home.";
+    S.msg = cur().name + " started " + sk.name.toLowerCase() + " · 3 min · 10 energy spent. Tap your pet to check in or cancel.";
     save(); render();
   }
   var PROPS = {
@@ -792,8 +816,9 @@ var V9_ASSETS = {"SnowBotamonSprite": "data:image/png;base64,iVBORw0KGgoAAAANSUh
   function foodName(id) { for (var i = 0; i < FOODS.length; i++) if (FOODS[i].id === id) return FOODS[i].name; return id; }
   function renderShop() {
     var shop = $("dpShop");
-    if (shop.style.display === "none") return;
+    if (_openPanel !== "dpShop") return;
     shop.innerHTML = "";
+    shop.appendChild(panelHead("Shop & pantry", "dpShop"));
     var tf = TRAIT_FOOD[S.trait] || {};
     FOODS.forEach(function (f) {
       var owned = S.inv[f.id] || 0;
@@ -803,7 +828,7 @@ var V9_ASSETS = {"SnowBotamonSprite": "data:image/png;base64,iVBORw0KGgoAAAANSUh
       var fx = document.createElement("div"); fx.className = "fx";
       fx.textContent = f.fx + (tf.fav === f.id ? " " + S.trait + " pets love this." : "") + (tf.dis === f.id ? " " + S.trait + " pets refuse it." : "");
       var acts = document.createElement("div"); acts.className = "acts";
-      var buy = document.createElement("button"); buy.className = "dp-mini"; buy.textContent = f.price + "g";
+      var buy = document.createElement("button"); buy.className = "dp-mini"; buy.textContent = "Buy · " + f.price + "g";
       buy.disabled = S.gold < f.price;
       buy.addEventListener("click", function () {
         if (S.gold < f.price) return;
@@ -811,6 +836,7 @@ var V9_ASSETS = {"SnowBotamonSprite": "data:image/png;base64,iVBORw0KGgoAAAANSUh
       });
       var serve = document.createElement("button"); serve.className = "dp-mini"; serve.textContent = "Serve";
       serve.disabled = !owned || S.stage < 0 || S.sleeping || busy();
+      serve.title = !owned ? "None in the pantry — buy one first" : S.sleeping ? "Asleep right now" : busy() ? "Busy in a session" : "Serve from the pantry";
       serve.addEventListener("click", function () { serveFood(f); });
       acts.appendChild(buy); acts.appendChild(serve);
       row.appendChild(nm); row.appendChild(acts); row.appendChild(fx);
@@ -819,8 +845,9 @@ var V9_ASSETS = {"SnowBotamonSprite": "data:image/png;base64,iVBORw0KGgoAAAANSUh
   }
   function renderSkills() {
     var p = $("dpSkills");
-    if (p.style.display === "none") return;
+    if (_openPanel !== "dpSkills") return;
     p.innerHTML = "";
+    p.appendChild(panelHead("Skills", "dpSkills"));
     SKILLS.forEach(function (sk) {
       var row = document.createElement("div"); row.className = "dp-item";
       var nm = document.createElement("div"); nm.className = "nm";
@@ -836,17 +863,21 @@ var V9_ASSETS = {"SnowBotamonSprite": "data:image/png;base64,iVBORw0KGgoAAAANSUh
   }
   function renderAlbum() {
     var p = $("dpAlbum");
-    if (p.style.display === "none") return;
+    if (_openPanel !== "dpAlbum") return;
     p.innerHTML = "";
+    p.appendChild(panelHead("Album", "dpAlbum"));
     if (S.photos.length) {
-      var ph = document.createElement("div"); ph.className = "dp-albumhead"; ph.textContent = "Photos";
+      var ph = document.createElement("div"); ph.className = "dp-albumhead"; ph.textContent = "Photos (newest 12 kept)";
       p.appendChild(ph);
-      S.photos.forEach(function (ph2) {
+      S.photos.forEach(function (ph2, phi) {
         var card = document.createElement("div"); card.className = "dp-photo";
         var spr = ph2.stage < 0 ? LINES[ph2.line].egg : LINES[ph2.line].stages[ph2.stage].sprite;
         card.innerHTML = "<div class='scene' style='background:" + BGS[ph2.line][ph2.stage + 1] + "'><img src='" + spr + "'></div>" +
           "<div class='cap'>" + ph2.form + (ph2.trait ? " · " + ph2.trait : "") + "</div>" +
           "<div class='note'>" + ph2.note + "<br>" + ph2.when + "</div>";
+        var del = document.createElement("button"); del.className = "dp-mini"; del.textContent = "delete photo";
+        del.addEventListener("click", function () { S.photos.splice(phi, 1); S.msg = "Photo deleted."; save(); render(); });
+        card.appendChild(del);
         p.appendChild(card);
       });
     }
@@ -872,6 +903,8 @@ var V9_ASSETS = {"SnowBotamonSprite": "data:image/png;base64,iVBORw0KGgoAAAANSUh
     else if (S.stage < 0) note = "Still dreaming in there.";
     else note = PHOTO_NOTES[Math.floor(Math.random() * PHOTO_NOTES.length)];
     var d = new Date();
+    var whenStr = d.toLocaleDateString() + " " + d.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+    if (S.photos.length && S.photos[0].form === (S.stage < 0 ? "Digi-Egg" : cur().name) && S.photos[0].note === note && S.photos[0].when === whenStr) { S.msg = "Same photo as the last one — already in the Album."; save(); render(); return; }
     S.photos.unshift({ line: S.line, stage: S.stage, form: S.stage < 0 ? "Digi-Egg" : cur().name,
       level: S.stage < 0 ? "Egg" : cur().level, trait: S.trait, note: note,
       when: d.toLocaleDateString() + " " + d.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }) });
@@ -879,25 +912,24 @@ var V9_ASSETS = {"SnowBotamonSprite": "data:image/png;base64,iVBORw0KGgoAAAANSUh
     S.msg = "Photo saved to the Album!";
     save(); render();
     ["dpShop", "dpSkills", "dpGuide"].forEach(function (x) { $(x).style.display = "none"; });
-    $("dpAlbum").style.display = "grid"; renderAlbum();
+    _openPanel = "dpAlbum"; $("dpAlbum").style.display = "grid"; renderAlbum();
   }
   function renderGuide() {
     var p = $("dpGuide");
-    if (p.style.display === "none") return;
+    if (_openPanel !== "dpGuide") return;
     p.innerHTML = "";
-    var bh = document.createElement("div"); bh.className = "dp-albumhead"; bh.textContent = "Backdrop pieces — earned by training skills";
-    p.appendChild(bh);
-    SKILLS.forEach(function (sk) {
-      var row = document.createElement("div"); row.className = "dp-item";
-      var xp = S.skills[sk.id] || 0;
-      var nm = document.createElement("div"); nm.className = "nm"; nm.textContent = sk.name + " — " + xp + (xp === 1 ? " session" : " sessions") + " so far";
-      var fx = document.createElement("div"); fx.className = "fx";
-      var t = decorTier(sk.id);
-      fx.textContent = DECOR_NAMES[sk.id].map(function (n, i) { return (t > i ? "✓ " : DECOR_AT[i] + " sessions: ") + n; }).join(" · ")
-        + (t < DECOR_AT.length ? " · " + (DECOR_AT[t] - xp) + " more for " + DECOR_NAMES[sk.id][t] : " · all pieces earned!");
-      row.appendChild(nm); row.appendChild(fx);
-      p.appendChild(row);
-    });
+    p.appendChild(panelHead("Guide", "dpGuide"));
+    var hh = document.createElement("div"); hh.className = "dp-albumhead"; hh.textContent = "How to play";
+    p.appendChild(hh);
+    var how = [
+      "Feed, Play, Train, Clean and Snuggle raise the meters. An action only counts as care when it actually helps — feeding a pet who is already full does not count.",
+      "Gold: finish the daily circuit (Feed ×2, Play ×1, Snuggle ×2) for +5g. Keep Hunger, Happy and Energy all at 90 or more and you bank bonus minutes; every 15 banked minutes pays gold.",
+      "Skills: a session takes 3 minutes and 10 energy, and earns backdrop pieces for the room (see the Skills panel). Cancelling a session gives the energy back.",
+      "Evolution: each new form needs time and enough care. A care mistake happens when a need sits empty for 20 minutes or more.",
+      "While your pet sleeps, the care buttons rest too — wake them to play. Pausing freezes everything, buttons included."
+    ];
+    if (S.trait) how.push("Your pet is " + S.trait + " — " + (TRAIT_MEANING[S.trait] || "") + " Tap the trait name under your pet any time to see this again.");
+    how.forEach(function (t) { var r = document.createElement("div"); r.className = "dp-item"; var fx = document.createElement("div"); fx.className = "fx"; fx.textContent = t; r.appendChild(fx); p.appendChild(r); });
     LINES.forEach(function (L) {
       var h = document.createElement("div"); h.className = "dp-albumhead"; h.textContent = L.stages[2].name + " line";
       p.appendChild(h);
@@ -914,7 +946,8 @@ var V9_ASSETS = {"SnowBotamonSprite": "data:image/png;base64,iVBORw0KGgoAAAANSUh
     });
   }
   function serveFood(f) {
-    if ((S.inv[f.id] || 0) < 1 || S.stage < 0 || S.sleeping || busy()) return;
+    if ((S.inv[f.id] || 0) < 1 || S.stage < 0 || S.sleeping || busy() || S.paused) return;
+    var _b4 = S.hunger + S.happy + S.energy;
     var tf = TRAIT_FOOD[S.trait] || {};
     if (tf.dis === f.id && !f.cure) { S.msg = cur().name + " turns away from the " + f.name + ". Not a fan! (It's safe in the pantry.)"; wiggle(); save(); render(); return; }
     S.inv[f.id]--;
@@ -926,7 +959,8 @@ var V9_ASSETS = {"SnowBotamonSprite": "data:image/png;base64,iVBORw0KGgoAAAANSUh
     if (f.cure && S.sick) { S.sick = false; S.msg = "The Smelly Herb worked. All better!"; }
     else if (tf.fav === f.id) { S.msg = cur().name + "'s FAVORITE! The " + f.name + " vanishes instantly."; hearts(); }
     else S.msg = cur().name + " loved the " + f.name + ".";
-    S.care++; S.daily.feed++; dailyCheck();
+    if (S.hunger + S.happy + S.energy > _b4 || f.cure) { S.care++; S.daily.feed++; }
+    dailyCheck();
     wiggle(); save(); render();
   }
 
@@ -976,7 +1010,7 @@ var V9_ASSETS = {"SnowBotamonSprite": "data:image/png;base64,iVBORw0KGgoAAAANSUh
     var pet = $("dpPet");
     var speech = $("dpSpeech");
     speech.style.display = "block"; speech.textContent = speechLine();
-    $("dpGold").textContent = "Gold: " + S.gold + " · 90% care " + Math.floor(S.perfectCarry) + "/15 min → +" + goldRate() + "g";
+    $("dpGold").textContent = "Gold: " + S.gold + " · 90%+ care bonus: " + Math.floor(S.perfectCarry) + "/15 min banked → +" + goldRate() + "g";
     $("dpDaily").textContent = S.stage < 0 ? "" : (S.daily.done ? "Daily care circuit: done! +5g claimed." :
       "Today: Feed " + Math.min(S.daily.feed, 2) + "/2 · Play " + Math.min(S.daily.play, 1) + "/1 · Snuggle " + Math.min(S.daily.snug, 2) + "/2 → +5g");
     // room chips: garden, builds, paintings
@@ -1000,7 +1034,7 @@ var V9_ASSETS = {"SnowBotamonSprite": "data:image/png;base64,iVBORw0KGgoAAAANSUh
       var wait = STAGE_AT[S.stage + 1] - ageMin();
       var gate = GATES[S.stage + 1];
       chartHtml += "<br>Next: " + nx.name + " (" + nx.level + ")" + (wait > 0 ? " · in ~" + (wait >= 60 ? (wait / 60).toFixed(1) + " hrs" : Math.ceil(wait) + " min") : " · time ready") +
-        (gate ? " · Care " + Math.min(S.care, gate) + "/" + gate : "") + " · Mistakes this stage: " + S.mistakes;
+        (gate ? " · Care for this form " + Math.min(S.care, gate) + "/" + gate + " (lifetime " + S.care + ")" : "") + " · Mistakes this stage: " + S.mistakes;
     }
     if (S.gen > 1) chartHtml += "<br>Generation " + S.gen;
     $("dpChart").innerHTML = chartHtml;
@@ -1048,8 +1082,10 @@ var V9_ASSETS = {"SnowBotamonSprite": "data:image/png;base64,iVBORw0KGgoAAAANSUh
     for (var i = 0; i < S.poops; i++) { var d = document.createElement("div"); d.className = "dp-poop"; poops.appendChild(d); }
     var a = S.stage < 0 ? eggAge() : ageMin();
     var _pb = $("dpPause"); if (_pb) _pb.textContent = S.paused ? "resume" : "pause";
-    $("dpAge").textContent = "Age " + (a < 60 ? Math.floor(a) + " min" : (a / 60).toFixed(1) + " hrs") + " · Care " + S.care + " · Training " + S.training + " · Mistakes " + S.mistakes;
+    $("dpAge").textContent = "Age " + (a < 60 ? Math.floor(a) + " min" : (a / 60).toFixed(1) + " hrs") + " · Lifetime care " + S.care + " · Training " + S.training + " · Mistakes " + S.mistakes;
     if (!($("dpStatus").textContent.indexOf("more care to evolve") >= 0 && S.msg === "")) $("dpStatus").textContent = statusText();
+    pushLog(S.msg || statusText());
+    var lg = $("dpLog"); if (lg) lg.innerHTML = _dpLog.slice(1).map(function (t) { return "<div>" + t.replace(/</g, "&lt;") + "</div>"; }).join("");
     updateTimer();
     renderButtons(); renderShop(); renderSkills(); renderAlbum(); renderGuide();
   }
@@ -1066,13 +1102,18 @@ var V9_ASSETS = {"SnowBotamonSprite": "data:image/png;base64,iVBORw0KGgoAAAANSUh
   function wiggle() { var p = $("dpPet"); p.classList.remove("wiggle"); void p.offsetWidth; p.classList.add("wiggle"); }
 
   function knock() {
+    if (pausedBlock()) return;
     S.warmth = clamp(S.warmth + 2); S.daily.snug++; dailyCheck();
     S.msg = "Knock knock. Something wobbles inside!"; wiggle(); save(); render();
   }
   function snuggle() {
-    S.warmth = clamp(S.warmth + 30); S.care++; S.daily.snug++; dailyCheck();
-    if (S.stage >= 0) { S.happy = clamp(S.happy + 10); S.msg = "You snuggled " + cur().name + " close. So warm."; }
-    else S.msg = "You held the egg close. It warms right up.";
+    if (pausedBlock() || asleepBlock()) return;
+    var b4 = S.warmth + (S.stage >= 0 ? S.happy : 0);
+    S.warmth = clamp(S.warmth + 30);
+    if (S.stage >= 0) S.happy = clamp(S.happy + 10);
+    if (S.warmth + (S.stage >= 0 ? S.happy : 0) > b4) { S.care++; S.daily.snug++; S.msg = S.stage >= 0 ? "You snuggled " + cur().name + " close. So warm." : "You held the egg close. It warms right up."; }
+    else S.msg = "Already as cozy as can be.";
+    dailyCheck();
     hearts(); wiggle(); save(); render();
   }
   function toggleBlanket() {
@@ -1081,38 +1122,41 @@ var V9_ASSETS = {"SnowBotamonSprite": "data:image/png;base64,iVBORw0KGgoAAAANSUh
     save(); render();
   }
   function feed() {
-    if (S.sleeping || busy()) return;
+    if (pausedBlock() || asleepBlock() || busy()) return;
+    if (S.hunger >= 100) { S.msg = cur().name + " is already full — no room for more."; save(); render(); return; }
     var amt = S.trait === "Greedy" ? 36 : 30;
     S.hunger = clamp(S.hunger + amt); S.care++; S.daily.feed++; dailyCheck();
     S.msg = cur().name + " ate a Meat happily."; wiggle(); save(); render();
   }
   function play() {
-    if (S.sleeping || busy()) return;
+    if (pausedBlock() || asleepBlock() || busy()) return;
+    if (S.energy < 8) { S.msg = cur().name + " is too tired to play — rest first."; save(); render(); return; }
+    if (S.happy >= 100) { S.msg = cur().name + " is already as happy as can be."; save(); render(); return; }
     var amt = S.trait === "Cheerful" ? 35 : 25;
     S.happy = clamp(S.happy + amt); S.energy = clamp(S.energy - 8); S.care++; S.daily.play++; dailyCheck();
     S.msg = "You played with " + cur().name + "."; hearts(); wiggle(); save(); render();
   }
   function train() {
-    if (S.sleeping || busy()) return;
+    if (pausedBlock() || asleepBlock() || busy()) return;
+    if (S.energy < 12) { S.msg = cur().name + " is too tired to train — rest first."; save(); render(); return; }
     S.training += (S.trait === "Grumpy" ? 2 : 1); S.care++; S.energy = clamp(S.energy - 12); S.happy = clamp(S.happy + 5);
     S.msg = cur().name + " trained hard! (Training " + S.training + ")"; wiggle(); save(); render();
   }
   function clean() {
-    if (busy()) return;
+    if (pausedBlock() || asleepBlock() || busy()) return;
     if (S.poops > 0) { S.poops = 0; S.happy = clamp(S.happy + 5); S.care++; S.msg = "All clean!"; }
     else S.msg = "Nothing to clean.";
     save(); render();
   }
   function toggleSleep() {
-    if (busy()) return;
+    if (pausedBlock() || busy()) return;
     S.sleeping = !S.sleeping; S.msg = S.sleeping ? "Lights out." : "Good morning!";
     S.lastTick = Date.now(); save(); render();
   }
   function togglePanel(id) {
-    var p = $(id);
-    var show = p.style.display === "none";
-    ["dpShop", "dpSkills", "dpAlbum", "dpGuide"].forEach(function (x) { $(x).style.display = "none"; });
-    p.style.display = show ? "grid" : "none";
+    var show = _openPanel !== id;
+    _openPanel = show ? id : "";
+    ["dpShop", "dpSkills", "dpAlbum", "dpGuide"].forEach(function (x) { $(x).style.display = (show && x === id) ? "grid" : "none"; });
     render();
   }
   $("dpShopBtn").addEventListener("click", function () { togglePanel("dpShop"); });
@@ -1156,6 +1200,7 @@ var V9_ASSETS = {"SnowBotamonSprite": "data:image/png;base64,iVBORw0KGgoAAAANSUh
     save(); render();
   }
   $("dpPause").addEventListener("click", togglePause);
+  var _tc = $("dpTimerCancel"); if (_tc) _tc.addEventListener("click", function () { cancelActivity(true); });
   $("dpReset").addEventListener("click", function () {
     if (S.line >= 0 && S.stage >= 0) {
       S.lineage.push({ gen: S.gen || 1, lineName: LINES[S.line].stages[2].name, form: cur().name, trait: S.trait });
