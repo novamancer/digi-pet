@@ -688,10 +688,12 @@ var V9_ASSETS = {"SnowBotamonSprite": "data:image/png;base64,iVBORw0KGgoAAAANSUh
     if (S.paused) { S.lastTick = now; render(); return; }
     var mins = Math.min((now - (S.lastTick || now)) / 60000, 720);
     var awayLong = mins >= 120;
+    var gapTick = mins >= 5; // a throttled/background tab or a sleep gap, not live play: decay lands gently, never as a disaster
     if (mins > 0) {
       if (S.stage <= 0) {
         if (S.blanket) S.warmth = Math.min(95, clamp(S.warmth + 1.2 * mins));
         else S.warmth = clamp(S.warmth - (S.stage < 0 ? 1.6 : 0.8) * mins * (S.sleeping ? 0.5 : 1));
+        if (gapTick) S.warmth = Math.max(S.warmth, 15);
       }
       if (S.stage >= 0) {
         var hRate = S.trait === "Greedy" ? 0.96 : 0.8;
@@ -702,19 +704,20 @@ var V9_ASSETS = {"SnowBotamonSprite": "data:image/png;base64,iVBORw0KGgoAAAANSUh
           S.hunger = clamp(S.hunger - hRate * mins);
           S.happy = clamp(S.happy - pRate * mins - (S.poops >= 2 ? 0.5 * mins : 0) - (S.stage === 0 && S.warmth < 25 ? 0.6 * mins : 0) - (S.sick ? 0.4 * mins : 0));
           S.energy = clamp(S.energy - eRate * mins);
-          if (Math.random() < mins / 22) S.poops = Math.min(5, S.poops + 1);
+          if (Math.random() < mins / 45) S.poops = Math.min(5, S.poops + 1);
         }
         if (mins >= 30 && !awayLong) { S.hunger = Math.max(S.hunger, 10); S.happy = Math.max(S.happy, 10); S.energy = Math.max(S.energy, 10); }
+        if (gapTick && !awayLong) { S.hunger = Math.max(S.hunger, 15); S.happy = Math.max(S.happy, 15); S.energy = Math.max(S.energy, 15); }
         if (awayLong) { // kindness floor: nobody comes home to a disaster
           S.hunger = Math.max(S.hunger, 15); S.happy = Math.max(S.happy, 15); S.energy = Math.max(S.energy, 15);
           if (S.stage >= 0 && !S.msg) S.msg = "Welcome back! " + cur().name + " missed you.";
         }
-        var critical = !S.sleeping && (S.hunger < 10 || S.happy < 10 || S.energy < 10);
+        var critical = !gapTick && !S.sleeping && (S.hunger < 10 || S.happy < 10 || S.energy < 10);
         if (critical) {
           if (!S.critSince) S.critSince = now;
           else if ((now - S.critSince) / 60000 >= 20) { S.mistakes++; S.critSince = now; S.msg = "Care mistake: a need sat empty too long."; }
         } else S.critSince = 0;
-        if (!S.sick && S.stage >= 0 && (S.poops >= 4 || (S.hunger === 0 && S.happy < 20))) { S.sick = true; S.msg = cur().name + " is feeling under the weather."; }
+        if (!gapTick && !S.sick && S.stage >= 0 && (S.poops >= 5 || (S.hunger === 0 && S.happy < 20))) { S.sick = true; S.msg = cur().name + " is feeling under the weather."; }
         if (S.sick && S.hunger > 60 && S.happy > 60 && S.poops === 0) { S.sick = false; S.msg = cur().name + " is feeling better!"; }
       }
       if (isPerfect()) {
