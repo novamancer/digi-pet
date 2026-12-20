@@ -188,8 +188,14 @@
   .dp-decor { position: absolute; left: 0; right: 0; bottom: 16px; display: flex; justify-content: space-between; align-items: flex-end; padding: 0 10px; pointer-events: none; z-index: 1; }
   .dp-decor svg { height: 56px; width: auto; max-width: 24%; pointer-events: auto; cursor: pointer; }
   .dp-pet { z-index: 2; }
+  .dp-night { position: fixed; inset: 0; z-index: 9000; pointer-events: none; overflow: hidden; opacity: 0; visibility: hidden; transition: opacity 1.2s ease, visibility 0s linear 1.2s; background: radial-gradient(ellipse at 50% 0%, rgba(190,225,255,.42), rgba(120,175,240,.34) 70%); }
+  .dp-night.on { opacity: 1; visibility: visible; transition: opacity 1.2s ease, visibility 0s; }
+  .dp-night span { position: absolute; color: #fff; line-height: 1; text-shadow: 0 0 2px rgba(90,140,220,.9), 0 0 7px rgba(255,255,255,.95), 0 0 16px rgba(150,200,255,.95); animation: dp-twinkle 2.6s ease-in-out infinite; }
+  @keyframes dp-twinkle { 0%,100% { opacity: .2; transform: scale(.6) rotate(0deg); } 50% { opacity: 1; transform: scale(1.1) rotate(20deg); } }
+  @media (prefers-reduced-motion: reduce) { .dp-night span { animation: none; opacity: .8; } .dp-night, .dp-night.on { transition: none; } }
 </style>
 <div class="dp-wrap">
+  <div class="dp-night" id="dpNight" aria-hidden="true"></div>
   <div class="dp-shell">
     <div class="dp-brand">DIGITAL MONSTER</div>
     <div class="dp-screen" id="dpScreen">
@@ -1230,6 +1236,17 @@ var V9_ASSETS = {"SnowBotamonSprite": "data:image/png;base64,iVBORw0KGgoAAAANSUh
   }
 
   function render() {
+    if (S.sleeping && !$("dpNight").childElementCount) {
+      for (var si = 0; si < 70; si++) {
+        var st = document.createElement("span");
+        st.textContent = Math.random() < 0.5 ? "\u2726" : "\u2022";
+        st.style.left = (Math.random() * 100).toFixed(2) + "%"; st.style.top = (Math.random() * 100).toFixed(2) + "%";
+        st.style.fontSize = (st.textContent === "\u2726" ? 12 + Math.random() * 14 : 5 + Math.random() * 6).toFixed(1) + "px";
+        st.style.animationDelay = (-Math.random() * 3).toFixed(2) + "s"; st.style.animationDuration = (1.8 + Math.random() * 2.4).toFixed(2) + "s";
+        $("dpNight").appendChild(st);
+      }
+    }
+    $("dpNight").classList.toggle("on", !!S.sleeping);
     dailyReset();
     var eggRow = $("dpEggRow"), main = $("dpMain"), artCard = $("dpArtCard");
     if (S.line < 0) {
