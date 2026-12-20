@@ -179,6 +179,12 @@
   .dp-photo .cap { font-size: 12px; margin-top: 6px; font-weight: 700; }
   .dp-photo .note { font-size: 11.5px; color: var(--hatch-widget-muted); }
   .dp-albumhead { font-weight: 700; font-size: 13px; margin: 4px 2px 0; }
+  .dp-dexline > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 7px; padding: 6px 2px; user-select: none; }
+  .dp-dexline > summary::-webkit-details-marker { display: none; }
+  .dp-dexline > summary::before { content: "▸"; display: inline-block; width: 12px; transition: transform .15s; }
+  .dp-dexline[open] > summary::before { transform: rotate(90deg); }
+  .dp-dexline > summary .dp-dexcount { margin-left: auto; font-weight: 400; opacity: .65; font-size: 12px; }
+  .dp-dexline > .dp-item { margin-top: 6px; }
   .dp-decor { position: absolute; left: 0; right: 0; bottom: 16px; display: flex; justify-content: space-between; align-items: flex-end; padding: 0 10px; pointer-events: none; z-index: 1; }
   .dp-decor svg { height: 56px; width: auto; max-width: 24%; pointer-events: auto; cursor: pointer; }
   .dp-pet { z-index: 2; }
@@ -1153,6 +1159,7 @@ var V9_ASSETS = {"SnowBotamonSprite": "data:image/png;base64,iVBORw0KGgoAAAANSUh
     S.msg = "Photo saved to the Album!";
     save(); render();
   }
+  var _dexOpen = {};
   function renderGuide() {
     var p = $("dpGuide");
     if (_openPanel !== "dpGuide") return;
@@ -1174,8 +1181,15 @@ var V9_ASSETS = {"SnowBotamonSprite": "data:image/png;base64,iVBORw0KGgoAAAANSUh
     var groups = LINES.map(function (L, li) { return { title: L.stages[2].name + " line", forms: L.stages.slice(0, 4).concat([ALT_ADULTS[li]], L.stages.slice(4)) }; });
     groups.push({ title: "Any line", forms: [NUMEMON, MONZAEMON] });
     groups.forEach(function (G) {
-      var h = document.createElement("div"); h.className = "dp-albumhead"; h.textContent = G.title;
-      p.appendChild(h);
+      var box = document.createElement("details"); box.className = "dp-dexline";
+      box.open = !!_dexOpen[G.title];
+      box.addEventListener("toggle", function () { _dexOpen[G.title] = box.open; });
+      var h = document.createElement("summary"); h.className = "dp-albumhead";
+      var ht = document.createElement("span"); ht.textContent = G.title; h.appendChild(ht);
+      var found = G.forms.filter(function (st) { return S.seen[st.name]; }).length;
+      var hc = document.createElement("span"); hc.className = "dp-dexcount"; hc.textContent = found + "/" + G.forms.length + " found"; h.appendChild(hc);
+      box.appendChild(h);
+      p.appendChild(box);
       G.forms.forEach(function (st) {
         var seen = !!S.seen[st.name];
         var row = document.createElement("div"); row.className = "dp-item";
@@ -1192,7 +1206,7 @@ var V9_ASSETS = {"SnowBotamonSprite": "data:image/png;base64,iVBORw0KGgoAAAANSUh
             $("dpArtLightbox").classList.add("open");
           });
         }
-        p.appendChild(row);
+        box.appendChild(row);
       });
     });
     var _cb = document.createElement("button"); _cb.className = "dp-mini"; _cb.textContent = "✕ Close"; _cb.addEventListener("click", function () { togglePanel("dpGuide"); }); p.appendChild(_cb);
