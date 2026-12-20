@@ -294,3 +294,23 @@ test.describe('Say Goodbye', () => {
     await g.close();
   });
 });
+
+test('Lights out: a light blue starry night covers the whole screen and lifts on wake', async ({ browser }) => {
+  const g = await openGame(browser, { state: pet({ ageMin: 60 }) });
+  const night = g.page.locator('#dpNight');
+  await expect(night).not.toHaveClass(/\bon\b/);
+  await g.page.getByRole('button', { name: 'Sleep', exact: true }).click();
+  await g.run(1500);
+  await expect(night).toHaveClass(/\bon\b/);
+  expect(await night.locator('span').count()).toBeGreaterThan(30);
+  const box = await night.boundingBox();
+  expect(box.width).toBe(480); expect(box.height).toBe(1000);
+  await g.page.waitForTimeout(1500); // the fade-in runs on the real clock
+  await g.page.screenshot({ path: 'test-results/lights-out.png' });
+  // The overlay must not block the buttons underneath.
+  await g.page.getByRole('button', { name: 'Wake', exact: true }).click();
+  await g.run(1500);
+  await expect(night).not.toHaveClass(/\bon\b/);
+  expect(g.errors).toEqual([]);
+  await g.ctx.close();
+});
