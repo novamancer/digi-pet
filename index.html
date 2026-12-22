@@ -764,12 +764,14 @@ var V9_ASSETS = {"SnowBotamonSprite": "data:image/png;base64,iVBORw0KGgoAAAANSUh
   function clampF(v) { return Math.max(0, Math.min(100, v)); }
   function mr(v) { return Math.round(v); }
   function cur() { return S.line >= 0 && S.stage >= 0 ? formAt(S.line, S.stage, S.branch) : null; }
-  function eggAge() { return S.bornAt ? (Date.now() - S.bornAt) / 60000 : 0; }
-  function ageMin() { return S.hatchAt ? (Date.now() - S.hatchAt) / 60000 : 0; }
+  // The pet's own time: it stands still while paused.
+  function petNow() { return S.paused && S.pauseStart ? S.pauseStart : Date.now(); }
+  function eggAge() { return S.bornAt ? (petNow() - S.bornAt) / 60000 : 0; }
+  function ageMin() { return S.hatchAt ? (petNow() - S.hatchAt) / 60000 : 0; }
   function today() { var d = new Date(); return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate(); }
   function goldRate() { return S.stage + 2; }
   function skillLevel(id) { var xp = S.skills[id] || 0, t = [0, 3, 7, 12, 18], lv = 1; for (var i = 0; i < t.length; i++) if (xp >= t[i]) lv = i + 1; return lv; }
-  function busy() { return S.busyUntil && (S.paused && S.pauseStart ? S.pauseStart : Date.now()) < S.busyUntil; }
+  function busy() { return S.busyUntil && petNow() < S.busyUntil; }
   // An action only counts as care when the meter had real room: 95 and up is as good as full.
   var FULL_AT = 95;
   function hasRoom(v) { return mr(v) < FULL_AT; }
@@ -952,7 +954,7 @@ var V9_ASSETS = {"SnowBotamonSprite": "data:image/png;base64,iVBORw0KGgoAAAANSUh
     }
     if (evolved.length) {
       var nm = cur().name, why = "";
-      if (S.stage === 3 && S.branch === "alt") why = " A different path from the usual one: the Child stage's care and training decided it.";
+      if (S.branch === "alt" && evolved.indexOf(ALT_ADULTS[S.line].name) >= 0) why = " A different path from the usual one: the Child stage's care and training decided it.";
       else if (S.stage === 3 && S.branch === "nume") why = " Too many care mistakes... but good care can still turn things around.";
       else if (S.stage === 4 && wasNume) why = " Numemon turned it all around!";
       S.msg = "It evolved into " + evolved.join(", then ") + "!" + why + " " + nm + " " + TRAIT_STYLE[S.trait].verb + unlock; pendingAct = S.trait; flash();
@@ -1327,7 +1329,12 @@ var V9_ASSETS = {"SnowBotamonSprite": "data:image/png;base64,iVBORw0KGgoAAAANSUh
     wiggle(); save(); render();
   }
 
+  // The first tap after a long idle catches the pet up. The new screen is held back until that tap has landed,
+  // so its button cannot move or be rebuilt under the finger.
+  var _holdRender = false;
+  function releaseRender() { if (_holdRender) { _holdRender = false; render(); } }
   function render() {
+    if (_holdRender) return;
     if (S.sleeping && !$("dpNight").childElementCount) {
       for (var si = 0; si < 70; si++) {
         var st = document.createElement("span");
@@ -1673,8 +1680,10 @@ var V9_ASSETS = {"SnowBotamonSprite": "data:image/png;base64,iVBORw0KGgoAAAANSUh
   setInterval(tick, 15000);
   document.addEventListener("visibilitychange", function () { if (!document.hidden) { _lastInput = Date.now(); tick(); } });
   ["pointerdown", "keydown"].forEach(function (ev) {
-    document.addEventListener(ev, function () { var was = Date.now() - _lastInput > IDLE_AWAY_MS; _lastInput = Date.now(); if (was) tick(); else syncFromOtherTab(); }, true);
+    document.addEventListener(ev, function () { var was = Date.now() - _lastInput > IDLE_AWAY_MS; _lastInput = Date.now(); if (was) { _holdRender = true; tick(); setTimeout(releaseRender, 1500); } else syncFromOtherTab(); }, true);
   });
+  document.addEventListener("click", function () { if (_holdRender) { _holdRender = false; setTimeout(render, 0); } }, true);
+  ["pointerup", "pointercancel", "keyup"].forEach(function (ev) { document.addEventListener(ev, function () { setTimeout(releaseRender, 100); }, true); });
   setInterval(function () {
     if (_dpResetArm && Date.now() - _dpResetArm >= 30000) { _dpResetArm = 0; if (S.msg === _dpResetMsg) { S.msg = ""; save(); render(); } } // the warning leaves when the button disarms
     if (S.busyUntil && !S.paused && Date.now() >= S.busyUntil) { tick(); } else { updateTimer(); } }, 1000);

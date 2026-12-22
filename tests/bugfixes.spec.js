@@ -338,3 +338,51 @@ test('finding the last form pays 200 gold, once', async ({ browser }) => {
   expect((await g.state()).gold).toBe(278);
   await g.close();
 });
+
+test.describe('first tap after a long idle', () => {
+  test('resume works on the first tap, and a paused age stands still', async ({ browser }) => {
+    const g = await openGame(browser, { state: pet({ ageMin: 250 }) });
+    await g.page.getByRole('button', { name: /^Painting/ }).click();
+    await g.page.locator('#dpPause').click();
+    const age = await g.text('dpAge');
+    await g.ctx.clock.fastForward(31 * MIN);
+    await g.page.locator('#dpPause').hover();
+    await g.page.mouse.down();
+    await g.run(50);
+    expect(await g.text('dpAge')).toBe(age);
+    await g.page.mouse.up();
+    await g.run(200);
+    expect((await g.state()).paused).toBe(false);
+    await expect(g.page.locator('#dpPause')).toHaveText('pause');
+    await g.close();
+  });
+
+  test('Feed works on the first tap, by mouse and by keyboard', async ({ browser }) => {
+    for (const how of ['click', 'press']) {
+      const g = await openGame(browser, { state: pet({ ageMin: 100, hunger: 60 }) });
+      await g.ctx.clock.fastForward(45 * MIN);
+      if (how === 'click') await button(g, 'Feed').click(); else await button(g, 'Feed').press('Enter');
+      await g.run(200);
+      const s = await g.state();
+      expect(s.daily.feed).toBe(1);
+      await expect(g.page.locator('#dpHungerN')).toHaveText(String(Math.round(s.hunger)));
+      await g.close();
+    }
+  });
+
+  test('a tap that lands on nothing still shows the caught-up pet', async ({ browser }) => {
+    const g = await openGame(browser, { state: pet({ ageMin: 100, hunger: 90 }) });
+    await g.ctx.clock.fastForward(60 * MIN);
+    await g.page.locator('#dpName').click();
+    await g.run(200);
+    await expect(g.page.locator('#dpHungerN')).toHaveText('42');
+    await g.close();
+  });
+});
+
+test('an away jump through the alternate Adult still explains the different path', async ({ browser }) => {
+  const first = await openGame(browser, { state: pet({ ageMin: 100, care: 40 }) });
+  const g = await openGame(browser, { at: T0 + 24 * HOUR, storage: await first.close() });
+  await expect(g.page.locator('#dpStatus')).toContainText('It evolved into Tyrannomon, then MetalGreymon! A different path');
+  await g.close();
+});
