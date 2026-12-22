@@ -18,6 +18,9 @@ What it checks:
 - **Say Goodbye:** the two-tap confirm and its 30-second expiry, personal goodbyes for every form, and
   gold, unlocks, discoveries and art style carried over to the new egg.
 
+- **Playtest bugs (`bugfixes.spec.js`):** one test for each bug fixed after the Dec 22 playtests, such as two open
+  tabs, damaged saves, clock changes, care that can't be farmed, and growing up while watched.
+
 Run it yourself:
 
 ```
