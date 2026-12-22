@@ -80,11 +80,11 @@
   .dp-fill { height: 100%; background: var(--hatch-widget-accent); transition: width .4s; }
   .dp-fill.warm { background: #e2703a; }
   .dp-speech { position: absolute; top: 8px; left: 50%; transform: translateX(-50%); max-width: 86%; z-index: 5; pointer-events: none; background: var(--hatch-widget-surface); color: var(--hatch-widget-text); border: 1px solid var(--hatch-widget-border); border-radius: 12px; padding: 4px 10px; font-size: 12.5px; text-align: center; box-shadow: var(--hatch-widget-shadow); }
-  .dp-bigbubble { position: absolute; inset: 16px 14px; z-index: 6; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; background: var(--hatch-widget-surface); color: var(--hatch-widget-text); border: 2px solid var(--hatch-widget-border); border-radius: 16px; padding: 14px; font-size: 16.5px; font-weight: 700; line-height: 1.45; text-align: center; box-shadow: var(--hatch-widget-shadow); }
+  .dp-bigbubble { position: absolute; inset: 8px; z-index: 6; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; background: var(--hatch-widget-surface); color: var(--hatch-widget-text); border: 2px solid var(--hatch-widget-border); border-radius: 16px; padding: 8px 10px; overflow-wrap: anywhere; font-size: 15px; font-weight: 700; line-height: 1.35; text-align: center; box-shadow: var(--hatch-widget-shadow); }
   .dp-traitpop { position: absolute; left: 50%; transform: translateX(-50%); bottom: 12px; z-index: 7; width: 88%; background: var(--hatch-widget-surface); color: var(--hatch-widget-text); border: 2px solid var(--hatch-widget-border); border-radius: 14px; padding: 10px 12px; font-size: 14px; font-weight: 600; line-height: 1.45; text-align: center; box-shadow: var(--hatch-widget-shadow); }
   .dp-trait { cursor: pointer; text-decoration: underline dotted; text-underline-offset: 3px; }
-  .dp-bb-btns { display: flex; flex-direction: column; gap: 8px; width: 100%; }
-  .dp-bb-btn { border: 2px solid var(--hatch-widget-border); background: var(--hatch-widget-surface-muted, #eee7da); color: var(--hatch-widget-text); border-radius: 12px; padding: 9px 10px; font-size: 14.5px; font-weight: 700; cursor: pointer; width: 100%; }
+  .dp-bb-btns { display: flex; flex-direction: row; gap: 8px; width: 100%; }
+  .dp-bb-btn { border: 2px solid var(--hatch-widget-border); background: var(--hatch-widget-surface-muted, #eee7da); color: var(--hatch-widget-text); border-radius: 12px; padding: 9px 6px; font-size: 13.5px; font-weight: 700; cursor: pointer; flex: 1 1 0; min-width: 0; }
   .dp-warmglow { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at 50% 85%, rgba(255,140,50,.35), transparent 65%); display: none; }
   .dp-btns { grid-template-columns: repeat(auto-fit, minmax(58px, 1fr)); }
   .dp-btns { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 12px; }
@@ -174,16 +174,30 @@
   .dp-lightbox .lb-text { color: rgba(255,255,255,.88); font-size: 15px; line-height: 1.55; margin-top: 10px; text-align: center; max-width: 520px; }
   .dp-gb-btn { margin-top: 24px; padding: 12px 28px; border: none; border-radius: 999px; background: #ffd76a; color: #231a04; font-weight: 800; font-size: 15.5px; cursor: pointer; box-shadow: 0 2px 10px rgba(0,0,0,.45); }
   .dp-gb-btn:active { transform: scale(.97); }
+  .dp-gb-stay { margin-top: 12px; padding: 10px 20px; border: 1px solid rgba(255,255,255,.45); border-radius: 999px; background: none; color: #fff; font-weight: 700; font-size: 14px; cursor: pointer; }
+  .dp-foot .dp-reset { padding: 9px 6px; }
   .dp-art { cursor: pointer; }
   .dp-art .caphint { color: var(--hatch-widget-muted); font-size: 12px; text-align: center; margin-top: 2px; }
   .dp-photo .cap { font-size: 12px; margin-top: 6px; font-weight: 700; }
   .dp-photo .note { font-size: 11.5px; color: var(--hatch-widget-muted); }
   .dp-albumhead { font-weight: 700; font-size: 13px; margin: 4px 2px 0; }
+  .dp-dexline > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 7px; padding: 6px 2px; user-select: none; }
+  .dp-dexline > summary::-webkit-details-marker { display: none; }
+  .dp-dexline > summary::before { content: "▸"; display: inline-block; width: 12px; transition: transform .15s; }
+  .dp-dexline[open] > summary::before { transform: rotate(90deg); }
+  .dp-dexline > summary .dp-dexcount { margin-left: auto; font-weight: 400; opacity: .65; font-size: 12px; }
+  .dp-dexline > .dp-item { margin-top: 6px; }
   .dp-decor { position: absolute; left: 0; right: 0; bottom: 16px; display: flex; justify-content: space-between; align-items: flex-end; padding: 0 10px; pointer-events: none; z-index: 1; }
   .dp-decor svg { height: 56px; width: auto; max-width: 24%; pointer-events: auto; cursor: pointer; }
   .dp-pet { z-index: 2; }
+  .dp-night { position: fixed; inset: 0; z-index: 9000; pointer-events: none; overflow: hidden; opacity: 0; visibility: hidden; transition: opacity 1.2s ease, visibility 0s linear 1.2s; background: radial-gradient(ellipse at 50% 0%, rgba(190,225,255,.42), rgba(120,175,240,.34) 70%); }
+  .dp-night.on { opacity: 1; visibility: visible; transition: opacity 1.2s ease, visibility 0s; }
+  .dp-night span { position: absolute; color: #fff; line-height: 1; text-shadow: 0 0 2px rgba(90,140,220,.9), 0 0 7px rgba(255,255,255,.95), 0 0 16px rgba(150,200,255,.95); animation: dp-twinkle 2.6s ease-in-out infinite; }
+  @keyframes dp-twinkle { 0%,100% { opacity: .2; transform: scale(.6) rotate(0deg); } 50% { opacity: 1; transform: scale(1.1) rotate(20deg); } }
+  @media (prefers-reduced-motion: reduce) { .dp-night span { animation: none; opacity: .8; } .dp-night, .dp-night.on { transition: none; } }
 </style>
 <div class="dp-wrap">
+  <div class="dp-night" id="dpNight" aria-hidden="true"></div>
   <div class="dp-shell">
     <div class="dp-brand">DIGITAL MONSTER</div>
     <div class="dp-screen" id="dpScreen">
@@ -222,15 +236,15 @@
       <div class="dp-btns" id="dpActs"></div>
       <div class="dp-sub" id="dpActHint"></div>
       <div class="dp-foot"><span id="dpAge"></span><span><button class="dp-reset" id="dpPause">pause</button> <button class="dp-reset" id="dpNick">nickname</button> <button class="dp-reset" id="dpReset">Say Goodbye</button></span></div>
+    <div id="dpNickRow" style="display:none;margin-top:8px;text-align:center"><input id="dpNickIn" placeholder="Nickname" style="padding:6px 8px;border-radius:8px;border:1px solid var(--hatch-widget-border);background:var(--hatch-widget-surface);color:var(--hatch-widget-text);max-width:60%"> <button class="dp-reset" id="dpNickSave">save name</button> <span style="font-size:12px">up to 14 characters</span></div>
+    </div>
     <div class="dp-shop" id="dpShop" style="display:none"></div>
     <div class="dp-shop" id="dpSkills" style="display:none"></div>
     <div class="dp-shop" id="dpAlbum" style="display:none"></div>
     <div class="dp-shop" id="dpGuide" style="display:none"></div>
     <div class="dp-lightbox" id="dpLightbox"><div class="lb-scene" id="dpLbScene"><img id="dpLbImg" alt="Your Digimon, up close"></div><div class="lb-cap" id="dpLbCap"></div><div class="lb-note" id="dpLbNote"></div><div class="lb-hint">tap anywhere to close</div></div>
     <div class="dp-lightbox" id="dpArtLightbox"><img class="lb-art" id="dpArtLbImg" alt="Your Digimon, big"><div class="lb-cap" id="dpArtLbCap"></div><div class="lb-hint">tap anywhere to close</div></div>
-    <div class="dp-lightbox" id="dpGoodbye"><img class="lb-art" id="dpGbImg" alt="Your Digimon, saying goodbye"><div class="lb-cap" id="dpGbName"></div><div class="lb-text" id="dpGbText"></div><button class="dp-gb-btn" id="dpGbBtn" type="button">Choose a new egg</button></div>
-    <div id="dpNickRow" style="display:none;margin-top:8px;text-align:center"><input id="dpNickIn" placeholder="Nickname" style="padding:6px 8px;border-radius:8px;border:1px solid var(--hatch-widget-border);background:var(--hatch-widget-surface);color:var(--hatch-widget-text);max-width:60%"> <button class="dp-reset" id="dpNickSave">save name</button> <span style="font-size:12px">up to 14 characters</span></div>
-    </div>
+    <div class="dp-lightbox" id="dpGoodbye"><img class="lb-art" id="dpGbImg" alt="Your Digimon, saying goodbye"><div class="lb-cap" id="dpGbName"></div><div class="lb-text" id="dpGbText"></div><button class="dp-gb-btn" id="dpGbBtn" type="button">Choose a new egg</button><button class="dp-gb-stay" id="dpGbStay" type="button">Not yet, stay a little longer</button></div>
   </div>
   <div class="dp-art" id="dpChartCard" style="display:none"><div class="cap" id="dpChart"></div></div>
   <div class="dp-art" id="dpArtCard" style="display:none">
@@ -690,29 +704,61 @@ var V9_ASSETS = {"SnowBotamonSprite": "data:image/png;base64,iVBORw0KGgoAAAANSUh
     gold: 0, perfectCarry: 0, inv: {}, mistakes: 0, mistStage: -1, critSince: 0, trait: "", sick: false, gen: 1, banked: 0,
     daily: { date: "", feed: 0, play: 0, snug: 0, done: false },
     skills: { garden: 0, paint: 0, dig: 0, build: 0 }, busySkill: "", busyUntil: 0, room: [], paintings: [], lineage: [], photos: [], seen: {}, adults: 0, adultCounted: false, nick: "", lastGold: "", branch: "", trainStage: 0 };
-  var S = window.hatchWidget.getState(DEFAULTS);
-  if (typeof S.line !== "number") S = Object.assign({}, DEFAULTS, S);
-  ["gold","perfectCarry","mistakes","training"].forEach(function (k) { if (typeof S[k] !== "number") S[k] = 0; });
-  if (typeof S.adults !== "number") S.adults = 0;
-  if (typeof S.adultCounted !== "boolean") S.adultCounted = false;
-  if (S.stage >= 3 && (S.adults || 0) < 1) { S.adults = 1; save(); } // Retroactive credit: a pet already at Adult or beyond proves one Adult, even if it evolved before adult counting existed (Amelia's bebe).
-  if (typeof S.nick !== "string") S.nick = "";
-  if (typeof S.lastGold !== "string") S.lastGold = "";
-  if (!S.inv) S.inv = {};
-  if (!S.daily) S.daily = { date: "", feed: 0, play: 0, snug: 0, done: false };
-  if (!S.skills) S.skills = { garden: 0, paint: 0, dig: 0, build: 0 };
-  if (!S.room) S.room = [];
-  if (!S.paintings) S.paintings = [];
-  if (!S.lineage) S.lineage = [];
-  if (!S.photos) S.photos = [];
-  if (!S.seen) S.seen = {};
-  if (typeof S.gen !== "number") S.gen = 1;
-  if (typeof S.branch !== "string") S.branch = "";
-  if (typeof S.trainStage !== "number") S.trainStage = S.training; // older saves start counting this stage now
-  if (S.artStyle !== "original") S.artStyle = "chibi";
+  function isObj(v) { return !!v && typeof v === "object" && !Array.isArray(v); }
+  function isInt(v, lo, hi) { return typeof v === "number" && v % 1 === 0 && v >= lo && v <= hi; }
+  // Reads the save and repairs anything impossible in it, so a damaged save can never lock the player out.
+  function loadState() {
+    var raw = window.hatchWidget.getState(DEFAULTS), now = Date.now();
+    var hadTrainStage = isObj(raw) && typeof raw.trainStage === "number";
+    var s = Object.assign(JSON.parse(JSON.stringify(DEFAULTS)), isObj(raw) ? raw : {});
+    Object.keys(DEFAULTS).forEach(function (k) {
+      var d = DEFAULTS[k], ok = Array.isArray(d) ? Array.isArray(s[k]) : isObj(d) ? isObj(s[k]) : typeof s[k] === typeof d;
+      if (!ok || (typeof d === "number" && !isFinite(s[k]))) s[k] = JSON.parse(JSON.stringify(d));
+    });
+    ["hunger", "happy", "energy", "warmth"].forEach(function (k) { s[k] = clampF(s[k]); });
+    s.poops = isInt(s.poops, 0, 5) ? s.poops : 0;
+    ["daily", "skills"].forEach(function (g) {
+      Object.keys(DEFAULTS[g]).forEach(function (k) { if (typeof s[g][k] !== typeof DEFAULTS[g][k]) s[g][k] = DEFAULTS[g][k]; });
+    });
+    Object.keys(s.inv).forEach(function (k) { if (!isInt(s.inv[k], 1, 1e6)) delete s.inv[k]; });
+    s.photos = s.photos.filter(function (ph) { return isObj(ph) && isInt(ph.line, 0, LINES.length - 1) && isInt(ph.stage, -1, 5); });
+    s.lineage = s.lineage.filter(isObj);
+    // Every pet in the Album has its own generation number. Older saves could repeat one, so later repeats move up.
+    var lastGen = 0;
+    s.lineage.forEach(function (g) { g.gen = Math.max(typeof g.gen === "number" ? g.gen : 1, lastGen + 1); lastGen = g.gen; });
+    s.gen = Math.max(s.gen, lastGen + 1);
+    if (["", "alt", "nume"].indexOf(s.branch) < 0) s.branch = "";
+    if (s.artStyle !== "original") s.artStyle = "chibi";
+    if (!hadTrainStage) s.trainStage = s.training; // older saves start counting this stage now
+    if (!isInt(s.line, 0, LINES.length - 1)) { s.line = -1; s.stage = -1; } // no pet we can recognise: back to the egg screen, collection kept
+    else {
+      s.stage = Math.max(-1, Math.min(s.branch === "nume" ? 4 : 5, Math.floor(s.stage)));
+      if (!(s.lastTick > 0)) s.lastTick = now;
+      if (s.stage < 0 && !(s.bornAt > 0)) s.bornAt = now;
+      if (s.stage >= 0 && !(s.hatchAt > 0)) s.hatchAt = now - STAGE_AT[s.stage] * 60000;
+      if (s.stage >= 0 && !TRAIT_STYLE[s.trait]) s.trait = TRAITS[Math.floor(Math.random() * TRAITS.length)];
+      if (s.busyUntil && !SKILLS.some(function (sk) { return sk.id === s.busySkill; })) { s.busySkill = ""; s.busyUntil = 0; }
+      // Retroactive credit: a pet already at Adult or beyond proves one Adult, even if it evolved before adult counting existed (Amelia's bebe).
+      if (s.stage >= 3 && s.adults < 1) s.adults = 1;
+    }
+    return s;
+  }
+  function rawSave() { try { return localStorage.getItem("digipet-state"); } catch (e) { return null; } }
+  var S = loadState(), _lastRaw = rawSave();
+  // Another tab or window may have saved since this one last did. Pick up its save before changing anything here.
+  function syncFromOtherTab() {
+    var raw = rawSave();
+    if (!raw || raw === _lastRaw) return false;
+    var line = S.line, born = S.bornAt;
+    S = loadState(); _lastRaw = raw;
+    applyArtStyle();
+    _dpResetArm = 0;
+    if (S.line !== line || S.bornAt !== born) { _openPanel = ""; $("dpGoodbye").classList.remove("open"); }
+    return true;
+  }
   applyArtStyle();
   var $ = function (id) { return document.getElementById(id); };
-  function save() { window.hatchWidget.setState(S); }
+  function save() { window.hatchWidget.setState(S); _lastRaw = rawSave(); }
   function clamp(v) { return Math.max(0, Math.min(100, Math.round(v))); }
   // Meters decay in fractions so small 15-second drops are not rounded away; the UI rounds for display.
   function clampF(v) { return Math.max(0, Math.min(100, v)); }
@@ -723,7 +769,10 @@ var V9_ASSETS = {"SnowBotamonSprite": "data:image/png;base64,iVBORw0KGgoAAAANSUh
   function today() { var d = new Date(); return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate(); }
   function goldRate() { return S.stage + 2; }
   function skillLevel(id) { var xp = S.skills[id] || 0, t = [0, 3, 7, 12, 18], lv = 1; for (var i = 0; i < t.length; i++) if (xp >= t[i]) lv = i + 1; return lv; }
-  function busy() { return S.busyUntil && Date.now() < S.busyUntil; }
+  function busy() { return S.busyUntil && (S.paused && S.pauseStart ? S.pauseStart : Date.now()) < S.busyUntil; }
+  // An action only counts as care when the meter had real room: 95 and up is as good as full.
+  var FULL_AT = 95;
+  function hasRoom(v) { return mr(v) < FULL_AT; }
   function pausedBlock() { if (S.paused) { S.msg = "Paused — tap resume first."; save(); render(); return true; } return false; }
   function asleepBlock() { if (S.sleeping) { S.msg = cur().name + " is fast asleep — wake them first."; save(); render(); return true; } return false; }
   function cancelActivity(refund) {
@@ -744,7 +793,9 @@ var V9_ASSETS = {"SnowBotamonSprite": "data:image/png;base64,iVBORw0KGgoAAAANSUh
   }
   var _dpLog = [];
   var _dpDelArm = null;
-  var _dpResetArm = 0;
+  var _dpResetArm = 0, _dpResetMsg = "";
+  // The goodbye button is only armed while its warning is on screen.
+  function goodbyeArmed() { return _dpResetArm > 0 && Date.now() - _dpResetArm < 30000 && S.msg === _dpResetMsg; }
   function pushLog(t) { if (t && t !== _dpLog[0]) { _dpLog.unshift(t); _dpLog = _dpLog.slice(0, 3); } }
   function isPerfect() { // Amelia, Dec 18: 90% stats earn the gold bonus — no perfection needed
     if (S.sleeping || S.sick || S.poops > 0 || busy()) return false;
@@ -852,16 +903,67 @@ var V9_ASSETS = {"SnowBotamonSprite": "data:image/png;base64,iVBORw0KGgoAAAANSUh
     S.care++;
   }
 
+  // Evolves the pet if its time has come. Returns true when something changed.
+  function grow() {
+    if (S.stage < 0) return false;
+    var a = ageMin(), target = 0, changed = false;
+    for (var i = 0; i < STAGE_AT.length; i++) if (a >= STAGE_AT[i]) target = i;
+    while (target >= 3 && S.care < GATES[target]) target--;
+    if (S.branch === "nume") target = Math.min(target, 4); // Monzaemon is a final form
+    // A Numemon whose time has come but whose record fell short gets a fresh record, so it is never stuck for good.
+    if (S.branch === "nume" && S.stage === 3 && target >= 4 && S.mistakes > BEST_MAX_MIST) {
+      S.mistakes = 0; S.trainStage = S.training; changed = true;
+      S.msg = "Numemon gets a fresh start: 0–1 mistakes and " + BEST_MIN_TRAIN + " training from now can still turn things around.";
+    }
+    // Evolve one stage at a time, so each step is judged on the record of the stage it leaves.
+    var evolved = [], unlock = "", wasNume = S.branch === "nume";
+    while (target > S.stage) {
+      var next = S.stage + 1;
+      if (next === 3) S.branch = adultBranch();
+      else if (next === 4 && S.branch === "nume" && !goodRecord()) break;
+      S.stage = next; S.mistakes = 0; S.mistStage = next; S.trainStage = S.training; S.critSince = 0; S.sick = false; S.seen[cur().name] = true; evolved.push(cur().name);
+      if (next === 3 && !S.adultCounted) { S.adultCounted = true; S.adults = (S.adults || 0) + 1;
+        if (S.adults === 1) unlock = " A new egg unlocked: Salamon!";
+        else if (S.adults === 2) unlock = " A new egg unlocked: Palmon!"; }
+    }
+    if (evolved.length) {
+      var nm = cur().name, why = "";
+      if (S.stage === 3 && S.branch === "alt") why = " A different path from the usual one: the Child stage's care and training decided it.";
+      else if (S.stage === 3 && S.branch === "nume") why = " Too many care mistakes... but good care can still turn things around.";
+      else if (S.stage === 4 && wasNume) why = " Numemon turned it all around!";
+      S.msg = "It evolved into " + evolved.join(", then ") + "!" + why + " " + nm + " " + TRAIT_STYLE[S.trait].verb + unlock; pendingAct = S.trait; flash();
+    }
+    return changed || evolved.length > 0;
+  }
+
+  // If the device clock was corrected backwards, move every timestamp back with it so nothing freezes or goes negative.
+  function fixClock(now) {
+    var d = (S.lastTick || now) - now;
+    if (d <= 0) return;
+    ["bornAt", "hatchAt", "busyUntil", "critSince", "pauseStart"].forEach(function (k) { if (S[k]) S[k] -= d; });
+    S.lastTick = now; _lastInput = Math.min(_lastInput, now); _dpResetArm = 0;
+  }
+  var _idleMsg = "";
   function tick() {
+    var synced = syncFromOtherTab();
     if (S.line < 0) { render(); return; }
     // A hidden tab counts as away, exactly like a closed one: time is caught up in one step
     // (with the welcome-back floors) when the player comes back, instead of draining a minute at a time.
     if (document.hidden) return;
     // Same for an open tab nobody has touched for 30 minutes: it waits, and the next tap catches up with the floors.
-    if (Date.now() - _lastInput > IDLE_AWAY_MS) return;
-    dailyReset();
-    if (S.msg) S.msg = "";
+    // Growing up still happens on screen meanwhile, since someone may be watching: an egg keeps warming and can hatch,
+    // and a pet whose time has come evolves. Its meters stay frozen, so nothing bad can happen.
     var now = Date.now();
+    fixClock(now);
+    var idle = now - _lastInput > IDLE_AWAY_MS;
+    if (idle && S.stage >= 0) {
+      if (!S.paused && grow()) { _idleMsg = S.msg; save(); render(); }
+      else if (synced) render();
+      return;
+    }
+    dailyReset();
+    if (S.msg && !goodbyeArmed()) S.msg = _idleMsg;
+    _idleMsg = "";
     if (S.paused) { S.lastTick = now; render(); return; }
     var mins = Math.min((now - (S.lastTick || now)) / 60000, 720);
     var awayLong = mins >= 120;
@@ -870,7 +972,7 @@ var V9_ASSETS = {"SnowBotamonSprite": "data:image/png;base64,iVBORw0KGgoAAAANSUh
       if (S.stage <= 0) {
         if (S.blanket) S.warmth = Math.min(95, clampF(S.warmth + 1.2 * mins));
         else S.warmth = clampF(S.warmth - (S.stage < 0 ? 1.6 : 0.8) * mins * (S.sleeping ? 0.5 : 1));
-        if (gapTick) S.warmth = Math.max(S.warmth, 15);
+        if (gapTick || idle) S.warmth = Math.max(S.warmth, 15);
       }
       if (S.stage >= 0) {
         var hRate = S.trait === "Greedy" ? 0.96 : 0.8;
@@ -889,7 +991,8 @@ var V9_ASSETS = {"SnowBotamonSprite": "data:image/png;base64,iVBORw0KGgoAAAANSUh
           S.hunger = Math.max(S.hunger, 15); S.happy = Math.max(S.happy, 15); S.energy = Math.max(S.energy, 15);
           if (S.stage >= 0 && !S.msg) S.msg = "Welcome back! " + cur().name + " missed you.";
         }
-        var critical = !gapTick && !S.sleeping && (mr(S.hunger) < 10 || mr(S.happy) < 10 || mr(S.energy) < 10);
+        // Lights out is no shield: an empty Hunger or Happy still counts. Low Energy doesn't, because sleep is the cure for it.
+        var critical = !gapTick && (mr(S.hunger) < 10 || mr(S.happy) < 10 || (!S.sleeping && mr(S.energy) < 10));
         if (critical) {
           if (!S.critSince) S.critSince = now;
           else if ((now - S.critSince) / 60000 >= 20) { S.mistakes++; S.critSince = now; S.msg = "Care mistake: a need sat empty too long."; }
@@ -916,35 +1019,7 @@ var V9_ASSETS = {"SnowBotamonSprite": "data:image/png;base64,iVBORw0KGgoAAAANSUh
       S.mistStage = 0; S.mistakes = 0; S.branch = ""; S.trainStage = S.training; S.seen[cur().name] = true;
       S.msg = "The egg hatched into " + cur().name + "! Trait: " + S.trait + "." + inherited + " " + cur().name + " " + TRAIT_STYLE[S.trait].verb; pendingAct = S.trait; flash();
     }
-    if (S.stage >= 0) {
-      var a = ageMin(), target = 0;
-      for (var i = 0; i < STAGE_AT.length; i++) if (a >= STAGE_AT[i]) target = i;
-      while (target >= 3 && S.care < GATES[target]) target--;
-      if (S.branch === "nume") target = Math.min(target, 4); // Monzaemon is a final form
-      // A Numemon whose time has come but whose record fell short gets a fresh record, so it is never stuck for good.
-      if (S.branch === "nume" && S.stage === 3 && target >= 4 && S.mistakes > BEST_MAX_MIST) {
-        S.mistakes = 0; S.trainStage = S.training;
-        S.msg = "Numemon gets a fresh start: 0–1 mistakes and " + BEST_MIN_TRAIN + " training from now can still turn things around.";
-      }
-      // Evolve one stage at a time, so each step is judged on the record of the stage it leaves.
-      var evolved = false, unlock = "", wasNume = S.branch === "nume";
-      while (target > S.stage) {
-        var next = S.stage + 1;
-        if (next === 3) S.branch = adultBranch();
-        else if (next === 4 && S.branch === "nume" && !goodRecord()) break;
-        S.stage = next; S.mistakes = 0; S.mistStage = next; S.trainStage = S.training; S.critSince = 0; S.seen[cur().name] = true; evolved = true;
-        if (next === 3 && !S.adultCounted) { S.adultCounted = true; S.adults = (S.adults || 0) + 1;
-          if (S.adults === 1) unlock = " A new egg unlocked: Salamon!";
-          else if (S.adults === 2) unlock = " A new egg unlocked: Palmon!"; }
-      }
-      if (evolved) {
-        var nm = cur().name, why = "";
-        if (S.stage === 3 && S.branch === "alt") why = " A different path from the usual one: the Child stage's care and training decided it.";
-        else if (S.stage === 3 && S.branch === "nume") why = " Too many care mistakes... but good care can still turn things around.";
-        else if (S.stage === 4 && wasNume) why = " Numemon turned it all around!";
-        S.msg = "It evolved into " + nm + "!" + why + " " + nm + " " + TRAIT_STYLE[S.trait].verb + unlock; pendingAct = S.trait; flash();
-      }
-    }
+    grow();
     save(); render();
   }
 
@@ -970,7 +1045,7 @@ var V9_ASSETS = {"SnowBotamonSprite": "data:image/png;base64,iVBORw0KGgoAAAANSUh
       return "The egg is warm and quiet.";
     }
     if (S.sick) return cur().name + " is under the weather. A Smelly Herb helps.";
-    if (S.sleeping) return cur().name + " is sleeping.";
+    if (S.sleeping) return cur().name + (S.hunger < 30 ? " is sleeping, but hungry. Wake them to eat." : " is sleeping.");
     if (S.stage === 0 && S.warmth < 25) return cur().name + " is chilly! Snuggle time.";
     if (S.poops >= 2) return cur().name + " wants a clean room.";
     if (S.hunger < 30) return cur().name + " is hungry.";
@@ -1147,6 +1222,7 @@ var V9_ASSETS = {"SnowBotamonSprite": "data:image/png;base64,iVBORw0KGgoAAAANSUh
     S.msg = "Photo saved to the Album!";
     save(); render();
   }
+  var _dexOpen = {};
   function renderGuide() {
     var p = $("dpGuide");
     if (_openPanel !== "dpGuide") return;
@@ -1155,11 +1231,11 @@ var V9_ASSETS = {"SnowBotamonSprite": "data:image/png;base64,iVBORw0KGgoAAAANSUh
     var hh = document.createElement("div"); hh.className = "dp-albumhead"; hh.textContent = "How to play";
     p.appendChild(hh);
     var how = [
-      "Feed, Play, Train, Clean and Snuggle raise the meters. An action only counts as care when it actually helps — feeding a pet who is already full does not count.",
+      "Feed, Play, Train, Clean and Snuggle raise the meters. An action only counts as care when it actually helps — a meter at 95 or more is already full, so topping it up does not count.",
       "Gold: finish the daily circuit (Feed ×2, Play ×1, Snuggle ×2) for +5g. Keep Hunger, Happy and Energy all at 90 or more and you bank bonus minutes; every 15 banked minutes pays gold.",
       "Skills: a session takes 3 minutes and 10 energy, and earns backdrop pieces for the room (see the Skills panel). Cancelling a session gives the energy back.",
-      "Evolution: each new form needs time and enough lifetime care. A care mistake happens when Hunger, Happy or Energy sits under 10 for 20 minutes while you're playing. Time away never causes one, whether the game is closed, in another tab, or left open untouched for 30 minutes: your pet waits for you.",
-      "Which Adult? Mistakes and training are counted fresh for each stage, like the original V-Pets. When the Child evolves: 0–1 mistakes and 8+ training gives the line's usual Adult; 4+ mistakes gives Numemon; anything in between gives a different Adult. Both Adults of a line can still reach the same Perfect and Ultimate. The growth chart shows which Adult your pet is on track for.",
+      "Evolution: each new form needs time and enough lifetime care. A care mistake happens when Hunger, Happy or Energy sits under 10 for 20 minutes while you're playing. Time away never causes one, whether the game is closed, in another tab, or left open untouched for 30 minutes: your pet waits for you. Sleep is different: with the lights out your pet still gets hungry, and an empty Hunger or Happy still counts. Evolving clears up any sickness.",
+      "Which Adult? Mistakes and training are counted fresh for each stage, like the original V-Pets. When the Child evolves: 0–1 mistakes and 8+ training gives the line's usual Adult; 4+ mistakes gives Numemon; anything in between gives a different Adult. Training matters as much as care: skip it as a Child and even perfect care leads to the different Adult. Both Adults of a line can still reach the same Perfect and Ultimate. The growth chart shows which Adult your pet is on track for.",
       "Numemon isn't the end: once it's old enough, 0–1 mistakes and 8+ training as an Adult turn it into Monzaemon. If its record falls short, it gets a fresh start and can try again.",
       "While your pet sleeps, the care buttons rest too — wake them to play. Pausing freezes everything, buttons included."
     ];
@@ -1168,8 +1244,15 @@ var V9_ASSETS = {"SnowBotamonSprite": "data:image/png;base64,iVBORw0KGgoAAAANSUh
     var groups = LINES.map(function (L, li) { return { title: L.stages[2].name + " line", forms: L.stages.slice(0, 4).concat([ALT_ADULTS[li]], L.stages.slice(4)) }; });
     groups.push({ title: "Any line", forms: [NUMEMON, MONZAEMON] });
     groups.forEach(function (G) {
-      var h = document.createElement("div"); h.className = "dp-albumhead"; h.textContent = G.title;
-      p.appendChild(h);
+      var box = document.createElement("details"); box.className = "dp-dexline";
+      box.open = !!_dexOpen[G.title];
+      box.addEventListener("toggle", function () { _dexOpen[G.title] = box.open; });
+      var h = document.createElement("summary"); h.className = "dp-albumhead";
+      var ht = document.createElement("span"); ht.textContent = G.title; h.appendChild(ht);
+      var found = G.forms.filter(function (st) { return S.seen[st.name]; }).length;
+      var hc = document.createElement("span"); hc.className = "dp-dexcount"; hc.textContent = found + "/" + G.forms.length + " found"; h.appendChild(hc);
+      box.appendChild(h);
+      p.appendChild(box);
       G.forms.forEach(function (st) {
         var seen = !!S.seen[st.name];
         var row = document.createElement("div"); row.className = "dp-item";
@@ -1186,7 +1269,7 @@ var V9_ASSETS = {"SnowBotamonSprite": "data:image/png;base64,iVBORw0KGgoAAAANSUh
             $("dpArtLightbox").classList.add("open");
           });
         }
-        p.appendChild(row);
+        box.appendChild(row);
       });
     });
     var _cb = document.createElement("button"); _cb.className = "dp-mini"; _cb.textContent = "✕ Close"; _cb.addEventListener("click", function () { togglePanel("dpGuide"); }); p.appendChild(_cb);
@@ -1210,19 +1293,32 @@ var V9_ASSETS = {"SnowBotamonSprite": "data:image/png;base64,iVBORw0KGgoAAAANSUh
     if (f.cure && S.sick) { S.sick = false; S.msg = "The Smelly Herb worked. All better!"; }
     else if (tf.fav === f.id) { S.msg = cur().name + "'s FAVORITE! The " + f.name + " vanishes instantly."; hearts(); }
     else S.msg = cur().name + " loved the " + f.name + ".";
-    if (S.hunger + S.happy + S.energy > _b4 || f.cure) { S.care++; S.daily.feed++; }
+    if (S.hunger + S.happy + S.energy - _b4 >= 100 - FULL_AT || f.cure) { S.care++; S.daily.feed++; }
     dailyCheck();
     wiggle(); save(); render();
   }
 
   function render() {
+    if (S.sleeping && !$("dpNight").childElementCount) {
+      for (var si = 0; si < 70; si++) {
+        var st = document.createElement("span");
+        st.textContent = Math.random() < 0.5 ? "\u2726" : "\u2022";
+        st.style.left = (Math.random() * 100).toFixed(2) + "%"; st.style.top = (Math.random() * 100).toFixed(2) + "%";
+        st.style.fontSize = (st.textContent === "\u2726" ? 12 + Math.random() * 14 : 5 + Math.random() * 6).toFixed(1) + "px";
+        st.style.animationDelay = (-Math.random() * 3).toFixed(2) + "s"; st.style.animationDuration = (1.8 + Math.random() * 2.4).toFixed(2) + "s";
+        $("dpNight").appendChild(st);
+      }
+    }
+    $("dpNight").classList.toggle("on", !!S.sleeping);
     dailyReset();
     var eggRow = $("dpEggRow"), main = $("dpMain"), artCard = $("dpArtCard");
     if (S.line < 0) {
       paintRoom();
       eggRow.style.display = "grid"; main.style.display = "none"; artCard.style.display = "none";
-      $("dpChartCard").style.display = "none"; $("dpBar").style.display = "none";
-      $("dpShop").style.display = "none"; $("dpSkills").style.display = "none"; $("dpAlbum").style.display = "none"; $("dpGuide").style.display = "none";
+      $("dpChartCard").style.display = "none";
+      if (_openPanel !== "dpGuide") _openPanel = ""; // only the Guide opens from here, to check the dex before picking
+      showPanels(); showBarButtons(true); renderGuide();
+      $("dpBar").style.display = "flex"; $("dpGold").textContent = "Gold: " + S.gold;
       $("dpDaily").textContent = ""; $("dpRoom").innerHTML = ""; $("dpDecor").innerHTML = "";
       $("dpSprite").src = LINES[0].egg; $("dpPet").className = "dp-pet stage-0";
       $("dpSpeech").style.display = "none";
@@ -1255,11 +1351,11 @@ var V9_ASSETS = {"SnowBotamonSprite": "data:image/png;base64,iVBORw0KGgoAAAANSUh
             ? "<img src='" + L.egg + "' alt=''>" + L.eggName + "<br>Locked - raise " + need + " Digimon to Adult to unlock"
             : "<img src='" + L.egg + "' alt=''>" + L.eggName + "<br>" + L.stages[2].name + " line";
           b.addEventListener("click", function () {
-            var keepGold = S.gold || 0, keepGen = S.gen || 1, keepLineage = S.lineage || [], keepAdults = S.adults || 0, keepPhotos = S.photos || [], keepSeen = S.seen || {}, keepStyle = S.artStyle || "chibi";
+            var keepGold = S.gold || 0, keepGen = S.gen || 1, keepLineage = S.lineage || [], keepAdults = S.adults || 0, keepPhotos = S.photos || [], keepSeen = S.seen || {}, keepStyle = S.artStyle || "chibi", keepInv = S.inv || {};
             S = JSON.parse(JSON.stringify(DEFAULTS));
             _openPanel = ""; _dpDelArm = null;
             S.line = i; S.stage = -1; S.bornAt = Date.now(); S.lastTick = Date.now();
-            S.gold = keepGold; S.gen = keepGen; S.lineage = keepLineage; S.adults = keepAdults; S.photos = keepPhotos; S.seen = keepSeen; S.artStyle = keepStyle;
+            S.gold = keepGold; S.gen = keepGen; S.lineage = keepLineage; S.adults = keepAdults; S.photos = keepPhotos; S.seen = keepSeen; S.artStyle = keepStyle; S.inv = keepInv;
             S.msg = "You got the " + L.eggName + "! Keep it warm: snuggle it, wrap it, knock gently.";
             save(); render();
           });
@@ -1270,6 +1366,7 @@ var V9_ASSETS = {"SnowBotamonSprite": "data:image/png;base64,iVBORw0KGgoAAAANSUh
     }
     paintRoom();
     renderDecor();
+    showPanels(); showBarButtons(false);
     eggRow.style.display = "none"; $("dpStyleRow").style.display = "none"; main.style.display = "block"; artCard.style.display = "block";
     $("dpChartCard").style.display = "block"; $("dpBar").style.display = "flex";
     var line = LINES[S.line];
@@ -1390,19 +1487,21 @@ var V9_ASSETS = {"SnowBotamonSprite": "data:image/png;base64,iVBORw0KGgoAAAANSUh
     }
     setTimeout(function () { h.innerHTML = ""; }, 1600);
   }
+  var _lastPet = 0;
   function wiggle() { var p = $("dpPet"); p.classList.remove("wiggle"); void p.offsetWidth; p.classList.add("wiggle"); }
 
   function knock() {
     if (pausedBlock()) return;
-    S.warmth = clamp(S.warmth + 2); S.daily.snug++;
+    if (hasRoom(S.warmth)) S.daily.snug++;
+    S.warmth = clamp(S.warmth + 2);
     S.msg = "Knock knock. Something wobbles inside!"; dailyCheck(); wiggle(); save(); render();
   }
   function snuggle() {
     if (pausedBlock() || asleepBlock()) return;
-    var b4 = S.warmth + (S.stage >= 0 ? S.happy : 0);
+    var helps = (S.stage <= 0 && hasRoom(S.warmth)) || (S.stage >= 0 && hasRoom(S.happy));
     S.warmth = clamp(S.warmth + 30);
     if (S.stage >= 0) S.happy = clamp(S.happy + 10);
-    if (S.warmth + (S.stage >= 0 ? S.happy : 0) > b4) { S.care++; S.daily.snug++; S.msg = S.stage >= 0 ? "You snuggled " + cur().name + " close. So warm." : "You held the egg close. It warms right up."; }
+    if (helps) { S.care++; S.daily.snug++; S.msg = S.stage >= 0 ? "You snuggled " + cur().name + " close. So warm." : "You held the egg close. It warms right up."; }
     else S.msg = "Already as cozy as can be.";
     dailyCheck();
     hearts(); wiggle(); save(); render();
@@ -1415,7 +1514,7 @@ var V9_ASSETS = {"SnowBotamonSprite": "data:image/png;base64,iVBORw0KGgoAAAANSUh
   }
   function feed() {
     if (pausedBlock() || asleepBlock() || busy()) return;
-    if (S.hunger >= 100) { S.msg = cur().name + " is already full — no room for more."; save(); render(); return; }
+    if (!hasRoom(S.hunger)) { S.msg = cur().name + " is already full — no room for more."; save(); render(); return; }
     var amt = S.trait === "Greedy" ? 36 : 30;
     S.hunger = clamp(S.hunger + amt); S.care++; S.daily.feed++;
     S.msg = cur().name + " ate a Meat happily."; dailyCheck(); wiggle(); save(); render();
@@ -1423,7 +1522,7 @@ var V9_ASSETS = {"SnowBotamonSprite": "data:image/png;base64,iVBORw0KGgoAAAANSUh
   function play() {
     if (pausedBlock() || asleepBlock() || busy()) return;
     if (S.energy < 8) { S.msg = cur().name + " is too tired to play — rest first."; save(); render(); return; }
-    if (S.happy >= 100) { S.msg = cur().name + " is already as happy as can be."; save(); render(); return; }
+    if (!hasRoom(S.happy)) { S.msg = cur().name + " is already as happy as can be."; save(); render(); return; }
     var amt = S.trait === "Cheerful" ? 35 : 25;
     S.happy = clamp(S.happy + amt); S.energy = clamp(S.energy - 8); S.care++; S.daily.play++;
     S.msg = "You played with " + cur().name + "."; dailyCheck(); hearts(); wiggle(); save(); render();
@@ -1448,9 +1547,10 @@ var V9_ASSETS = {"SnowBotamonSprite": "data:image/png;base64,iVBORw0KGgoAAAANSUh
   function togglePanel(id) {
     var show = _openPanel !== id;
     _openPanel = show ? id : "";
-    ["dpShop", "dpSkills", "dpAlbum", "dpGuide"].forEach(function (x) { $(x).style.display = (show && x === id) ? "grid" : "none"; });
     render();
   }
+  function showPanels() { ["dpShop", "dpSkills", "dpAlbum", "dpGuide"].forEach(function (x) { $(x).style.display = x === _openPanel ? "grid" : "none"; }); }
+  function showBarButtons(guideOnly) { ["dpShopBtn", "dpSkillsBtn", "dpAlbumBtn", "dpPhotoBtn"].forEach(function (x) { $(x).style.display = guideOnly ? "none" : ""; }); }
   $("dpShopBtn").addEventListener("click", function () { togglePanel("dpShop"); });
   $("dpSkillsBtn").addEventListener("click", function () { togglePanel("dpSkills"); });
   $("dpAlbumBtn").addEventListener("click", function () { togglePanel("dpAlbum"); });
@@ -1464,7 +1564,10 @@ var V9_ASSETS = {"SnowBotamonSprite": "data:image/png;base64,iVBORw0KGgoAAAANSUh
     if (S.paused) { S.msg = "Paused — tap resume first."; save(); render(); return; }
     if (S.stage < 0) { knock(); showSpeech(tapLine()); return; }
     if (busy()) { showBusyBubble(); return; }
-    if (!S.sleeping) { S.happy = clamp(S.happy + 3); S.msg = cur().name + " loves the attention."; hearts(); }
+    if (!S.sleeping) {
+      // Every tap gets hearts and a line, but petting lifts Happy at most once a minute.
+      if (Math.abs(Date.now() - _lastPet) >= 60000) { S.happy = clamp(S.happy + 3); _lastPet = Date.now(); }
+       S.msg = cur().name + " loves the attention."; hearts(); }
     wiggle(); save(); render(); showSpeech(tapLine());
   });
   $("dpNick").addEventListener("click", function () {
@@ -1504,10 +1607,11 @@ var V9_ASSETS = {"SnowBotamonSprite": "data:image/png;base64,iVBORw0KGgoAAAANSUh
     if (S.line >= 0 && S.stage >= 3) {
       S.lineage.push({ gen: S.gen || 1, lineName: LINES[S.line].stages[2].name, form: cur().name, trait: S.trait });
     }
-    var gen = S.gen || 1, banked = S.banked || 0, lineage = S.lineage || [], keepAdults = S.adults || 0, keepPhotos = S.photos || [], keepSeen = S.seen || {}, keepGold2 = S.gold || 0, keepStyle2 = S.artStyle || "chibi";
-    if (S.stage >= 5 || (S.branch === "nume" && S.stage >= 4)) { gen++; banked = 10 * (gen - 1); }
+    var gen = S.gen || 1, banked = S.banked || 0, lineage = S.lineage || [], keepAdults = S.adults || 0, keepPhotos = S.photos || [], keepSeen = S.seen || {}, keepGold2 = S.gold || 0, keepStyle2 = S.artStyle || "chibi", keepInv2 = S.inv || {};
+    if (S.line >= 0 && S.stage >= 3) { gen++; // every pet remembered in the Album is its own generation
+      banked = 10 * (gen - 1); }
     S = JSON.parse(JSON.stringify(DEFAULTS));
-    S.gen = gen; S.banked = banked; S.lineage = lineage; S.adults = keepAdults; S.photos = keepPhotos; S.seen = keepSeen; S.gold = keepGold2; S.artStyle = keepStyle2;
+    S.gen = gen; S.banked = banked; S.lineage = lineage; S.adults = keepAdults; S.photos = keepPhotos; S.seen = keepSeen; S.gold = keepGold2; S.artStyle = keepStyle2; S.inv = keepInv2;
     _openPanel = ""; _dpDelArm = null;
     save(); render();
   }
@@ -1521,23 +1625,30 @@ var V9_ASSETS = {"SnowBotamonSprite": "data:image/png;base64,iVBORw0KGgoAAAANSUh
     $("dpGoodbye").classList.add("open");
   }
   $("dpReset").addEventListener("click", function () {
-    if (!(Date.now() - _dpResetArm < 30000)) { _dpResetArm = Date.now(); S.msg = S.stage >= 0 ? "Say goodbye to " + (cur() ? cur().name : "your Digimon") + "? They'll set off on their own adventure. Your photos of them stay in the Album, what you know about them stays in the Guide, and you can choose a new egg. Tap Say Goodbye again to send them off with love." : "Say goodbye to this egg? It will roll off toward its own story, still warm, still dreaming. Your gold, photos, discoveries and unlocked eggs carry over, and you can choose a new egg. Tap Say Goodbye again to send it off with love."; save(); render(); return; }
+    if (!goodbyeArmed()) { _dpResetArm = Date.now(); S.msg = S.stage >= 0 ? "Say goodbye to " + (cur() ? cur().name : "your Digimon") + "? They'll set off on their own adventure. Your photos of them stay in the Album, what you know about them stays in the Guide, your gold and pantry carry over, and you can choose a new egg. Tap Say Goodbye again to send them off with love." : "Say goodbye to this egg? It will roll off toward its own story, still warm, still dreaming. Your gold, pantry, photos, discoveries and unlocked eggs carry over, and you can choose a new egg. Tap Say Goodbye again to send it off with love."; _dpResetMsg = S.msg; save(); render(); return; }
     _dpResetArm = 0;
     showGoodbye();
+  });
+  $("dpGbStay").addEventListener("click", function () {
+    $("dpGoodbye").classList.remove("open");
+    S.msg = (S.stage >= 0 ? cur().name : "Your egg") + " is staying right here with you."; save(); render();
   });
   $("dpGbBtn").addEventListener("click", function () {
     $("dpGoodbye").classList.remove("open");
     runReset();
   });
 
+  window.addEventListener("storage", function (e) { if ((e.key === null || e.key === "digipet-state") && syncFromOtherTab()) render(); });
   if (S.stage >= 0 && cur()) S.seen[cur().name] = true;
   tick();
   setInterval(tick, 15000);
   document.addEventListener("visibilitychange", function () { if (!document.hidden) { _lastInput = Date.now(); tick(); } });
   ["pointerdown", "keydown"].forEach(function (ev) {
-    document.addEventListener(ev, function () { var was = Date.now() - _lastInput > IDLE_AWAY_MS; _lastInput = Date.now(); if (was) tick(); }, true);
+    document.addEventListener(ev, function () { var was = Date.now() - _lastInput > IDLE_AWAY_MS; _lastInput = Date.now(); if (was) tick(); else syncFromOtherTab(); }, true);
   });
-  setInterval(function () { if (S.busyUntil && !S.paused && Date.now() >= S.busyUntil) { tick(); } else { updateTimer(); } }, 1000);
+  setInterval(function () {
+    if (_dpResetArm && Date.now() - _dpResetArm >= 30000) { _dpResetArm = 0; if (S.msg === _dpResetMsg) { S.msg = ""; save(); render(); } } // the warning leaves when the button disarms
+    if (S.busyUntil && !S.paused && Date.now() >= S.busyUntil) { tick(); } else { updateTimer(); } }, 1000);
 })();
 </script>
 
