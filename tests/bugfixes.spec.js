@@ -264,3 +264,77 @@ test.describe('sessions', () => {
     });
   }
 });
+
+test.describe('sickness', () => {
+  const sick = (over) => pet({ ageMin: 100, sick: true, hunger: 90, happy: 90, ...over });
+
+  test('a vet visit drops Energy, and only sleep finishes the cure', async ({ browser }) => {
+    const g = await openGame(browser, { state: sick() });
+    await g.run(31 * 1000);
+    expect((await g.state()).sick).toBe(true); // good meters alone no longer cure it
+    await button(g, 'Vet').click();
+    let s = await g.state();
+    expect(s.energy).toBe(15);
+    expect(s.sick).toBe(true);
+    await expect(button(g, 'Vet')).toHaveCount(0);
+    await g.skip(3 * MIN);
+    await expect(g.page.locator('#dpStatus')).toContainText('Tap Sleep to recover');
+    await button(g, 'Sleep').click();
+    await g.skip(5 * MIN);
+    expect((await g.state()).sick).toBe(true);
+    await g.skip(10 * MIN);
+    s = await g.state();
+    expect(s.sick).toBe(false);
+    expect(s.vet).toBe(false);
+    expect(s.mistakes).toBe(0);
+    await g.close();
+  });
+
+  test('sleep without the vet does not cure, and the herb still cures at once', async ({ browser }) => {
+    const g = await openGame(browser, { state: sick({ inv: { smellyherb: 1 } }) });
+    await button(g, 'Sleep').click();
+    await g.skip(20 * MIN);
+    expect((await g.state()).sick).toBe(true);
+    await button(g, 'Wake').click();
+    await button(g, 'Shop').click();
+    await g.page.locator('#dpShop .dp-item', { hasText: 'Smelly Herb' }).getByRole('button', { name: 'Serve' }).click();
+    expect((await g.state()).sick).toBe(false);
+    await g.close();
+  });
+
+  test('resting after the vet carries on while the game is closed', async ({ browser }) => {
+    const first = await openGame(browser, { state: sick({ vet: true, energy: 15, sleeping: true }) });
+    const g = await openGame(browser, { at: T0 + HOUR, storage: await first.close() });
+    expect((await g.state()).sick).toBe(false);
+    await g.close();
+  });
+
+  test('the vet asks for a clean room first', async ({ browser }) => {
+    const g = await openGame(browser, { state: sick({ poops: 5 }) });
+    await button(g, 'Vet').click();
+    await expect(g.page.locator('#dpStatus')).toContainText('clean the room first');
+    expect((await g.state()).vet).toBe(false);
+    await button(g, 'Clean').click();
+    await button(g, 'Vet').click();
+    expect((await g.state()).vet).toBe(true);
+    await g.close();
+  });
+});
+
+test('finding the last form pays 200 gold, once', async ({ browser }) => {
+  const names = ['Botamon', 'Koromon', 'Agumon', 'Greymon', 'MetalGreymon', 'WarGreymon', 'Punimon', 'Tsunomon', 'Gabumon', 'Garurumon', 'WereGarurumon', 'MetalGarurumon',
+    'Poyomon', 'Tokomon', 'Patamon', 'Angemon', 'MagnaAngemon', 'Seraphimon', 'SnowBotamon', 'Nyaromon', 'Salamon', 'Gatomon', 'Angewomon', 'Magnadramon',
+    'Yuramon', 'Tanemon', 'Palmon', 'Togemon', 'Lillymon', 'Rosemon', 'Tyrannomon', 'Yukidarumon', 'Unimon', 'BlackGatomon', 'Vegiemon', 'Numemon', 'Monzaemon'];
+  const seen = Object.fromEntries(names.filter((n) => n !== 'Greymon').map((n) => [n, true]));
+  const g = await openGame(browser, { state: pet({ ageMin: 419.5, care: 25, training: 8, gold: 78, hunger: 60, seen }) });
+  expect((await g.state()).gold).toBe(78);
+  await g.run(45 * 1000);
+  await expect(g.page.locator('#dpName')).toHaveText('Greymon');
+  expect((await g.state()).gold).toBe(278);
+  await g.page.locator('#dpReset').click(); await g.page.locator('#dpReset').click();
+  await button(g, 'Choose a new egg').click();
+  await g.page.locator('#dpEggRow .dp-egg').first().click();
+  await g.run(45 * 1000);
+  expect((await g.state()).gold).toBe(278);
+  await g.close();
+});

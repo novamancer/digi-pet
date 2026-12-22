@@ -703,7 +703,7 @@ var V9_ASSETS = {"SnowBotamonSprite": "data:image/png;base64,iVBORw0KGgoAAAANSUh
   var DEFAULTS = { line: -1, artStyle: "chibi", stage: -1, bornAt: 0, hatchAt: 0, lastTick: 0, hunger: 80, happy: 80, energy: 90, warmth: 70, blanket: false, poops: 0, care: 0, training: 0, sleeping: false, paused: false, pauseStart: 0, msg: "",
     gold: 0, perfectCarry: 0, inv: {}, mistakes: 0, mistStage: -1, critSince: 0, trait: "", sick: false, gen: 1, banked: 0,
     daily: { date: "", feed: 0, play: 0, snug: 0, done: false },
-    skills: { garden: 0, paint: 0, dig: 0, build: 0 }, busySkill: "", busyUntil: 0, room: [], paintings: [], lineage: [], photos: [], seen: {}, adults: 0, adultCounted: false, nick: "", lastGold: "", branch: "", trainStage: 0 };
+    skills: { garden: 0, paint: 0, dig: 0, build: 0 }, busySkill: "", busyUntil: 0, room: [], paintings: [], lineage: [], photos: [], seen: {}, adults: 0, adultCounted: false, nick: "", lastGold: "", branch: "", trainStage: 0, vet: false, dexGold: false };
   function isObj(v) { return !!v && typeof v === "object" && !Array.isArray(v); }
   function isInt(v, lo, hi) { return typeof v === "number" && v % 1 === 0 && v >= lo && v <= hi; }
   // Reads the save and repairs anything impossible in it, so a damaged save can never lock the player out.
@@ -903,6 +903,30 @@ var V9_ASSETS = {"SnowBotamonSprite": "data:image/png;base64,iVBORw0KGgoAAAANSUh
     S.care++;
   }
 
+  // Sickness (Amelia, Dec 22): a vet visit leaves the pet worn out, and it must rest to recover.
+  var VET_ENERGY = 15, RESTED_AT = 90;
+  function visitVet() {
+    if (pausedBlock() || asleepBlock() || busy() || !S.sick || S.vet) return;
+    if (S.poops >= 5) S.msg = "The vet says to clean the room first, or " + cur().name + " will only get sick again.";
+    else if (S.hunger < 15 && S.happy < 20) S.msg = "The vet says " + cur().name + " needs a meal and some fun first, or they will only get sick again.";
+    else {
+      S.vet = true; S.energy = Math.min(S.energy, VET_ENERGY);
+      S.msg = "The vet took good care of " + cur().name + ". The visit wore them out: tap Sleep so they can rest and recover.";
+      wiggle();
+    }
+    save(); render();
+  }
+  // Finding every form pays once per save (Amelia, Dec 22).
+  var DEX_GOLD = 200;
+  function dexCheck() {
+    if (S.dexGold) return;
+    var all = [NUMEMON, MONZAEMON].concat(ALT_ADULTS);
+    LINES.forEach(function (L) { all = all.concat(L.stages); });
+    if (!all.every(function (f) { return S.seen[f.name]; })) return;
+    S.dexGold = true; S.gold += DEX_GOLD; S.lastGold = "+" + DEX_GOLD + "g full dex";
+    S.msg = (S.msg ? S.msg + " " : "") + "You found all " + all.length + " Digimon! Dex complete: +" + DEX_GOLD + " gold.";
+  }
+
   // Evolves the pet if its time has come. Returns true when something changed.
   function grow() {
     if (S.stage < 0) return false;
@@ -921,7 +945,7 @@ var V9_ASSETS = {"SnowBotamonSprite": "data:image/png;base64,iVBORw0KGgoAAAANSUh
       var next = S.stage + 1;
       if (next === 3) S.branch = adultBranch();
       else if (next === 4 && S.branch === "nume" && !goodRecord()) break;
-      S.stage = next; S.mistakes = 0; S.mistStage = next; S.trainStage = S.training; S.critSince = 0; S.sick = false; S.seen[cur().name] = true; evolved.push(cur().name);
+      S.stage = next; S.mistakes = 0; S.mistStage = next; S.trainStage = S.training; S.critSince = 0; S.sick = false; S.vet = false; S.seen[cur().name] = true; evolved.push(cur().name);
       if (next === 3 && !S.adultCounted) { S.adultCounted = true; S.adults = (S.adults || 0) + 1;
         if (S.adults === 1) unlock = " A new egg unlocked: Salamon!";
         else if (S.adults === 2) unlock = " A new egg unlocked: Palmon!"; }
@@ -957,7 +981,7 @@ var V9_ASSETS = {"SnowBotamonSprite": "data:image/png;base64,iVBORw0KGgoAAAANSUh
     fixClock(now);
     var idle = now - _lastInput > IDLE_AWAY_MS;
     if (idle && S.stage >= 0) {
-      if (!S.paused && grow()) { _idleMsg = S.msg; save(); render(); }
+      if (!S.paused && grow()) { dexCheck(); _idleMsg = S.msg; save(); render(); }
       else if (synced) render();
       return;
     }
@@ -997,8 +1021,9 @@ var V9_ASSETS = {"SnowBotamonSprite": "data:image/png;base64,iVBORw0KGgoAAAANSUh
           if (!S.critSince) S.critSince = now;
           else if ((now - S.critSince) / 60000 >= 20) { S.mistakes++; S.critSince = now; S.msg = "Care mistake: a need sat empty too long."; }
         } else S.critSince = 0;
-        if (!gapTick && !S.sick && S.stage >= 0 && (S.poops >= 5 || (S.hunger === 0 && S.happy < 20))) { S.sick = true; S.msg = cur().name + " is feeling under the weather."; }
-        if (S.sick && S.hunger > 60 && S.happy > 60 && S.poops === 0) { S.sick = false; S.msg = cur().name + " is feeling better!"; }
+        if (!gapTick && !S.sick && S.stage >= 0 && (S.poops >= 5 || (S.hunger === 0 && S.happy < 20))) { S.sick = true; S.vet = false; S.msg = cur().name + " is feeling under the weather. Time for a vet visit."; }
+        // After a vet visit the pet has to sleep it off: it recovers once it has slept its Energy back up.
+        if (S.sick && S.vet && S.sleeping && mr(S.energy) >= RESTED_AT) { S.sick = false; S.vet = false; S.msg = cur().name + " slept it off and is all better! Wake them whenever you like."; }
       }
       if (isPerfect()) {
         S.perfectCarry += Math.min(mins, 60) * (S.trait === "Curious" ? 1.25 : 1);
@@ -1020,6 +1045,7 @@ var V9_ASSETS = {"SnowBotamonSprite": "data:image/png;base64,iVBORw0KGgoAAAANSUh
       S.msg = "The egg hatched into " + cur().name + "! Trait: " + S.trait + "." + inherited + " " + cur().name + " " + TRAIT_STYLE[S.trait].verb; pendingAct = S.trait; flash();
     }
     grow();
+    dexCheck();
     save(); render();
   }
 
@@ -1044,7 +1070,8 @@ var V9_ASSETS = {"SnowBotamonSprite": "data:image/png;base64,iVBORw0KGgoAAAANSUh
       if (S.blanket) return "Wrapped up and warming...";
       return "The egg is warm and quiet.";
     }
-    if (S.sick) return cur().name + " is under the weather. A Smelly Herb helps.";
+    if (S.sick && S.vet) return cur().name + (S.sleeping ? " is resting after the vet. Better at " + RESTED_AT + " Energy." : " is back from the vet and worn out. Tap Sleep to recover.");
+    if (S.sick) return cur().name + (S.sleeping ? " is under the weather. Wake them for a vet visit." : " is under the weather. Time for a vet visit.");
     if (S.sleeping) return cur().name + (S.hunger < 30 ? " is sleeping, but hungry. Wake them to eat." : " is sleeping.");
     if (S.stage === 0 && S.warmth < 25) return cur().name + " is chilly! Snuggle time.";
     if (S.poops >= 2) return cur().name + " wants a clean room.";
@@ -1072,6 +1099,7 @@ var V9_ASSETS = {"SnowBotamonSprite": "data:image/png;base64,iVBORw0KGgoAAAANSUh
       row.appendChild(mkBtn("Feed", feed, SL)); row.appendChild(mkBtn("Play", play, SL));
       row.appendChild(mkBtn("Train", train, SL)); row.appendChild(mkBtn("Clean", clean, SL));
       row.appendChild(mkBtn("Snuggle", snuggle, SL)); row.appendChild(mkBtn(S.sleeping ? "Wake" : "Sleep", toggleSleep, B));
+      if (S.sick && !S.vet) row.appendChild(mkBtn("Vet", visitVet, SL));
     }
     var acts = $("dpActs"); acts.innerHTML = "";
     var hint = $("dpActHint");
@@ -1232,9 +1260,10 @@ var V9_ASSETS = {"SnowBotamonSprite": "data:image/png;base64,iVBORw0KGgoAAAANSUh
     p.appendChild(hh);
     var how = [
       "Feed, Play, Train, Clean and Snuggle raise the meters. An action only counts as care when it actually helps — a meter at 95 or more is already full, so topping it up does not count.",
-      "Gold: finish the daily circuit (Feed ×2, Play ×1, Snuggle ×2) for +5g. Keep Hunger, Happy and Energy all at 90 or more and you bank bonus minutes; every 15 banked minutes pays gold.",
+      "Gold: finish the daily circuit (Feed ×2, Play ×1, Snuggle ×2) for +5g. Keep Hunger, Happy and Energy all at 90 or more and you bank bonus minutes; every 15 banked minutes pays gold. Finding every Digimon in the dex pays " + DEX_GOLD + "g, once.",
       "Skills: a session takes 3 minutes and 10 energy, and earns backdrop pieces for the room (see the Skills panel). Cancelling a session gives the energy back.",
       "Evolution: each new form needs time and enough lifetime care. A care mistake happens when Hunger, Happy or Energy sits under 10 for 20 minutes while you're playing. Time away never causes one, whether the game is closed, in another tab, or left open untouched for 30 minutes: your pet waits for you. Sleep is different: with the lights out your pet still gets hungry, and an empty Hunger or Happy still counts. Evolving clears up any sickness.",
+      "Sick? Tap Vet. The visit leaves your pet's Energy low, so tap Sleep and let them rest: they're better once they've slept back up to " + RESTED_AT + " Energy. A Smelly Herb from the Shop cures them on the spot.",
       "Which Adult? Mistakes and training are counted fresh for each stage, like the original V-Pets. When the Child evolves: 0–1 mistakes and 8+ training gives the line's usual Adult; 4+ mistakes gives Numemon; anything in between gives a different Adult. Training matters as much as care: skip it as a Child and even perfect care leads to the different Adult. Both Adults of a line can still reach the same Perfect and Ultimate. The growth chart shows which Adult your pet is on track for.",
       "Numemon isn't the end: once it's old enough, 0–1 mistakes and 8+ training as an Adult turn it into Monzaemon. If its record falls short, it gets a fresh start and can try again.",
       "While your pet sleeps, the care buttons rest too — wake them to play. Pausing freezes everything, buttons included."
@@ -1290,7 +1319,7 @@ var V9_ASSETS = {"SnowBotamonSprite": "data:image/png;base64,iVBORw0KGgoAAAANSUh
     S.happy = clamp(S.happy + f.happy + (tf.fav === f.id ? 15 : 0));
     S.energy = clamp(S.energy + f.energy);
     if (f.train) S.training += f.train;
-    if (f.cure && S.sick) { S.sick = false; S.msg = "The Smelly Herb worked. All better!"; }
+    if (f.cure && S.sick) { S.sick = false; S.vet = false; S.msg = "The Smelly Herb worked. All better!"; }
     else if (tf.fav === f.id) { S.msg = cur().name + "'s FAVORITE! The " + f.name + " vanishes instantly."; hearts(); }
     else S.msg = cur().name + " loved the " + f.name + ".";
     if (S.hunger + S.happy + S.energy - _b4 >= 100 - FULL_AT || f.cure) { S.care++; S.daily.feed++; }
@@ -1351,11 +1380,11 @@ var V9_ASSETS = {"SnowBotamonSprite": "data:image/png;base64,iVBORw0KGgoAAAANSUh
             ? "<img src='" + L.egg + "' alt=''>" + L.eggName + "<br>Locked - raise " + need + " Digimon to Adult to unlock"
             : "<img src='" + L.egg + "' alt=''>" + L.eggName + "<br>" + L.stages[2].name + " line";
           b.addEventListener("click", function () {
-            var keepGold = S.gold || 0, keepGen = S.gen || 1, keepLineage = S.lineage || [], keepAdults = S.adults || 0, keepPhotos = S.photos || [], keepSeen = S.seen || {}, keepStyle = S.artStyle || "chibi", keepInv = S.inv || {};
+            var keepGold = S.gold || 0, keepGen = S.gen || 1, keepLineage = S.lineage || [], keepAdults = S.adults || 0, keepPhotos = S.photos || [], keepSeen = S.seen || {}, keepStyle = S.artStyle || "chibi", keepInv = S.inv || {}, keepDexGold = S.dexGold;
             S = JSON.parse(JSON.stringify(DEFAULTS));
             _openPanel = ""; _dpDelArm = null;
             S.line = i; S.stage = -1; S.bornAt = Date.now(); S.lastTick = Date.now();
-            S.gold = keepGold; S.gen = keepGen; S.lineage = keepLineage; S.adults = keepAdults; S.photos = keepPhotos; S.seen = keepSeen; S.artStyle = keepStyle; S.inv = keepInv;
+            S.gold = keepGold; S.gen = keepGen; S.lineage = keepLineage; S.adults = keepAdults; S.photos = keepPhotos; S.seen = keepSeen; S.artStyle = keepStyle; S.inv = keepInv; S.dexGold = keepDexGold;
             S.msg = "You got the " + L.eggName + "! Keep it warm: snuggle it, wrap it, knock gently.";
             save(); render();
           });
@@ -1607,11 +1636,11 @@ var V9_ASSETS = {"SnowBotamonSprite": "data:image/png;base64,iVBORw0KGgoAAAANSUh
     if (S.line >= 0 && S.stage >= 3) {
       S.lineage.push({ gen: S.gen || 1, lineName: LINES[S.line].stages[2].name, form: cur().name, trait: S.trait });
     }
-    var gen = S.gen || 1, banked = S.banked || 0, lineage = S.lineage || [], keepAdults = S.adults || 0, keepPhotos = S.photos || [], keepSeen = S.seen || {}, keepGold2 = S.gold || 0, keepStyle2 = S.artStyle || "chibi", keepInv2 = S.inv || {};
+    var gen = S.gen || 1, banked = S.banked || 0, lineage = S.lineage || [], keepAdults = S.adults || 0, keepPhotos = S.photos || [], keepSeen = S.seen || {}, keepGold2 = S.gold || 0, keepStyle2 = S.artStyle || "chibi", keepInv2 = S.inv || {}, keepDexGold2 = S.dexGold;
     if (S.line >= 0 && S.stage >= 3) { gen++; // every pet remembered in the Album is its own generation
       banked = 10 * (gen - 1); }
     S = JSON.parse(JSON.stringify(DEFAULTS));
-    S.gen = gen; S.banked = banked; S.lineage = lineage; S.adults = keepAdults; S.photos = keepPhotos; S.seen = keepSeen; S.gold = keepGold2; S.artStyle = keepStyle2; S.inv = keepInv2;
+    S.gen = gen; S.banked = banked; S.lineage = lineage; S.adults = keepAdults; S.photos = keepPhotos; S.seen = keepSeen; S.gold = keepGold2; S.artStyle = keepStyle2; S.inv = keepInv2; S.dexGold = keepDexGold2;
     _openPanel = ""; _dpDelArm = null;
     save(); render();
   }

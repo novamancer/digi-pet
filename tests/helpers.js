@@ -14,7 +14,7 @@ function baseState() {
     gold: 0, perfectCarry: 0, inv: {}, mistakes: 0, mistStage: -1, critSince: 0, trait: '', sick: false, gen: 1, banked: 0,
     daily: { date: '', feed: 0, play: 0, snug: 0, done: false },
     skills: { garden: 0, paint: 0, dig: 0, build: 0 }, busySkill: '', busyUntil: 0, room: [], paintings: [], lineage: [],
-    photos: [], seen: {}, adults: 0, adultCounted: false, nick: '', lastGold: '', branch: '', trainStage: 0,
+    photos: [], seen: {}, adults: 0, adultCounted: false, nick: '', lastGold: '', branch: '', trainStage: 0, vet: false, dexGold: false,
   };
 }
 
